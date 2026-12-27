@@ -2,7 +2,7 @@
 
 `MicroFrameworkBundle` can be installed in new and existing applications.
 
-Here's how to create a new Symfony project, using the Empy Edition:
+Here's how to create a new Symfony project, using the Empty Edition:
 
 ```
 composer create-project gnugat/symfony-empty-edition
