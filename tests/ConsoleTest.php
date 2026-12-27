@@ -60,4 +60,25 @@ class ConsoleTest extends TestCase
         self::assertFileExists($matcherCache);
         self::assertFileExists($generatorCache);
     }
+
+    #[Test]
+    public function it_registers_commands_without_deprecations(): void
+    {
+        $deprecations = [];
+        set_error_handler(static function (int $type, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+
+            return true;
+        }, \E_USER_DEPRECATED);
+
+        try {
+            $statusCode = $this->app->run(['list']);
+        } finally {
+            restore_error_handler();
+        }
+
+        self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
+        self::assertStringContainsString('cache:warmup', $this->app->getDisplay());
+        self::assertSame([], $deprecations);
+    }
 }

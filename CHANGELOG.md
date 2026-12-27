@@ -5,6 +5,7 @@
 * added `http_kernel.handle_all_throwables` parameter: PHP errors (e.g. `TypeError`)
   now go through the `kernel.exception` event, like exceptions do
   (set it to `false` to get the previous behaviour)
+* fixed the deprecation of `Application::add()` in Symfony 7.4, by using `addCommand()`
 
 ## 0.9.5: fixed cache:warmup and #[AsEventListener]
 
