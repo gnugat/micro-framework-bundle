@@ -62,7 +62,7 @@ controllers:
     * few dependencies
     * small API
     * small footprint for better performance
-    * [more information](doc/11-benchmark-2024.md)
+    * [more information](doc/12-benchmark-2026.md)
 * supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
 * supports Routing Attributes
 * there are however some intentional incompatibilities, [more information](doc/20-incompatibility.md)
