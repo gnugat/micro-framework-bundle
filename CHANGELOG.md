@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.8.2: added handle_all_throwables parameter
+
+* added `http_kernel.handle_all_throwables` parameter: set it to `true` for PHP
+  errors (e.g. `TypeError`) to go through the `kernel.exception` event, like
+  exceptions do (requires Symfony 6.2)
+
 ## 0.8.1: backports from 0.9
 
 * fixed `cache:warmup`, it now warms up the cache of the router

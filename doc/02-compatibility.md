@@ -71,6 +71,16 @@ It is still possible to install it by registering `DataCollectors` as well as th
 
 > **Note**: The `ErrorHandler` component is still present as it is a `HttpKernel` dependency.
 
+### PHP errors
+
+By default only exceptions go through the `kernel.exception` event. From Symfony 6.2,
+PHP errors (e.g. `TypeError`) can go through it too, by setting this parameter:
+
+```yaml
+parameters:
+    http_kernel.handle_all_throwables: true
+```
+
 ### HttpCache
 
 No extensions for HttpCache are provided and ESI/fragments are not registered.

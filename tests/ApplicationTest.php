@@ -56,4 +56,15 @@ class ApplicationTest extends TestCase
         self::assertSame('called', $response->headers->get('X-Listener'));
         self::assertSame('called', $response->headers->get('X-Subscriber'));
     }
+
+    /**
+     * @test
+     */
+    public function it_can_convert_php_errors_to_responses(): void
+    {
+        $response = $this->kernel->handle(Request::create('/php-error'));
+
+        self::assertSame(500, $response->getStatusCode());
+        self::assertSame('PHP error', $response->getContent());
+    }
 }
