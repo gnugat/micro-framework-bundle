@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.9.8: fixed internal Extension
+
+* extended the `Extension` class from the DependencyInjection component,
+  as the one from HttpKernel is internal since Symfony 7.1
+
 ## 0.9.7: build directory for cache warmers
 
 * `cache:warmup` now also gives the build directory (`kernel.build_dir`) to the cache warmers
