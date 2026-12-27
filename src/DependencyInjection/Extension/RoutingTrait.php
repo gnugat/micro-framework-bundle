@@ -38,7 +38,9 @@ trait RoutingTrait
 
         if (false === $container->hasParameter('router.resource')) {
             $directory = $container->getParameter('kernel.project_dir').'/config/routings';
-            if ($supportsControllers && !$container->fileExists($directory)) {
+            // Hidden files (e.g. `.gitkeep`) are ignored, they aren't loaded either
+            $hasRoutings = $container->fileExists($directory) && [] !== glob("{$directory}/*");
+            if ($supportsControllers && !$hasRoutings) {
                 $container->setParameter('router.resource', 'routing.controllers');
                 $container->setParameter('router.resource_type', null);
             } else {

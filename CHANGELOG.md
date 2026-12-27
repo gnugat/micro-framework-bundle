@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.9.11: empty routings directory
+
+* fixed applications that have an empty `config/routings/` directory: their routes are now loaded
+  from the controllers (Symfony 7.4), as when there's no directory
+
 ## 0.9.10: routes from controllers
 
 * fixed routes in debug mode: they're now refreshed when the configuration or the controllers change

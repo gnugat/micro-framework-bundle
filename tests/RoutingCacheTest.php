@@ -96,6 +96,22 @@ class RoutingCacheTest extends TestCase
         self::assertSame(404, $this->getExtra(debug: true));
     }
 
+    #[Test]
+    public function it_loads_routes_from_controllers_when_the_routings_directory_is_empty(): void
+    {
+        if (!class_exists(AttributeServicesLoader::class)) {
+            self::markTestSkipped('Loading routes from services requires symfony/routing 7.4');
+        }
+
+        $this->write('config/services.yaml', self::EXTRA_SERVICE);
+        $this->write('config/routings/.gitkeep', '');
+        self::assertSame(200, $this->getExtra(debug: true));
+
+        $this->waitForNewModificationTime();
+        $this->write('config/routings/extra.yaml', self::NO_EXTRA_ROUTE);
+        self::assertSame(404, $this->getExtra(debug: true));
+    }
+
     private function getExtra(bool $debug): int
     {
         $kernel = new TemporaryAppKernel($this->projectDir, $debug);
