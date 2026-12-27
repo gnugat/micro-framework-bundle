@@ -4,6 +4,9 @@
 
 * fixed routes in debug mode: they're now refreshed when the configuration or the controllers change
   (`cache:clear` was needed)
+* added support for the `routing.controllers` resource (Symfony 7.4), to load the routes
+  from the services that have the `#[Route]` attribute.
+  It's used by default when there's no `config/routings/` directory
 
 ## 0.9.9: invokable commands
 

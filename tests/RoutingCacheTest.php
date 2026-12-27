@@ -16,10 +16,12 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Routing\Loader\AttributeServicesLoader;
 use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class RoutingCacheTest extends TestCase
 {
+    private const NO_EXTRA_SERVICE = "services: {}\n";
     private const EXTRA_SERVICE = <<<'YAML'
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
@@ -73,6 +75,25 @@ class RoutingCacheTest extends TestCase
         $this->write('config/routings/extra.yaml', self::EXTRA_ROUTE);
 
         self::assertSame(404, $this->getExtra(debug: false));
+    }
+
+    #[Test]
+    public function it_refreshes_routes_from_controllers_when_debugging(): void
+    {
+        if (!class_exists(AttributeServicesLoader::class)) {
+            self::markTestSkipped('Loading routes from services requires symfony/routing 7.4');
+        }
+
+        $this->write('config/services.yaml', self::NO_EXTRA_SERVICE);
+        self::assertSame(404, $this->getExtra(debug: true));
+
+        $this->waitForNewModificationTime();
+        $this->write('config/services.yaml', self::EXTRA_SERVICE);
+        self::assertSame(200, $this->getExtra(debug: true));
+
+        $this->waitForNewModificationTime();
+        $this->write('config/services.yaml', self::NO_EXTRA_SERVICE);
+        self::assertSame(404, $this->getExtra(debug: true));
     }
 
     private function getExtra(bool $debug): int

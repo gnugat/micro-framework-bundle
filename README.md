@@ -42,7 +42,9 @@ services:
         public: true
 ```
 
-Finally enable Routing Attributes in `config/routings/attributes.yaml`:
+That's it: the routes are loaded from the `#[Route]` attribute of your controllers.
+
+With Symfony 7.3 and lower, this has to be enabled in `config/routings/attributes.yaml`:
 
 ```yaml
 controllers:
