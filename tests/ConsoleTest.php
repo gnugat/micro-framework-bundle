@@ -18,6 +18,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
 use tests\Gnugat\MicroFrameworkBundle\App\BrokenAppKernel;
+use tests\Gnugat\MicroFrameworkBundle\App\CacheWarmer\RecordDirectoriesCacheWarmer;
 
 class ConsoleTest extends TestCase
 {
@@ -60,6 +61,22 @@ class ConsoleTest extends TestCase
         self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
         self::assertFileExists($matcherCache);
         self::assertFileExists($generatorCache);
+    }
+
+    #[Test]
+    public function it_gives_the_cache_and_build_directories_to_cache_warmers(): void
+    {
+        $kernel = new AppKernel('test', false);
+        $application = new KernelApplication($kernel);
+        $application->setAutoExit(false);
+        $app = new ApplicationTester($application);
+
+        $statusCode = $app->run(['cache:warmup']);
+
+        self::assertSame(Command::SUCCESS, $statusCode, $app->getDisplay());
+        $cacheWarmer = $kernel->getContainer()->get(RecordDirectoriesCacheWarmer::class);
+        self::assertSame($kernel->getContainer()->getParameter('kernel.cache_dir'), $cacheWarmer->cacheDir);
+        self::assertSame($kernel->getContainer()->getParameter('kernel.build_dir'), $cacheWarmer->buildDir);
     }
 
     #[Test]

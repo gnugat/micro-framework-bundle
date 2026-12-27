@@ -19,5 +19,6 @@ services:
         arguments:
             - '@cache_warmer'
             - '%kernel.cache_dir%'
+            - '%kernel.build_dir%'
         tags:
             - { name: console.command, command: 'cache:warmup' }
