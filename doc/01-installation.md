@@ -48,9 +48,30 @@ Finally, set up [autowiring and routing attributes](../README.md#installation):
 - the routes are loaded from the `config/routings/` directory,
   so to use `#[Route]` it needs a file with the `attribute` type
 
+Event listeners are then registered with `#[AsEventListener]`:
+
+```php
+<?php
+
+namespace App\EventListener;
+
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
+
+class MyListener
+{
+    #[AsEventListener]
+    public function onKernelResponse(ResponseEvent $event): void
+    {
+        $event->getResponse()->headers->set('X-My-Header', 'my value');
+    }
+}
+```
+
 Make sure to try and debug your application after that:
 
-1. remove the cache `rm -rf var/cache`
+1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
+   (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
 2. try to run the console: `bin/console`
 3. try to browse pages
 4. run your tests
