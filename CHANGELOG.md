@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.9.6: handled PHP errors
+
+* added `http_kernel.handle_all_throwables` parameter: PHP errors (e.g. `TypeError`)
+  now go through the `kernel.exception` event, like exceptions do
+  (set it to `false` to get the previous behaviour)
+* fixed the deprecation of `Application::add()` in Symfony 7.4, by using `addCommand()`
+* fixed the display of errors when commands can't be registered
+
 ## 0.9.5: fixed cache:warmup and #[AsEventListener]
 
 * fixed `cache:warmup`, it now warms up the cache of the router
@@ -31,6 +39,15 @@
 
 - Removed ExitCode (use Symfony\Component\Console\Command constants instead)
 - Removed support for `ContainerAwareCommand`, as it's been removed from Symfony 7
+
+## 0.8.2: added handle_all_throwables parameter
+
+* added `http_kernel.handle_all_throwables` parameter: set it to `true` for PHP
+  errors (e.g. `TypeError`) to go through the `kernel.exception` event, like
+  exceptions do (requires Symfony 6.2)
+* fixed commands that only set their name in `configure()`: they weren't registered
+* fixed the display of errors when commands can't be registered
+* removed cache files added by mistake in 0.8.1
 
 ## 0.8.1: backports from 0.9
 

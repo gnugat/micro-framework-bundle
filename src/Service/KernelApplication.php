@@ -16,7 +16,9 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Command\ListCommand;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\HttpKernel\KernelInterface;
@@ -90,6 +92,24 @@ class KernelApplication extends Application
     }
 
     /**
+     * Replaces `add()` since Symfony 7.4.
+     */
+    public function addCommand(callable|Command $command): ?Command
+    {
+        $this->registerCommands();
+
+        if (!method_exists(Application::class, 'addCommand')) {
+            if (!$command instanceof Command) {
+                throw new \LogicException('Using callables as commands requires symfony/console 7.4 or higher.');
+            }
+
+            return parent::add($command);
+        }
+
+        return parent::addCommand($command);
+    }
+
+    /**
      * symfony/symfony#23836: Catch Fatal errors in commands registration
      * symfony/symfony#26288: Show unregistered command warning at the end of the list command.
      */
@@ -131,7 +151,7 @@ class KernelApplication extends Application
             if ($bundle instanceof Bundle) {
                 try {
                     $bundle->registerCommands($this);
-                } catch (\Trowable $e) {
+                } catch (\Throwable $e) {
                     $this->registrationErrors[] = $e;
                 }
             }
@@ -149,7 +169,7 @@ class KernelApplication extends Application
             foreach ($container->getParameter('console.command.ids') as $id) {
                 if (!isset($lazyCommandIds[$id])) {
                     try {
-                        $this->add($container->get($id));
+                        $this->addCommand($container->get($id));
                     } catch (\Throwable $e) {
                         $this->registrationErrors[] = $e;
                     }

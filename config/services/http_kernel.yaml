@@ -1,3 +1,6 @@
+parameters:
+    http_kernel.handle_all_throwables: true
+
 services:
     http_kernel:
         class: 'Symfony\Component\HttpKernel\HttpKernel'
@@ -6,6 +9,8 @@ services:
             - '@event_dispatcher'
             - '@service_controller_resolver'
             - '@request_stack'
+            - ~ # Default argument resolver
+            - '%http_kernel.handle_all_throwables%'
 
     'Symfony\Component\HttpKernel\HttpKernelInterface':
         alias: http_kernel
