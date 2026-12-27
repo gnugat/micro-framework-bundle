@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.9.6: handled PHP errors
+
+* added `http_kernel.handle_all_throwables` parameter: PHP errors (e.g. `TypeError`)
+  now go through the `kernel.exception` event, like exceptions do
+  (set it to `false` to get the previous behaviour)
+
 ## 0.9.5: fixed cache:warmup and #[AsEventListener]
 
 * fixed `cache:warmup`, it now warms up the cache of the router
