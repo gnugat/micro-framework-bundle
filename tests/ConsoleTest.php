@@ -17,6 +17,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
+use tests\Gnugat\MicroFrameworkBundle\App\BrokenAppKernel;
 
 class ConsoleTest extends TestCase
 {
@@ -80,5 +81,21 @@ class ConsoleTest extends TestCase
         self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
         self::assertStringContainsString('cache:warmup', $this->app->getDisplay());
         self::assertSame([], $deprecations);
+    }
+
+    #[Test]
+    public function it_displays_the_errors_of_commands_that_could_not_be_registered(): void
+    {
+        $application = new KernelApplication(new BrokenAppKernel('broken', false));
+        $application->setAutoExit(false);
+        $app = new ApplicationTester($application);
+
+        $statusCode = $app->run(['list'], ['capture_stderr_separately' => true]);
+
+        self::assertSame(Command::SUCCESS, $statusCode, $app->getErrorOutput());
+        self::assertStringContainsString('cache:warmup', $app->getDisplay());
+        self::assertStringContainsString('Some commands could not be registered', $app->getErrorOutput());
+        self::assertStringContainsString('Broken bundle commands', $app->getErrorOutput());
+        self::assertStringContainsString('Broken command service', $app->getErrorOutput());
     }
 }

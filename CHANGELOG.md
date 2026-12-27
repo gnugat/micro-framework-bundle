@@ -6,6 +6,7 @@
   now go through the `kernel.exception` event, like exceptions do
   (set it to `false` to get the previous behaviour)
 * fixed the deprecation of `Application::add()` in Symfony 7.4, by using `addCommand()`
+* fixed the display of errors when commands can't be registered
 
 ## 0.9.5: fixed cache:warmup and #[AsEventListener]
 

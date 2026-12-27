@@ -11,6 +11,7 @@ services:
         exclude:
             - '../config/'
             - '../AppKernel.php'
+            - '../BrokenAppKernel.php'
 
     tests\Gnugat\MicroFrameworkBundle\App\Game\Public\:
         resource: '../Game/Public'
