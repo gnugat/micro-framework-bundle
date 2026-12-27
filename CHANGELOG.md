@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.8.1: backports from 0.9
+
+* fixed `cache:warmup`, it now warms up the cache of the router
+
 ## 0.8.0: Symfony 6 support
 
 * Upgraded support to Symfony 6
