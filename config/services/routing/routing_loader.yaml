@@ -33,3 +33,27 @@ services:
             - '@service_container'
         tags:
             - { name: routing.loader }
+
+    routing.loader.attribute:
+        class: 'Gnugat\MicroFrameworkBundle\Routing\AttributeRouteControllerLoader'
+        arguments:
+            - ~
+            - '%kernel.environment%'
+        tags:
+            - { name: routing.loader }
+
+    routing.loader.attribute.directory:
+        class: 'Symfony\Component\Routing\Loader\AnnotationDirectoryLoader'
+        arguments:
+            - '@file_locator'
+            - '@routing.loader.attribute'
+        tags:
+            - { name: routing.loader }
+
+    routing.loader.attribute.file:
+        class: 'Symfony\Component\Routing\Loader\AnnotationFileLoader'
+        arguments:
+            - '@file_locator'
+            - '@routing.loader.attribute'
+        tags:
+            - { name: routing.loader }
