@@ -40,6 +40,11 @@
 - Removed ExitCode (use Symfony\Component\Console\Command constants instead)
 - Removed support for `ContainerAwareCommand`, as it's been removed from Symfony 7
 
+## 0.8.3: fixed routing deprecations
+
+* fixed the deprecations of the `Annotation*Loader` classes in Symfony 6.4, by using the `Attribute*Loader` ones
+  (requires `symfony/routing` 6.4)
+
 ## 0.8.2: added handle_all_throwables parameter
 
 * added `http_kernel.handle_all_throwables` parameter: set it to `true` for PHP
