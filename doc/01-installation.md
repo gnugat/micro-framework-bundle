@@ -54,9 +54,20 @@ services:
         public: true
 ```
 
-The routes are loaded from the files in the `config/routings/` directory
+The routes are loaded from the `#[Route]` attribute of the controllers
 (`config/routes.yaml` and `config/routes/` can be deleted).
-Create `config/routings/attributes.yaml` to use the `#[Route]` attribute:
+
+To load other routes (e.g. the ones of a third party bundle), create files in the
+`config/routings/` directory. Once it exists, only these files are used, so the routes
+of the controllers need to be added there too, for example in `config/routings/attributes.yaml`:
+
+```yaml
+controllers:
+    resource: routing.controllers
+```
+
+With Symfony 7.3 and lower, `routing.controllers` isn't supported, and the `config/routings/`
+directory is required. Use the directory of the controllers instead:
 
 ```yaml
 controllers:
