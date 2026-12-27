@@ -2,10 +2,10 @@
 
 `MicroFrameworkBundle` can be installed in new and existing applications.
 
-Here's how to create a new Symfony project:
+Here's how to create a new Symfony 7 project:
 
 ```console
-composer create-project symfony/skeleton my_project_directory
+composer create-project symfony/skeleton:"7.4.*" my_project_directory
 cd my_project_directory
 ```
 
