@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.9.9: invokable commands
+
+* added support for invokable commands (Symfony 7.3): classes with `#[AsCommand]`
+  and an `__invoke()` method, which don't extend `Command`
+
 ## 0.9.8: fixed internal Extension
 
 * extended the `Extension` class from the DependencyInjection component,

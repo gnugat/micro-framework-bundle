@@ -12,8 +12,10 @@
 namespace tests\Gnugat\MicroFrameworkBundle;
 
 use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
@@ -46,6 +48,39 @@ class ConsoleTest extends TestCase
             $statusCode,
             $this->app->getDisplay(),
         );
+    }
+
+    #[Test]
+    #[DataProvider('invokableCommandNames')]
+    public function it_runs_invokable_commands(string $commandName): void
+    {
+        $this->skipIfInvokableCommandsAreNotSupported();
+
+        $statusCode = $this->app->run([$commandName, 'name' => 'Igor']);
+
+        self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
+        self::assertSame("Hello Igor\n", $this->app->getDisplay(true));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function invokableCommandNames(): iterable
+    {
+        yield 'name' => ['greet'];
+        yield 'alias' => ['hi'];
+    }
+
+    #[Test]
+    public function it_describes_invokable_commands(): void
+    {
+        $this->skipIfInvokableCommandsAreNotSupported();
+
+        $statusCode = $this->app->run(['help', 'command_name' => 'greet']);
+
+        self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
+        self::assertStringContainsString('Greets someone', $this->app->getDisplay());
+        self::assertStringContainsString('Give it a name', $this->app->getDisplay());
     }
 
     #[Test]
@@ -114,5 +149,12 @@ class ConsoleTest extends TestCase
         self::assertStringContainsString('Some commands could not be registered', $app->getErrorOutput());
         self::assertStringContainsString('Broken bundle commands', $app->getErrorOutput());
         self::assertStringContainsString('Broken command service', $app->getErrorOutput());
+    }
+
+    private function skipIfInvokableCommandsAreNotSupported(): void
+    {
+        if (!class_exists(Argument::class)) {
+            self::markTestSkipped('Invokable commands require symfony/console 7.3');
+        }
     }
 }
