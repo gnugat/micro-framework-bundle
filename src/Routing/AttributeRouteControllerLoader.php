@@ -11,15 +11,15 @@
 
 namespace Gnugat\MicroFrameworkBundle\Routing;
 
-use Symfony\Component\Routing\Loader\AnnotationClassLoader;
+use Symfony\Component\Routing\Loader\AttributeClassLoader;
 use Symfony\Component\Routing\Route;
 
 /**
  * Sets the Route's default `_controller` value to the controller's <class_name>::<method_name>.
  */
-class AttributeRouteControllerLoader extends AnnotationClassLoader
+class AttributeRouteControllerLoader extends AttributeClassLoader
 {
-    protected function configureRoute(Route $route, \ReflectionClass $class, \ReflectionMethod $method, object $annot): void
+    protected function configureRoute(Route $route, \ReflectionClass $class, \ReflectionMethod $method, object $attr): void
     {
         $route->setDefault('_controller', $class->getName().'::'.$method->getName());
     }
