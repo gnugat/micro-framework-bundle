@@ -12,6 +12,8 @@ services:
             - '../config/'
             - '../AppKernel.php'
             - '../BrokenAppKernel.php'
+            - '../Extra/'
+            - '../TemporaryAppKernel.php'
 
     tests\Gnugat\MicroFrameworkBundle\App\Game\Public\:
         resource: '../Game/Public'

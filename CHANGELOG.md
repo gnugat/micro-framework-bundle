@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.9.10: routes from controllers
+
+* fixed routes in debug mode: they're now refreshed when the configuration or the controllers change
+  (`cache:clear` was needed)
+
 ## 0.9.9: invokable commands
 
 * added support for invokable commands (Symfony 7.3): classes with `#[AsCommand]`
