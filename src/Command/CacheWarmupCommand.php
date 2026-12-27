@@ -22,6 +22,7 @@ class CacheWarmupCommand extends Command
     public function __construct(
         private CacheWarmerInterface $cacheWarmer,
         private string $cacheDir,
+        private ?string $buildDir = null,
     ) {
         parent::__construct();
     }
@@ -50,7 +51,7 @@ class CacheWarmupCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $io->comment("Warming up the cache (<info>{$this->cacheDir}</info>)");
 
-        $this->cacheWarmer->warmup($this->cacheDir);
+        $this->cacheWarmer->warmUp($this->cacheDir, $this->buildDir);
 
         $io->success('Cache warmed up');
 

@@ -20,3 +20,8 @@ services:
     tests\Gnugat\MicroFrameworkBundle\App\Controller\:
         resource: '../Controller/'
         public: true
+
+    tests\Gnugat\MicroFrameworkBundle\App\CacheWarmer\RecordDirectoriesCacheWarmer:
+        public: true
+        tags:
+            - { name: kernel.cache_warmer }

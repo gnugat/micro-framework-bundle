@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.9.7: build directory for cache warmers
+
+* `cache:warmup` now also gives the build directory (`kernel.build_dir`) to the cache warmers
+
 ## 0.9.6: handled PHP errors
 
 * added `http_kernel.handle_all_throwables` parameter: PHP errors (e.g. `TypeError`)
