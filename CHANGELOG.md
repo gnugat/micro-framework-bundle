@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.9.5: fixed cache:warmup
+
+* fixed `cache:warmup`, it now warms up the cache of the router
+
 ## 09.4: dropped controller methord arguments
 
 * controller methods now can only receive a Request argument

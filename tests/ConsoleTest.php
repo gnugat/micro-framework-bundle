@@ -45,4 +45,19 @@ class ConsoleTest extends TestCase
             $this->app->getDisplay(),
         );
     }
+
+    #[Test]
+    public function it_warms_up_the_router_cache(): void
+    {
+        $matcherCache = __DIR__.'/../var/cache/test/url_matching_routes.php';
+        $generatorCache = __DIR__.'/../var/cache/test/url_generating_routes.php';
+        @unlink($matcherCache);
+        @unlink($generatorCache);
+
+        $statusCode = $this->app->run(['cache:warmup']);
+
+        self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
+        self::assertFileExists($matcherCache);
+        self::assertFileExists($generatorCache);
+    }
 }
