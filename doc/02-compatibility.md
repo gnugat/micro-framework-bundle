@@ -34,7 +34,7 @@ it expects them to be "micro bundles".
 This would typically be bundles registering a third party library services into
 the Dependency Injection Container.
 
-> **Note**: Most bundles specify `symfony/framework-bundle` as a composer dependecy,
+> **Note**: Most bundles specify `symfony/framework-bundle` as a composer dependency,
 > when they could instead specify only the components they actually depend on.
 >
 > They might still be compatible with `MicroFrameworkBundle` (but they'll download
@@ -43,8 +43,8 @@ the Dependency Injection Container.
 > This could be solved by contributing to them. Here's an example:
 >
 > * an empty bundle only requires the `symfony/http-kernel` and `symfony/dependency-injection`
-> * a bundle providing Event Listeners also requires `symfony/event-dispacther`
-> * a bundle embeding YAML configuration also requires `symfony/yaml`
+> * a bundle providing Event Listeners also requires `symfony/event-dispatcher`
+> * a bundle embedding YAML configuration also requires `symfony/yaml`
 
 In the next sub-sections we're going to review `FrameworkBundle` specific features
 that third party bundles might depend on, and see how this can affect compatibility
@@ -74,7 +74,7 @@ Kernel to access its registered bundles.
 
 ### Missing Dependencies
 
-To follow the "add what you need" micro framework philosohpy, there are many components
+To follow the "add what you need" micro framework philosophy, there are many components
 present in `FrameworkBundle` that are absent from `MicroFrameworkBundle`:
 
 * `symfony/asset`

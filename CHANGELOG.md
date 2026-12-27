@@ -6,7 +6,7 @@
 * fixed `#[AsEventListener]` when the event is only given by the type of the
   argument of the method
 
-## 09.4: dropped controller methord arguments
+## 0.9.4: dropped controller method arguments
 
 * controller methods now can only receive a Request argument
 
@@ -25,7 +25,7 @@
 
 ## 0.9.0: Symfony 7 support
 
-* Upgraded support to Symfony 6
+* Upgraded support to Symfony 7
 * Upgraded support to PHP 8.2 (accordingly with Symfony 7)
 * Upgraded tests to PHPUnit 11
 

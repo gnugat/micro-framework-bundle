@@ -27,7 +27,7 @@ class MyController
     #[Route('/my-path', methods: ['GET'], name: self::class)]
     public function myAction(Request $request): Response
     {
-        $result = $this->myService->doesSometing(
+        $result = $this->myService->doesSomething(
             $request->query->get('query_argument', 'default'),
         );
 
