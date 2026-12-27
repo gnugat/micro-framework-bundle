@@ -5,6 +5,9 @@
 * added `http_kernel.handle_all_throwables` parameter: set it to `true` for PHP
   errors (e.g. `TypeError`) to go through the `kernel.exception` event, like
   exceptions do (requires Symfony 6.2)
+* fixed commands that only set their name in `configure()`: they weren't registered
+* fixed the display of errors when commands can't be registered
+* removed cache files added by mistake in 0.8.1
 
 ## 0.8.1: backports from 0.9
 
