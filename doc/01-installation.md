@@ -34,13 +34,19 @@ Then in the `config/bundles.php` file by replacing:
 
 Next, the `framework` configuration key needs to be removed:
 
-- from `config/services.yml`
+- from `config/services.yaml`
 - or in `config/packages/`
 
-Finally in the `bin/console` file, replace:
+Then in the `bin/console` file, replace:
 
 - `Symfony\Bundle\FrameworkBundle\Console\Application`
 - with `Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application`.
+
+Finally, set up [autowiring and routing attributes](../README.md#installation):
+
+- controllers have to be public services
+- the routes are loaded from the `config/routings/` directory,
+  so to use `#[Route]` it needs a file with the `attribute` type
 
 Make sure to try and debug your application after that:
 

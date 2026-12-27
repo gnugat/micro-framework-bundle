@@ -19,6 +19,12 @@
 template:
     url: https://github.com/CouscousPHP/Template-Light.git
 
+scripts:
+    after:
+        # The template comes with its own license, which replaces ours
+        - mv .couscous/generated/LICENSE .couscous/generated/LICENSE-Template-Light
+        - cp LICENSE .couscous/generated/LICENSE
+
 baseUrl: https://gnugat.github.io/micro-framework-bundle
 
 title: Symfony Micro Framework Bundle
