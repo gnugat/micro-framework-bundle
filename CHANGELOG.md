@@ -1,6 +1,12 @@
 # CHANGELOG
 
-## 09.4: dropped controller methord arguments
+## 0.9.5: fixed cache:warmup and #[AsEventListener]
+
+* fixed `cache:warmup`, it now warms up the cache of the router
+* fixed `#[AsEventListener]` when the event is only given by the type of the
+  argument of the method
+
+## 0.9.4: dropped controller method arguments
 
 * controller methods now can only receive a Request argument
 
@@ -19,12 +25,20 @@
 
 ## 0.9.0: Symfony 7 support
 
-* Upgraded support to Symfony 6
+* Upgraded support to Symfony 7
 * Upgraded support to PHP 8.2 (accordingly with Symfony 7)
 * Upgraded tests to PHPUnit 11
 
 - Removed ExitCode (use Symfony\Component\Console\Command constants instead)
 - Removed support for `ContainerAwareCommand`, as it's been removed from Symfony 7
+
+## 0.8.1: backports from 0.9
+
+* fixed `cache:warmup`, it now warms up the cache of the router
+* added support for controllers as services with the `Class::method` format
+* added support for routing attributes (`#[Route()]`)
+* added autoconfiguration for commands, event subscribers and `#[AsEventListener]`
+* allowed event listeners to use the class of the event instead of its name
 
 ## 0.8.0: Symfony 6 support
 

@@ -5,7 +5,7 @@ at least not out of the box.
 
 ## Controller method arguments
 
-With the Micro Framework Bundle, your controller actions can only have a `Request` argument:
+With the Micro Framework Bundle, your controller actions should only have a `Request` argument:
 
 ```php
 <?php
@@ -24,10 +24,11 @@ class MyController
     ) {
     }
 
-    #[Route('/my-path', methods: ['GET'], name: self::class)]
+    #[Route('/my-path/{id}', name: 'my_path', methods: ['GET'])]
     public function myAction(Request $request): Response
     {
-        $result = $this->myService->doesSometing(
+        $result = $this->myService->doesSomething(
+            $request->attributes->get('id'), // route parameter
             $request->query->get('query_argument', 'default'),
         );
 
@@ -43,3 +44,29 @@ which allows you to either inject services, or route parameters.
 
 > **Note**: Symfony's official Framework Bundle also provides an `AbstractController`,
 > which provides shortcut methods. There are no such class in the Micro Framework Bundle.
+
+## Private controllers
+
+Controllers are retrieved from the container, so they have to be public services:
+
+```yaml
+services:
+    App\Controller\:
+        resource: '../src/Controller/'
+        public: true
+```
+
+In Symfony's official Framework Bundle, `#[AsController]` takes care of this.
+
+## Framework configuration
+
+There's no `framework` configuration key: the bundle only has a few parameters,
+which can be set in `config/services.yaml`:
+
+* `router.resource`: where the routes are, `%kernel.project_dir%/config/routings` by default
+* `router.resource_type`: how to load them, `directory` by default
+
+## Console commands
+
+The only commands provided are `cache:clear` and `cache:warmup`: there's no
+`debug:container`, `debug:router`, `lint:container`, etc.

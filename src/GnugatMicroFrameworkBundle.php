@@ -14,11 +14,14 @@ namespace Gnugat\MicroFrameworkBundle;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheClearerCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheWarmerCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RoutingResolverCompilerPass;
+use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\DependencyInjection\AddConsoleCommandPass;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
 use Symfony\Component\EventDispatcher\DependencyInjection\RegisterListenersPass;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
+use Symfony\Component\HttpKernel\KernelEvents;
 
 class GnugatMicroFrameworkBundle extends Bundle
 {
@@ -28,6 +31,11 @@ class GnugatMicroFrameworkBundle extends Bundle
         $container->addCompilerPass(new CacheClearerCompilerPass());
         $container->addCompilerPass(new CacheWarmerCompilerPass());
         $container->addCompilerPass(new RoutingResolverCompilerPass());
+        // Allows listeners to use the class of the event (e.g. `ResponseEvent`) as well as its name (e.g. `kernel.response`)
+        $container->addCompilerPass(new AddEventAliasesPass(array_merge(
+            ConsoleEvents::ALIASES,
+            KernelEvents::ALIASES,
+        )));
         $container->addCompilerPass(
             new RegisterListenersPass(),
             PassConfig::TYPE_BEFORE_REMOVING,

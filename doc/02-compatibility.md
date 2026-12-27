@@ -2,7 +2,7 @@
 
 > **TL;DR**: Bundles that only integrate libraries are recommended.
 
-[Symfony](http://symfony.com) has a large community which is very keen at contributing,
+[Symfony](https://symfony.com) has a large community which is very keen at contributing,
 resulting in a considerable number of bundles.
 
 Those usually embed any of the following:
@@ -16,25 +16,25 @@ They can also include resources such as templates, assets and schema.
 
 Are they all compatible with `MicroFrameworkBundle`?
 
-> **Note**: To find Symfony bundles, have a look at [knpbundles](http://knpbundles.com/)
-> or [packagist](https://packagist.org/search/?q=Symfony%20Bundle).
+> **Note**: To find Symfony bundles, have a look at
+> [packagist](https://packagist.org/?type=symfony-bundle).
 
 ## Officially Supported Bundles
 
 First of all, here's a list of bundles `MicroFrameworkBundle` commits to support:
 
-* [symfony/monolog-bundle](http://symfony.com/doc/current/cookbook/logging/monolog.html)
+* [symfony/monolog-bundle](https://symfony.com/doc/current/logging.html)
 
 These may change in the future.
 
-## Criterias of compatibility
+## Criteria of compatibility
 
 `MicroFrameworkBundle` has a highly opinionated take on third party bundles:
 it expects them to be "micro bundles".
 This would typically be bundles registering a third party library services into
 the Dependency Injection Container.
 
-> **Note**: Most bundles specify `symfony/framework-bundle` as a composer dependecy,
+> **Note**: Most bundles specify `symfony/framework-bundle` as a composer dependency,
 > when they could instead specify only the components they actually depend on.
 >
 > They might still be compatible with `MicroFrameworkBundle` (but they'll download
@@ -43,12 +43,26 @@ the Dependency Injection Container.
 > This could be solved by contributing to them. Here's an example:
 >
 > * an empty bundle only requires the `symfony/http-kernel` and `symfony/dependency-injection`
-> * a bundle providing Event Listeners also requires `symfony/event-dispacther`
-> * a bundle embeding YAML configuration also requires `symfony/yaml`
+> * a bundle providing Event Listeners also requires `symfony/event-dispatcher`
+> * a bundle embedding YAML configuration also requires `symfony/yaml`
 
 In the next sub-sections we're going to review `FrameworkBundle` specific features
 that third party bundles might depend on, and see how this can affect compatibility
 as well as how to fix it.
+
+### Autoconfiguration
+
+Services with the following interfaces, parent classes and attributes are
+automatically tagged, when `autoconfigure` is enabled:
+
+* console: `Command` (and `#[AsCommand]`)
+* event dispatcher: `EventDispatcherInterface`, `EventSubscriberInterface` and `#[AsEventListener]`
+* HTTP kernel: `CacheClearerInterface`, `CacheWarmerInterface` and `DataCollectorInterface`
+* config: `ResourceCheckerInterface`
+* dependency injection: `EnvVarLoaderInterface`, `EnvVarProcessorInterface`, `ServiceLocator` and `ResetInterface`
+
+Bundles that rely on `FrameworkBundle` to tag anything else (e.g. message
+handlers, validators or normalizers) need these services to be tagged manually.
 
 ### Debug Toolbar and Profiler
 
@@ -58,56 +72,57 @@ dependency on frontend tools (which we might not need if we're only creating API
 It is still possible to install it by registering `DataCollectors` as well as the
 `Profiler`.
 
-> **Note**: The `Debug` component is still present as it is a `HttpKernel` dependency.
+> **Note**: The `ErrorHandler` component is still present as it is a `HttpKernel` dependency.
 
 ### HttpCache
 
-No extensions for HttpCache are provided and ESI/fragements are not registered.
+No extensions for HttpCache are provided and ESI/fragments are not registered.
 
 ### Console
 
 `FrameworkBundle` provides its own Console `Application` that wraps the
 Kernel to access its registered bundles.
 
-> **Note**: Some bundles, like `DoctrineBundle`, have a direct dependency on
-> `FrameworkBundle`'s console `Application` making them incompatible with `MicroFrameworkBundle`.
+`MicroFrameworkBundle` has its own: `Gnugat\MicroFrameworkBundle\Service\KernelApplication`.
+
+> **Note**: Commands with a direct dependency on `FrameworkBundle`'s console `Application`
+> are incompatible with `MicroFrameworkBundle`.
 
 ### Missing Dependencies
 
-To follow the "add what you need" micro framework philosohpy, there are many components
-present in `FrameworkBundle` that are absent from `MicroFrameworkBundle`:
+To follow the "add what you need" micro framework philosophy, `symfony/cache`
+isn't installed, although `FrameworkBundle` requires it.
 
-* `symfony/asset`
-* `symfony/cache`
-* `symfony/security-core`
-* `symfony/security-csrf`
-* `symfony/stopwatch`
-* `symfony/templating`
-* `symfony/translation`
+`FrameworkBundle` also has some configuration for many optional components.
+`MicroFrameworkBundle` doesn't have any for these ones, so their services have to
+be set up manually:
 
-No configuration is provided for `FrameworkBundle` "optional" dependencies:
-
-* `symfony/browser-kit`
-* `symfony/expression-language`
+* `symfony/asset` and `symfony/asset-mapper`
 * `symfony/form`
-* `symfony/process`
-* `symfony/property-access`
-* `symfony/property-info`
-* `symfony/security`
+* `symfony/html-sanitizer`
+* `symfony/http-client`
+* `symfony/lock` and `symfony/semaphore`
+* `symfony/mailer` and `symfony/mime`
+* `symfony/messenger`
+* `symfony/notifier`
+* `symfony/property-access` and `symfony/property-info`
+* `symfony/rate-limiter`
+* `symfony/scheduler`
+* `symfony/security-csrf`
 * `symfony/serializer`
+* `symfony/stopwatch`
+* `symfony/translation`
+* `symfony/uid`
 * `symfony/validator`
-
-Finally, some third party libraries have also been removed:
-
-* `doctrine/annotations`
-* `doctrine/cache`
+* `symfony/web-link`
+* `symfony/workflow`
 
 ## Conclusion
 
 A micro framework requires micro bundles. Most third party bundles might not be
 compatible with `MicroFrameworkBundle` because of:
 
-* their hard dependency on `FrameworkBundle` specific classes (`Controller`, `ContainerAwareCommand`, etc)
+* their hard dependency on `FrameworkBundle` specific classes (`AbstractController`, `Console\Application`, etc)
 * their tendency to try to solve 80% of most use cases, instead of following a "add what you need" philosophy
 
 But with a bit of work they can be used.

@@ -21,7 +21,7 @@ return [
 ];
 ```
 
-Next, set up autowiring / autoconfigure in `config/services.yaml:
+Next, set up autowiring / autoconfigure in `config/services.yaml`:
 
 ```yaml
 services:
@@ -46,9 +46,9 @@ Finally enable Routing Attributes in `config/routings/attributes.yaml`:
 
 ```yaml
 controllers:
-    resource:                  
-        path: ../../src/Controller/     
-        namespace: App\Controller       
+    resource:
+        path: ../../src/Controller/
+        namespace: App\Controller
     type: attribute
 ```
 
@@ -58,12 +58,12 @@ controllers:
 
 * compatible with most third party bundles, [more information](doc/02-compatibility.md)
 * micro framework spirit, including:
-    * "add what you need" philosohpy
+    * "add what you need" philosophy
     * few dependencies
     * small API
     * small footprint for better performance
     * [more information](doc/11-benchmark-2024.md)
-* supports autowiring/autoconfiguration
+* supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
 * supports Routing Attributes
 * there are however some intentional incompatibilities, [more information](doc/20-incompatibility.md)
 
