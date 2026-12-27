@@ -51,4 +51,12 @@ class ApplicationTest extends TestCase
             $response->getContent(),
         );
     }
+
+    #[Test]
+    public function it_autoconfigures_event_listeners(): void
+    {
+        $response = $this->kernel->handle(Request::create('/fizz-buzz?index=15'));
+
+        self::assertSame('called', $response->headers->get('X-Listener'));
+    }
 }

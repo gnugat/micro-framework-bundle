@@ -1,8 +1,10 @@
 # CHANGELOG
 
-## 0.9.5: fixed cache:warmup
+## 0.9.5: fixed cache:warmup and #[AsEventListener]
 
 * fixed `cache:warmup`, it now warms up the cache of the router
+* fixed `#[AsEventListener]` when the event is only given by the type of the
+  argument of the method
 
 ## 09.4: dropped controller methord arguments
 
