@@ -46,7 +46,7 @@ menu:
 
         benchmark:
             text: Benchmark
-            relativeUrl: doc/11-benchmark-2024.html
+            relativeUrl: doc/12-benchmark-2026.html
 
         incompatibility:
             text: Incompatibility
