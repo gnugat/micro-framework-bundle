@@ -1,131 +1,70 @@
 # Installation
 
-`MicroFrameworkBundle` can be installed in new applications as well as existing
-ones.
+`MicroFrameworkBundle` can be installed in new and existing applications.
 
-We're going to review first the Empty Edition, then the Standard Edition and
-we'll see what we need to consider for existing applications.
-
-## Empty Edition
-
-[Symfony](http://symfony.com) applications can be created using distributions,
-for example the [Empty Edition](http://github.com/gnugat/symfony-empty-edition):
+Here's how to create a new Symfony 6 project:
 
 ```
-composer create-project gnugat/symfony-empty-edition
-cd symfony-empty-edition
+symfony new --version=6.4 my_project_directory
+cd my_project_directory
 ```
 
-Then we need to replace `FrameworkBundle` by `MicroFrameworkBundle`, first in the
+Now we need to replace `FrameworkBundle` by `MicroFrameworkBundle`, first in the
 composer dependencies:
 
 ```
-composer require 'gnugat/micro-framework-bundle'
+composer require 'gnugat/micro-framework-bundle:^0.8'
 composer remove --update-with-dependencies 'symfony/framework-bundle'
 ```
 
-Then in the `app/AppKernel.php` file by replacing `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
-with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`.
+> **Note**: With Symfony Flex, the `symfony/symfony` global package is installed,
+> and it contains the `symfony/framework-bundle package`.
 
-Next, the `framework` configuration key needs to be removed from `app/config/config.yml`.
+Then in the `config/bundles.php` file by replacing:
 
-Finally, in the `bin/console` file
-replace `Symfony\Bundle\FrameworkBundle\Console\Application`
-with `Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application`.
+- `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
+- with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
 
-## Standard Edition
+Next, the `framework` configuration key needs to be removed:
 
-There's an official distribution: [Standard Edition](https://github.com/symfony/symfony-standard).
-It provides pre-installed libraries, but it can be installed in the same manner:
+- from `config/services.yaml`
+- or in `config/packages/`
 
-```
-composer create-project symfony/framework-standard-edition
-cd framework-standard-edition
-composer require 'gnugat/micro-framework-bundle'
-```
+Then in the `bin/console` file, replace:
 
-Then we need to clean `app/AppKernel.php` file by removing the following bundles:
+- `Symfony\Bundle\FrameworkBundle\Console\Application`
+- with `Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application`.
 
-* `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
-* `Doctrine\Bundle\DoctrineBundle\DoctrineBundle` (depends on FrameworkBundle specific console Application)
-* `Sensio\Bundle\FrameworkExtraBundle\SensioFrameworkExtraBundle` (depends on annotations)
-* `Symfony\Bundle\TwigBundle\TwigBundle` (depends on assets)
-* `Symfony\Bundle\WebProfilerBundle\WebProfilerBundle` (depends on data collectors)
+Finally, set up [autowiring and routing attributes](../README.md#installation):
 
-Don't forget to add `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`.
+- controllers have to be public services
+- the routes are loaded from the `config/routings/` directory,
+  so to use `#[Route]` it needs a file with the `attribute` type
 
-Next remove configuration for the following keys in `app/config/config*.yml`:
+Event listeners are then registered with `#[AsEventListener]`:
 
-* `framework`
-* `doctrine` (as well as `database_*` parameters)
-* `web_profiler`
-* `twig`
+```php
+<?php
 
-Extra steps are required for routing:
+namespace App\EventListener;
 
-1. create a `app/config/routings` directory
-2. move `app/config/routing.yml` to `app/config/routings/app.yml`
-3. switch from annotation to YAML routing configuration in `app/config/routings/app.yml`:
-   ```
-   homepage:
-    path: /
-    defaults:
-        _controller: app.default_controller:indexAction
-    methods:
-        - GET
-   ```
-4. configure `AppBundle\Controller\DefaultController` as a service in `app/config/services.yml`:
-    ```
-    services:
-        app.default_controller:
-            class: AppBundle\Controller\DefaultController
-    ```
-5. remove `FrameworkBundle` classes from `src/AppBundle/Controller/DefaultController.php`:
-    ```php
-    <?php
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
-    namespace AppBundle\Controller;
-
-    use Symfony\Component\HttpFoundation\Request;
-    use Symfony\Component\HttpFoundation\Response;
-
-    class DefaultController
+class MyListener
+{
+    #[AsEventListener]
+    public function onKernelResponse(ResponseEvent $event): void
     {
-        public function indexAction(Request $request)
-        {
-            return new Response('Hello world');
-        }
+        $event->getResponse()->headers->set('X-My-Header', 'my value');
     }
-    ```
-6. remove `app/config/routing_dev.yml`
-
-Finally, in the `bin/console` file
-replace `Symfony\Bundle\FrameworkBundle\Console\Application`
-with `Gnugat\MicroFrameworkBundle\Console\KernelApplication as Application`.
-
-> **Note**: Since `symfony/symfony` is specified as a requirement in `composer.json`,
-> `FrameworkBundle` and the removed bundles are still present in the vendors.
-> To get rid of them, specificy instead the actual list of component and bundles.
-
-## Existing Applications
-
-Replacing `FrameworkBundle` with `MicroFrameworkBundle` might be tricky. Here's
-a small guide on how to do so.
-
-The first step is to make sure everything is saved, in case we might need to rollback.
-With git we can commit everything or statsh them.
-
-Then we need to install the bundle:
-
-```
-composer require 'gnugat/micro-framework-bundle'
+}
 ```
 
-And register it in `app/AppKernel.php` by replacing `FrameworkBundle`.
+Make sure to try and debug your application after that:
 
-The next steps are iterations of "try and debug":
-
-1. remove the cache `rm -rf var/cache`
+1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
+   (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
 2. try to run the console: `bin/console`
 3. try to browse pages
 4. run your tests
