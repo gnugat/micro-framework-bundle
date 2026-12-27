@@ -3,6 +3,7 @@
 ## 0.8.1: backports from 0.9
 
 * fixed `cache:warmup`, it now warms up the cache of the router
+* added support for controllers as services with the `Class::method` format
 
 ## 0.8.0: Symfony 6 support
 

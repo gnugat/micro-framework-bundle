@@ -51,4 +51,20 @@ class ThirdPartyBundleTest extends TestCase
             $response->getContent(),
         );
     }
+
+    /**
+     * @test
+     */
+    public function it_can_load_bundle_controllers_with_the_class_method_format(): void
+    {
+        $request = Request::create('/class-method?name=igor');
+
+        $response = $this->kernel->handle($request);
+
+        self::assertSame(
+            200,
+            $response->getStatusCode(),
+            $response->getContent(),
+        );
+    }
 }
