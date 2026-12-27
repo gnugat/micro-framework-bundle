@@ -87,4 +87,18 @@ class ConsoleTest extends TestCase
         self::assertFileExists($matcherCache);
         self::assertFileExists($generatorCache);
     }
+
+    /**
+     * @test
+     */
+    public function it_autoconfigures_commands(): void
+    {
+        $statusCode = $this->app->run(['autoconfigured']);
+
+        self::assertSame(
+            ExitCode::SUCCESS,
+            $statusCode,
+            $this->app->getDisplay(),
+        );
+    }
 }

@@ -45,4 +45,15 @@ class ApplicationTest extends TestCase
 
         $this->kernel->handle(Request::create('/only-in-prod'));
     }
+
+    /**
+     * @test
+     */
+    public function it_autoconfigures_event_listeners_and_subscribers(): void
+    {
+        $response = $this->kernel->handle(Request::create('/say-hello/Igor'));
+
+        self::assertSame('called', $response->headers->get('X-Listener'));
+        self::assertSame('called', $response->headers->get('X-Subscriber'));
+    }
 }

@@ -5,6 +5,8 @@
 * fixed `cache:warmup`, it now warms up the cache of the router
 * added support for controllers as services with the `Class::method` format
 * added support for routing attributes (`#[Route()]`)
+* added autoconfiguration for commands, event subscribers and `#[AsEventListener]`
+* allowed event listeners to use the class of the event instead of its name
 
 ## 0.8.0: Symfony 6 support
 
