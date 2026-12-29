@@ -1,6 +1,6 @@
 # Benchmark - 2026
 
-This page compares four "Hello World" applications, the last three with Symfony 7.2:
+This page compares four "Hello World" applications, the last three with Symfony 8.0:
 
 * flat PHP, as a point of reference
 * [Symfony's skeleton](https://github.com/symfony/skeleton), with Symfony Flex and FrameworkBundle
@@ -9,13 +9,13 @@ This page compares four "Hello World" applications, the last three with Symfony 
 
 | Application          | Dependencies | Requests per second (OPcache) | Requests per second (no OPcache) |
 |----------------------|-------------:|------------------------------:|---------------------------------:|
-| Flat PHP             |            0 |                        51 547 |                           50 059 |
-| Symfony's skeleton   |           31 |                         4 897 |                              129 |
-| Empty Edition        |           29 |                         5 880 |                              148 |
-| MicroFrameworkBundle |           26 |                         9 721 |                              211 |
+| Flat PHP             |            0 |                        55 427 |                           50 891 |
+| Symfony's skeleton   |           31 |                         4 964 |                              123 |
+| Empty Edition        |           29 |                         6 101 |                              145 |
+| MicroFrameworkBundle |           26 |                        10 399 |                              213 |
 
 With MicroFrameworkBundle, the application answers 2 times more requests per second
-than Symfony's skeleton with OPcache, and 1.6 times more without it.
+than Symfony's skeleton with OPcache, and 1.7 times more without it.
 
 > **Note**: "Hello World" examples rarely reflect real world applications.
 > Once an application queries a database, most of the time is spent there,
@@ -35,8 +35,8 @@ ab -t 10 http://127.0.0.1:8000/index.php/hello-world
 The four applications were measured one after the other, three times in a row.
 The table gives the median. It was then done again with `opcache.enable=0`.
 
-Everything ran in the same Docker container, on an Apple M4 Max, with PHP 8.2.37,
-Symfony 7.2.9 and MicroFrameworkBundle 0.9.8.
+Everything ran in the same Docker container, on an Apple M4 Max, with PHP 8.4.29,
+Symfony 8.0.15 and MicroFrameworkBundle 0.10.0.
 
 The dependencies are the directories in `vendor`:
 
@@ -59,7 +59,7 @@ echo 'Hello World';
 ## Symfony's skeleton
 
 ```console
-composer create-project symfony/skeleton:"7.2.*" flex
+composer create-project symfony/skeleton:"8.0.*" flex
 cd flex
 ```
 
@@ -99,7 +99,7 @@ APP_ENV=prod php bin/console cache:clear --no-debug
 ## Empty Edition
 
 ```console
-composer create-project gnugat/symfony-empty-edition:"7.2.*" empty
+composer create-project --no-install gnugat/symfony-empty-edition:"8.0.*" empty
 cd empty
 ```
 
@@ -112,8 +112,8 @@ bin/console cache:clear -e prod --no-debug
 
 The page is `http://127.0.0.1:8000/app.php/hello-world`, and the directory to serve is `web`.
 
-> **Note**: Composer installs the latest Symfony 7 packages here. For this benchmark
-> they've all been kept on 7.2, with one `--with "symfony/<component>:7.2.*"` option
+> **Note**: Composer installs the latest Symfony 8 packages here. For this benchmark
+> they've all been kept on 8.0, with one `--with "symfony/<component>:8.0.*"` option
 > for each of them in the `composer update` command.
 
 ## MicroFrameworkBundle
@@ -172,7 +172,7 @@ bin/console cache:warmup -e prod --no-debug
 
 ## Security advisories
 
-At the time of writing, the 7.2 versions of some Symfony components have known vulnerabilities,
-which are fixed in Symfony 7.4. Composer refuses to install them by default:
+At the time of writing, the 8.0 versions of some Symfony components have known vulnerabilities,
+which are fixed in Symfony 8.1 and 8.2. Composer refuses to install them by default:
 set the `COMPOSER_NO_SECURITY_BLOCKING=1` environment variable to reproduce this benchmark,
-and use Symfony 7.4 for your applications.
+and use Symfony 8.2 for your applications.
