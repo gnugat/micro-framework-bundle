@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.10.0: Symfony 8 support
+
+* Upgraded support to Symfony 8
+* Upgraded support to PHP 8.4 (accordingly with Symfony 8)
+* Upgraded tests to PHPUnit 13
+
+- Removed support for Symfony 7
+- Removed `KernelApplication::add()`, as it's been removed from Symfony 8 (use `addCommand()` instead)
+- Removed support for XML routes, as they've been removed from Symfony 8 (use YAML, PHP or attributes instead)
+
 ## 0.9.11: empty routings directory
 
 * fixed applications that have an empty `config/routings/` directory: their routes are now loaded

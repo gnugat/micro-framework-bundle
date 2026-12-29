@@ -11,7 +11,6 @@
 
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection\Extension;
 
-use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\DependencyInjection\ChildDefinition;
@@ -24,12 +23,7 @@ trait ConsoleTrait
         $container->registerForAutoconfiguration(Command::class)
             ->addTag('console.command');
 
-        // Invokable commands (they don't extend `Command`) are only supported since Symfony 7.3,
-        // which also introduced the `Argument` attribute
-        if (!class_exists(Argument::class)) {
-            return;
-        }
-
+        // Invokable commands (they don't extend `Command`)
         $container->registerAttributeForAutoconfiguration(AsCommand::class, static function (ChildDefinition $definition, AsCommand $attribute, \ReflectionClass $reflector): void {
             if ($reflector->isSubclassOf(Command::class)) {
                 return;

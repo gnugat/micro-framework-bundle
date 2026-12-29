@@ -14,7 +14,6 @@ namespace tests\Gnugat\MicroFrameworkBundle;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Loader\AttributeServicesLoader;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
 use tests\Gnugat\MicroFrameworkBundle\App\Game\Public\FizzBuzz;
 use tests\Gnugat\MicroFrameworkBundle\App\NoRoutingsAppKernel;
@@ -57,10 +56,6 @@ class ApplicationTest extends TestCase
     #[Test]
     public function it_can_load_app_controllers_without_routing_configuration(): void
     {
-        if (!class_exists(AttributeServicesLoader::class)) {
-            self::markTestSkipped('Loading routes from services requires symfony/routing 7.4');
-        }
-
         $kernel = new NoRoutingsAppKernel('no_routings', false);
 
         $response = $kernel->handle(Request::create('/fizz-buzz?index=15'));

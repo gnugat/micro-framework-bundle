@@ -16,7 +16,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Loader\AttributeServicesLoader;
 use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class RoutingCacheTest extends TestCase
@@ -80,10 +79,6 @@ class RoutingCacheTest extends TestCase
     #[Test]
     public function it_refreshes_routes_from_controllers_when_debugging(): void
     {
-        if (!class_exists(AttributeServicesLoader::class)) {
-            self::markTestSkipped('Loading routes from services requires symfony/routing 7.4');
-        }
-
         $this->write('config/services.yaml', self::NO_EXTRA_SERVICE);
         self::assertSame(404, $this->getExtra(debug: true));
 
@@ -99,10 +94,6 @@ class RoutingCacheTest extends TestCase
     #[Test]
     public function it_loads_routes_from_controllers_when_the_routings_directory_is_empty(): void
     {
-        if (!class_exists(AttributeServicesLoader::class)) {
-            self::markTestSkipped('Loading routes from services requires symfony/routing 7.4');
-        }
-
         $this->write('config/services.yaml', self::EXTRA_SERVICE);
         $this->write('config/routings/.gitkeep', '');
         self::assertSame(200, $this->getExtra(debug: true));

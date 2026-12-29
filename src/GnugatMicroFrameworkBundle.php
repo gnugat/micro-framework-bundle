@@ -31,9 +31,7 @@ class GnugatMicroFrameworkBundle extends Bundle
     {
         $container->addCompilerPass(new CacheClearerCompilerPass());
         $container->addCompilerPass(new CacheWarmerCompilerPass());
-        if (class_exists(RoutingControllerPass::class)) { // Since Symfony 7.4
-            $container->addCompilerPass(new RoutingControllerPass());
-        }
+        $container->addCompilerPass(new RoutingControllerPass());
         $container->addCompilerPass(new RoutingResolverCompilerPass());
         // Allows listeners to use the class of the event (e.g. `ResponseEvent`) as well as its name (e.g. `kernel.response`)
         $container->addCompilerPass(new AddEventAliasesPass(array_merge(
