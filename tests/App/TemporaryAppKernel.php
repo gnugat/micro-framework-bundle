@@ -43,4 +43,11 @@ class TemporaryAppKernel extends AppKernel
     {
         return "{$this->projectDir}/var/cache";
     }
+
+    #[\Override]
+    protected function getContainerClass(): string
+    {
+        // PHP can only load a class once: each project directory needs its own
+        return parent::getContainerClass().hash('xxh32', $this->projectDir);
+    }
 }

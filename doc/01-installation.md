@@ -58,7 +58,7 @@ The routes are loaded from the `#[Route]` attribute of the controllers
 (`config/routes.yaml` and `config/routes/` can be deleted).
 
 To load other routes (e.g. the ones of a third party bundle), create files in the
-`config/routings/` directory. Once it exists, only these files are used, so the routes
+`config/routings/` directory. Once it has any, only these files are used, so the routes
 of the controllers need to be added there too, for example in `config/routings/attributes.yaml`:
 
 ```yaml
