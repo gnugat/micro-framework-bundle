@@ -2,10 +2,10 @@
 
 `MicroFrameworkBundle` can be installed in new and existing applications.
 
-Here's how to create a new Symfony 7 project:
+Here's how to create a new Symfony 8 project:
 
 ```console
-composer create-project symfony/skeleton:"7.4.*" my_project_directory
+composer create-project symfony/skeleton:"^8.0" my_project_directory
 cd my_project_directory
 ```
 
@@ -64,17 +64,6 @@ of the controllers need to be added there too, for example in `config/routings/a
 ```yaml
 controllers:
     resource: routing.controllers
-```
-
-With Symfony 7.3 and lower, `routing.controllers` isn't supported, and the `config/routings/`
-directory is required. Use the directory of the controllers instead:
-
-```yaml
-controllers:
-    resource:
-        path: ../../src/Controller/
-        namespace: App\Controller
-    type: attribute
 ```
 
 > **Note**: Another directory can be used by setting the `router.resource` parameter.

@@ -84,27 +84,9 @@ class KernelApplication extends Application
     }
 
     #[\Override]
-    public function add(Command $command): ?Command
-    {
-        $this->registerCommands();
-
-        return parent::add($command);
-    }
-
-    /**
-     * Replaces `add()` since Symfony 7.4.
-     */
     public function addCommand(callable|Command $command): ?Command
     {
         $this->registerCommands();
-
-        if (!method_exists(Application::class, 'addCommand')) {
-            if (!$command instanceof Command) {
-                throw new \LogicException('Using callables as commands requires symfony/console 7.4 or higher.');
-            }
-
-            return parent::add($command);
-        }
 
         return parent::addCommand($command);
     }

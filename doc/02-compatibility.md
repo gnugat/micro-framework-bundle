@@ -55,7 +55,7 @@ as well as how to fix it.
 Services with the following interfaces, parent classes and attributes are
 automatically tagged, when `autoconfigure` is enabled:
 
-* console: `Command` and `#[AsCommand]` (including invokable commands, since Symfony 7.3)
+* console: `Command` and `#[AsCommand]` (including invokable commands)
 * event dispatcher: `EventDispatcherInterface`, `EventSubscriberInterface` and `#[AsEventListener]`
 * HTTP kernel: `CacheClearerInterface`, `CacheWarmerInterface` and `DataCollectorInterface`
 * config: `ResourceCheckerInterface`

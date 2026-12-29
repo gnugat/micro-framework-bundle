@@ -1,12 +1,4 @@
 services:
-    routing.loader.xml:
-        class: 'Symfony\Component\Routing\Loader\XmlFileLoader'
-        arguments:
-            - '@file_locator'
-            - '%kernel.environment%'
-        tags:
-            - { name: routing.loader }
-
     routing.loader.yml:
         class: 'Symfony\Component\Routing\Loader\YamlFileLoader'
         arguments:
