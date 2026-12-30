@@ -72,7 +72,7 @@ dependency on frontend tools (which we might not need if we're only creating API
 It is still possible to install it by registering `DataCollectors` as well as the
 `Profiler`.
 
-> **Note**: The `ErrorHandler` component is still present as it is a `HttpKernel` dependency.
+> **Note**: The `ErrorHandler` component is used for the [error pages](03-http.md).
 
 ### HttpCache
 

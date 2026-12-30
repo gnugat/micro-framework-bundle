@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 0.9.12: error pages
+
+These come from 0.12, for the applications that use Symfony 7:
+
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+* added redirects for trailing slashes and for `https` routes
+* used the `DEFAULT_URI` environment variable for the URLs generated in commands
+* added autowiring for `UrlGeneratorInterface`, and for `ClockInterface` when `symfony/clock` is installed
+* added the reset of services between requests, when the application stays in memory (e.g. FrankenPHP)
+* fixed controller attributes that were silently ignored (`#[Cache]` and `#[IsSignatureValid]`):
+  the container can't be compiled when a service uses them
+* cached the routes in the build directory, and cleared it with `cache:clear`
+* documented environment variables, trusted proxies, locales, preloading and FrankenPHP
+
 ## 0.9.11: empty routings directory
 
 * fixed applications that have an empty `config/routings/` directory: their routes are now loaded

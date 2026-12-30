@@ -45,6 +45,15 @@ which allows you to either inject services, or route parameters.
 > **Note**: Symfony's official Framework Bundle also provides an `AbstractController`,
 > which provides shortcut methods. There are no such class in the Micro Framework Bundle.
 
+## Controller attributes
+
+These attributes are read by listeners that `MicroFrameworkBundle` doesn't have:
+`#[Cache]` and `#[IsSignatureValid]` (Symfony 7.4).
+
+As some of them protect the controller, the container can't be compiled when a service uses one of them.
+The exception is when the application registers the listener for this attribute: `CacheAttributeListener`
+or `IsSignatureValidAttributeListener`, from the `Symfony\Component\HttpKernel\EventListener` namespace.
+
 ## Private controllers
 
 Controllers are retrieved from the container, so they have to be public services:
@@ -63,8 +72,12 @@ In Symfony's official Framework Bundle, `#[AsController]` takes care of this.
 There's no `framework` configuration key: the bundle only has a few parameters,
 which can be set in `config/services.yaml`:
 
+* `http_kernel.error_controller`: the controller which creates the [error pages](03-http.md),
+  `~` to not have any
 * `http_kernel.handle_all_throwables`: whether PHP errors (e.g. `TypeError`) go through
   the `kernel.exception` event like exceptions do, `true` by default
+* `router.request_context.base_url`: start of the URLs generated in commands,
+  the `DEFAULT_URI` environment variable by default
 * `router.resource`: where the routes are, `%kernel.project_dir%/config/routings` by default
 * `router.resource_type`: how to load them, `directory` by default
 
