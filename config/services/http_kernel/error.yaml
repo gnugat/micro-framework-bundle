@@ -1,0 +1,32 @@
+parameters:
+    # Creates the responses for exceptions, `~` to not handle them
+    http_kernel.error_controller: error_controller
+
+services:
+    error_controller:
+        class: 'Symfony\Component\HttpKernel\Controller\ErrorController'
+        public: true
+        arguments:
+            - '@http_kernel'
+            - '%http_kernel.error_controller%'
+            - '@error_renderer'
+
+    error_renderer:
+        class: 'Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer'
+        arguments:
+            - '%kernel.debug%'
+            - '%kernel.charset%'
+            - ~ # Links to the source code: `xdebug.file_link_format` is used by default
+            - '%kernel.project_dir%'
+
+    exception_listener:
+        class: 'Symfony\Component\HttpKernel\EventListener\ErrorListener'
+        arguments:
+            - '%http_kernel.error_controller%'
+            - '@logger' # Replaced by ErrorListenersCompilerPass when there's no logger
+            - '%kernel.debug%'
+        tags:
+            # The other events it can listen to would be called on each request
+            - { name: kernel.event_listener, event: kernel.exception, method: logKernelException }
+            - { name: kernel.event_listener, event: kernel.exception, method: onKernelException, priority: -128 }
+            - { name: monolog.logger, channel: request }

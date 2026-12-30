@@ -14,6 +14,7 @@ namespace Gnugat\MicroFrameworkBundle;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheClearerCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheWarmerCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ConsoleCommandCompilerPass;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RoutingResolverCompilerPass;
 use Symfony\Component\Config\Resource\ClassExistenceResource;
 use Symfony\Component\Console\ConsoleEvents;
@@ -63,6 +64,8 @@ class GnugatMicroFrameworkBundle extends Bundle
         $container->addCompilerPass(new CacheWarmerCompilerPass());
         $container->addCompilerPass(new ConsoleCommandCompilerPass());
         $container->addCompilerPass(new RoutingResolverCompilerPass());
+        // Before MonologBundle's `LoggerChannelPass`
+        $container->addCompilerPass(new ErrorListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 16);
         // Allows listeners to use the class of the event (e.g. `ResponseEvent`) as well as its name (e.g. `kernel.response`)
         $container->addCompilerPass(new AddEventAliasesPass(self::EVENT_ALIASES));
         $container->addCompilerPass(
