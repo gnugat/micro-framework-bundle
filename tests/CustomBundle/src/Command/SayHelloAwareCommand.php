@@ -11,20 +11,19 @@
 
 namespace tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Command;
 
-use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\CommandBus\SayHello;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\ContainerAwareInterface;
 use Symfony\Component\DependencyInjection\ContainerAwareTrait;
-
+use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\CommandBus\SayHello;
 
 class SayHelloAwareCommand extends Command implements ContainerAwareInterface
 {
     use ContainerAwareTrait;
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('say-hello-aware');
         $this->addArgument('name', InputArgument::OPTIONAL, 'Who should we say hello to?', 'World');
@@ -37,5 +36,7 @@ class SayHelloAwareCommand extends Command implements ContainerAwareInterface
         )->handle(new SayHello($input->getArgument('name')));
 
         $output->writeln($message);
+
+        return 0;
     }
 }

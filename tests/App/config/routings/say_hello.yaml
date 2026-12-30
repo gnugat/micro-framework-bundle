@@ -1,0 +1,4 @@
+say_hello:
+    path: /say-hello/{name}
+    controller: tests\Gnugat\MicroFrameworkBundle\App\Controller\SayHelloController::sayHello
+    methods: [GET]

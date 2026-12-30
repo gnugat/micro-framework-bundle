@@ -11,6 +11,8 @@
 
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection;
 
+use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\ConsoleTrait;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\EventDispatcherTrait;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Loader\LoaderResolver;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -20,33 +22,41 @@ use Symfony\Component\HttpKernel\DependencyInjection\Extension;
 
 class GnugatMicroFrameworkExtension extends Extension
 {
-    /**
-     * {@inheritdoc}
-     */
-    public function load(array $configs, ContainerBuilder $container)
+    use ConsoleTrait;
+    use EventDispatcherTrait;
+
+    public function load(array $configs, ContainerBuilder $container): void
     {
         $fileLocator = new FileLocator(__DIR__.'/../../config');
         $loader = new DirectoryLoader($container, $fileLocator);
-        $loader->setResolver(new LoaderResolver(array(
+        $loader->setResolver(new LoaderResolver([
             new YamlFileLoader($container, $fileLocator),
             $loader,
-        )));
+        ]));
         $loader->load('services/');
 
+        $this->loadConsole($configs, $container);
+        $this->loadEventDispatcher($configs, $container);
         $this->configureRoutingParameters($container);
     }
 
-    /**
-     * @param ContainerBuilder $container
-     */
-    private function configureRoutingParameters(ContainerBuilder $container)
+    private function configureRoutingParameters(ContainerBuilder $container): void
     {
         if (false === $container->hasParameter('router.resource')) {
-            $container->setParameter('router.resource', '%kernel.root_dir%/config/routings');
+            // The kernel used to be in the `app` directory, next to the configuration
+            $isInRootDir = is_dir($container->getParameter('kernel.root_dir').'/config/routings');
+            $container->setParameter(
+                'router.resource',
+                $isInRootDir ? '%kernel.root_dir%/config/routings' : '%kernel.project_dir%/config/routings'
+            );
         }
         if (false === $container->hasParameter('router.resource_type')) {
             $container->setParameter('router.resource_type', 'directory');
         }
-        $container->setParameter('router.cache_class_prefix', $container->getParameter('kernel.name').ucfirst($container->getParameter('kernel.environment')));
+        $kernelEnvironment = $container->getParameter('kernel.environment');
+        $container->setParameter(
+            'router.cache_class_prefix',
+            $container->getParameter('kernel.name').ucfirst($kernelEnvironment)
+        );
     }
 }

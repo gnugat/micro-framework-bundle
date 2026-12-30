@@ -1,0 +1,18 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    tests\Gnugat\MicroFrameworkBundle\App\Controller\:
+        resource: '../Controller/'
+        public: true
+
+    tests\Gnugat\MicroFrameworkBundle\App\Command\:
+        resource: '../Command/'
+
+    tests\Gnugat\MicroFrameworkBundle\App\EventListener\:
+        resource: '../EventListener/'
+
+    tests\Gnugat\MicroFrameworkBundle\App\EventListener\AddHeaderListener:
+        tags:
+            - { name: kernel.event_listener, event: Symfony\Component\HttpKernel\Event\ResponseEvent, method: onKernelResponse }

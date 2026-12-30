@@ -14,6 +14,7 @@ namespace tests\Gnugat\MicroFrameworkBundle;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
+use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Service\MyService;
 
 class ThirdPartyBundleTest extends TestCase
 {
@@ -28,22 +29,42 @@ class ThirdPartyBundleTest extends TestCase
     /**
      * @test
      */
-    public function it_can_load_bundle_services()
+    public function it_can_load_bundle_services(): void
     {
         self::assertTrue($this->kernel->getContainer()->has(
-            'tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Service\MyService'
+            MyService::class
         ));
     }
 
     /**
      * @test
      */
-    public function it_can_load_bundle_controllers()
+    public function it_can_load_bundle_controllers(): void
     {
         $request = Request::create('/?name=igor');
 
         $response = $this->kernel->handle($request);
 
-        self::assertSame(200, $response->getStatusCode(), $response->getContent());
+        self::assertSame(
+            200,
+            $response->getStatusCode(),
+            $response->getContent()
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function it_can_load_bundle_controllers_with_the_class_method_format(): void
+    {
+        $request = Request::create('/class-method?name=igor');
+
+        $response = $this->kernel->handle($request);
+
+        self::assertSame(
+            200,
+            $response->getStatusCode(),
+            $response->getContent()
+        );
     }
 }

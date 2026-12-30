@@ -4,3 +4,10 @@ hello_world:
         _controller: 'tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Controller\MyController:helloWorld'
     methods:
         - GET
+
+hello_world_class_method:
+    path: /class-method
+    defaults:
+        _controller: 'tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Controller\MyController::helloWorld'
+    methods:
+        - GET
