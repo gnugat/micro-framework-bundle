@@ -11,6 +11,9 @@
 
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection\Extension;
 
+use Psr\Clock\ClockInterface as PsrClockInterface;
+use Symfony\Component\Clock\Clock;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\EnvVarLoaderInterface;
 use Symfony\Component\DependencyInjection\EnvVarProcessorInterface;
@@ -32,6 +35,12 @@ trait DependencyInjectionTrait
             ->addTag('kernel.reset', ['method' => 'reset']);
         $container->registerForAutoconfiguration(ServiceSubscriberInterface::class)
             ->addTag('container.service_subscriber');
+
+        if (class_exists(Clock::class)) {
+            $container->register('clock', Clock::class);
+            $container->setAlias(ClockInterface::class, 'clock');
+            $container->setAlias(PsrClockInterface::class, 'clock');
+        }
 
         $container->setParameter('container.behavior_describing_tags', [
             'container.do_not_inline',

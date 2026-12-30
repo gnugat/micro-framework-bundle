@@ -98,6 +98,7 @@ class AutowiringTest extends TestCase
         self::assertSame($eventDispatcher, $dependencies->eventDispatcher);
         self::assertSame($eventDispatcher, $dependencies->psrEventDispatcher);
         self::assertSame($eventDispatcher, $dependencies->listeners);
+        self::assertSame($dependencies->clock, $dependencies->psrClock);
         self::assertSame($this->projectDir, $dependencies->parameterBag->get('kernel.project_dir'));
         self::assertSame('/extra', $dependencies->urlGenerator->generate(ExtraController::class));
     }
