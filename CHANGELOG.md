@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.11.1: Symfony 8.1 benchmark
+
+* added Symfony 8.1 to the 2026 benchmark
+
 ## 0.11.0: Symfony 8.1
 
 * requires Symfony 8.1 (use 0.10.0 with Symfony 8.0)
