@@ -24,6 +24,8 @@ scripts:
         # The template comes with its own license, which replaces ours
         - mv .couscous/generated/LICENSE .couscous/generated/LICENSE-Template-Light
         - cp LICENSE .couscous/generated/LICENSE
+        # The template doesn't have any style for tables
+        - cat doc/website.css >> .couscous/generated/css/main.css
 
 baseUrl: https://gnugat.github.io/micro-framework-bundle
 
