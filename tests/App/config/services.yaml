@@ -14,6 +14,7 @@ services:
             - '../BrokenAppKernel.php'
             - '../Extra/'
             - '../Service/'
+            - '../MinimalAppKernel.php'
             - '../NoRoutingsAppKernel.php'
             - '../TemporaryAppKernel.php'
 
