@@ -50,19 +50,20 @@ the difference between MicroFrameworkBundle and Symfony's skeleton:
 | 8.0     | 0.10   |    6 111 |         6 053 |               10 028 |       1.6x |
 | 7.4     | 0.9    |    5 833 |         6 072 |                9 030 |       1.5x |
 | 6.4     | 0.8    |    6 465 |         6 687 |                9 285 |       1.4x |
-| 5.4     | 0.7    |    7 959 |         8 172 |               11 005 |       1.4x |
+| 5.4     | 0.7    |    7 984 |         8 216 |                9 791 |       1.2x |
 | 4.4     | 0.6    |    7 109 |         8 040 |               10 482 |       1.5x |
 
 From Symfony 8.1 to 8.2, the skeleton gained 20% and the application with MicroFrameworkBundle 6%:
 that's why the difference is smaller.
 
 The Runtime component wasn't used here, to compare the same thing for each version:
-the skeleton has it since Symfony 5.3, and the Empty Edition only in v6.4.0, v7.4.0 and v8.2.2.
+the skeleton has it since Symfony 5.3, and the Empty Edition only in v5.4.0, v6.4.0, v7.4.0 and v8.2.2.
 With it, the skeleton answers 13% to 15% fewer requests per second, depending on the version.
 
-The applications with MicroFrameworkBundle come from the Empty Edition. In 6.4, 7.4 and 8.2 they load
+The applications with MicroFrameworkBundle come from the Empty Edition. In 5.4, 6.4, 7.4 and 8.2 they load
 the compiled `.env` file, like the skeleton does. The other versions of the Empty Edition used here don't have one:
-without it, the application with MicroFrameworkBundle answers 4% more requests per second (measured with 6.4).
+without it, the application with MicroFrameworkBundle answers 4% to 5% more requests per second
+(measured with 5.4 and 6.4).
 
 And here's the number of dependencies:
 
@@ -73,29 +74,30 @@ And here's the number of dependencies:
 | 8.0     | 0.10   |       31 |            29 |                   26 |
 | 7.4     | 0.9    |       32 |            32 |                   29 |
 | 6.4     | 0.8    |       31 |            31 |                   28 |
-| 5.4     | 0.7    |       33 |            32 |                   28 |
+| 5.4     | 0.7    |       33 |            33 |                   29 |
 | 4.4     | 0.6    |       33 |            33 |                   29 |
 
-In 6.4, 7.4 and 8.2, the dependencies of the Empty Edition, also used with MicroFrameworkBundle,
+In 5.4, 6.4, 7.4 and 8.2, the dependencies of the Empty Edition, also used with MicroFrameworkBundle,
 include the Dotenv and Runtime components. The skeleton already had them.
 
-All the versions were measured in the same session, with PHP 8.4. Symfony 6.4 and 7.4 were then measured again
-for v6.4.0 and v7.4.0 of the Empty Edition, with 0.8.4 and 0.9.12 of MicroFrameworkBundle, along with 8.2 to check
-that the numbers were still the same (they were within 2%).
+All the versions were measured in the same session, with PHP 8.4. Symfony 5.4, 6.4 and 7.4 were then
+measured again for v5.4.0, v6.4.0 and v7.4.0 of the Empty Edition, with 0.7.1, 0.8.4 and 0.9.12 of MicroFrameworkBundle,
+along with 8.2 to check that the numbers were still the same (they were within 2%).
 
 Only the Symfony components of each version were installed, with Composer's `--with` option.
 The older versions needed some changes to run on PHP 8.4:
 
-* Symfony 4.4 and 5.4: MicroFrameworkBundle 0.6 and 0.7 require PHP 7, they were installed
+* Symfony 4.4: MicroFrameworkBundle 0.6 requires PHP 7, it was installed
   with Composer's `--ignore-platform-req=php` option
-* Symfony 4.4 and 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
-* Symfony 4.4 and 5.4: in the Empty Edition, `AppKernel` has return types and doesn't use `rootDir`,
+* Symfony 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
+* Symfony 4.4: in the Empty Edition, `AppKernel` has return types and doesn't use `rootDir`,
   `kernel.root_dir` is replaced with `kernel.project_dir`, and `web/app.php` doesn't call `loadClassCache()`
 
 To not use Runtime, `public/index.php` creates the kernel itself, as explained in
 [installation](01-installation.md#without-symfony-flex-and-runtime).
 
-In the Empty Edition, except for v6.4.0, v7.4.0 and v8.2.2, the page is `/app.php/hello-world` and the directory to serve is `web`.
+In the Empty Edition, except for v5.4.0, v6.4.0, v7.4.0 and v8.2.2,
+the page is `/app.php/hello-world` and the directory to serve is `web`.
 
 ## Measuring
 
@@ -113,7 +115,7 @@ three times in a row. The tables give the median.
 It was then done again for Symfony 8.2, with the settings and with `opcache.enable=0`.
 
 The cache of the applications was already generated, and the `.env` files were compiled
-(the Empty Edition only has one in v6.4.0, v7.4.0, and since v8.2.1). Displaying and logging PHP errors was turned off
+(the Empty Edition only has one in v5.4.0, v6.4.0, v7.4.0, and since v8.2.1). Displaying and logging PHP errors was turned off
 (`-d display_errors=0 -d log_errors=0`): PHP 8.4 reports deprecations in the code of Symfony 4.4.
 
 Everything ran in the same Docker container, on an Apple M4 Max, with PHP 8.4.29,
