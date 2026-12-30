@@ -23,17 +23,21 @@ trait ConsoleTrait
         $container->registerForAutoconfiguration(Command::class)
             ->addTag('console.command');
 
-        // Invokable commands (they don't extend `Command`)
-        $container->registerAttributeForAutoconfiguration(AsCommand::class, static function (ChildDefinition $definition, AsCommand $attribute, \ReflectionClass $reflector): void {
-            if ($reflector->isSubclassOf(Command::class)) {
+        // Commands that don't extend `Command`: invokable ones and methods
+        $container->registerAttributeForAutoconfiguration(AsCommand::class, static function (ChildDefinition $definition, AsCommand $attribute, \ReflectionClass|\ReflectionMethod $reflector): void {
+            if ($reflector instanceof \ReflectionClass && $reflector->isSubclassOf(Command::class)) {
                 return;
             }
 
-            $definition->addTag('console.command', [
+            $tagAttributes = [
                 'command' => $attribute->name,
                 'description' => $attribute->description,
                 'help' => $attribute->help,
-            ]);
+            ];
+            if ($reflector instanceof \ReflectionMethod) {
+                $tagAttributes['method'] = $reflector->getName();
+            }
+            $definition->addTag('console.command', $tagAttributes);
         });
     }
 }

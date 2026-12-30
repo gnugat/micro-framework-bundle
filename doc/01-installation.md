@@ -5,7 +5,7 @@
 Here's how to create a new Symfony 8 project:
 
 ```console
-composer create-project symfony/skeleton:"^8.0" my_project_directory
+composer create-project symfony/skeleton:"^8.1" my_project_directory
 cd my_project_directory
 ```
 
@@ -47,14 +47,9 @@ services:
         resource: '../src/'
         exclude:
             - '../src/Kernel.php'
-
-    # Controllers have to be marked as "public"
-    App\Controller\:
-        resource: '../src/Controller/'
-        public: true
 ```
 
-The routes are loaded from the `#[Route]` attribute of the controllers
+The routes are loaded from the `#[Route]` attribute of the controllers, which are automatically public
 (`config/routes.yaml` and `config/routes/` can be deleted).
 
 To load other routes (e.g. the ones of a third party bundle), create files in the

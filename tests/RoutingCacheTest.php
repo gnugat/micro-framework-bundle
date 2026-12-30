@@ -25,7 +25,6 @@ class RoutingCacheTest extends TestCase
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
                 autoconfigure: true
-                public: true
 
         YAML;
     private const NO_EXTRA_ROUTE = "{}\n";
@@ -101,6 +100,29 @@ class RoutingCacheTest extends TestCase
         $this->waitForNewModificationTime();
         $this->write('config/routings/extra.yaml', self::NO_EXTRA_ROUTE);
         self::assertSame(404, $this->getExtra(debug: true));
+    }
+
+    #[Test]
+    public function it_loads_routes_without_deprecations(): void
+    {
+        $this->write('config/services.yaml', self::EXTRA_SERVICE);
+        $this->write('config/routings/extra.yaml', self::EXTRA_ROUTE);
+
+        $deprecations = [];
+        set_error_handler(static function (int $type, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+
+            return true;
+        }, \E_USER_DEPRECATED);
+
+        try {
+            $statusCode = $this->getExtra(debug: false);
+        } finally {
+            restore_error_handler();
+        }
+
+        self::assertSame(200, $statusCode);
+        self::assertSame([], $deprecations);
     }
 
     private function getExtra(bool $debug): int

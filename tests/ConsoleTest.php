@@ -17,9 +17,11 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\ApplicationTester;
+use Symfony\Component\Filesystem\Filesystem;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
 use tests\Gnugat\MicroFrameworkBundle\App\BrokenAppKernel;
 use tests\Gnugat\MicroFrameworkBundle\App\CacheWarmer\RecordDirectoriesCacheWarmer;
+use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class ConsoleTest extends TestCase
 {
@@ -144,5 +146,40 @@ class ConsoleTest extends TestCase
         self::assertStringContainsString('Some commands could not be registered', $app->getErrorOutput());
         self::assertStringContainsString('Broken bundle commands', $app->getErrorOutput());
         self::assertStringContainsString('Broken command service', $app->getErrorOutput());
+    }
+
+    #[Test]
+    #[DataProvider('methodCommands')]
+    public function it_runs_commands_from_methods(string $commandName, string $expectedDisplay): void
+    {
+        $filesystem = new Filesystem();
+        $projectDir = sys_get_temp_dir().'/'.uniqid('micro-framework-bundle-', true);
+        $filesystem->dumpFile("{$projectDir}/config/services.yaml", <<<'YAML'
+            services:
+                tests\Gnugat\MicroFrameworkBundle\App\Extra\CountCommands:
+                    autoconfigure: true
+
+            YAML);
+
+        try {
+            $application = new KernelApplication(new TemporaryAppKernel($projectDir, false));
+            $application->setAutoExit(false);
+            $app = new ApplicationTester($application);
+            $statusCode = $app->run([$commandName, 'number' => '41']);
+        } finally {
+            $filesystem->remove($projectDir);
+        }
+
+        self::assertSame(Command::SUCCESS, $statusCode, $app->getDisplay());
+        self::assertSame($expectedDisplay, $app->getDisplay(true));
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function methodCommands(): iterable
+    {
+        yield 'first method' => ['count:up', "42\n"];
+        yield 'second method' => ['count:down', "40\n"];
     }
 }

@@ -47,16 +47,18 @@ which allows you to either inject services, or route parameters.
 
 ## Private controllers
 
-Controllers are retrieved from the container, so they have to be public services:
+Controllers are retrieved from the container, so they have to be public services.
+The ones that have a `#[Route]` attribute are automatically made public, when `autoconfigure` is enabled.
+
+The ones that only have their routes in configuration files have to be marked as public:
 
 ```yaml
 services:
-    App\Controller\:
-        resource: '../src/Controller/'
+    App\Controller\MyController:
         public: true
 ```
 
-In Symfony's official Framework Bundle, `#[AsController]` takes care of this.
+In Symfony's official Framework Bundle, `#[AsController]` can be used for these.
 
 ## Framework configuration
 

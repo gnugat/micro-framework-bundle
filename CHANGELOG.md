@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 0.11.0: Symfony 8.1
+
+* requires Symfony 8.1 (use 0.10.0 with Symfony 8.0)
+* fixed the deprecation of `Bundle::registerCommands()`, it's now only called for the bundles that override it
+* fixed the deprecation of the `FileLocator` from the HttpKernel component,
+  by using the one from the DependencyInjection component
+* fixed the services that implement `ResetInterface`: they're now reset between requests
+* fixed the services that implement `EnvVarLoaderInterface`: their environment variables can now be used
+* added support for commands from methods: `#[AsCommand]` can be used on the methods of a class,
+  which doesn't extend `Command`
+* controllers with the `#[Route]` attribute are now public (`public: true` isn't needed anymore)
+* added autowiring for `UrlGeneratorInterface`, `ParameterBagInterface`, `ContainerBagInterface`, `Filesystem`,
+  and for the PSR and Contracts versions of `EventDispatcherInterface`
+* added autoconfiguration for `ServiceSubscriberInterface`
+
 ## 0.10.0: Symfony 8 support
 
 * Upgraded support to Symfony 8

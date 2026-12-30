@@ -122,7 +122,7 @@ Starting again from the Empty Edition and its controller:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts gnugat/micro-framework-bundle
+composer require --no-scripts gnugat/micro-framework-bundle:^0.10
 ```
 
 In `config/bundles.php`, `FrameworkBundle` is replaced:
