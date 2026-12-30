@@ -11,17 +11,32 @@ Requests per second with Symfony 8.2:
 
 | Application          | Dependencies | With OPcache | Without OPcache |
 |----------------------|-------------:|-------------:|----------------:|
-| Flat PHP             |            0 |       50 219 |          46 200 |
-| Symfony's skeleton   |           32 |        5 470 |             111 |
-| Empty Edition        |           31 |        6 243 |             125 |
-| MicroFrameworkBundle |           28 |        9 682 |             186 |
+| Flat PHP             |            0 |       50 161 |          46 030 |
+| Symfony's skeleton   |           32 |        5 524 |             110 |
+| Empty Edition        |           32 |        5 741 |             114 |
+| MicroFrameworkBundle |           29 |        8 042 |             154 |
 
-With MicroFrameworkBundle, the application answers 1.8 times more requests per second
-than Symfony's skeleton with OPcache, and 1.7 times more without it.
+With MicroFrameworkBundle, the application answers 1.5 times more requests per second
+than Symfony's skeleton with OPcache, and 1.4 times more without it.
 
 > **Note**: "Hello World" examples rarely reflect real world applications.
 > Once an application queries a database, most of the time is spent there,
 > and the difference between frameworks gets smaller.
+
+## Settings
+
+Requests per second with OPcache and Symfony 8.2, after changing some settings
+(measured separately, so they're slightly different from the ones in the other tables):
+
+| Settings                                     | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
+|----------------------------------------------|---------:|--------------:|---------------------:|-----------:|
+| As installed                                 |    5 456 |         5 706 |                7 945 |       1.5x |
+| Runtime's error handler disabled             |    6 068 |         6 340 |                8 697 |       1.4x |
+| Without the Runtime component                |    6 357 |         6 708 |                9 265 |       1.5x |
+| Preloading                                   |    7 201 |         7 491 |                9 663 |       1.3x |
+| Preloading, Runtime's error handler disabled |    8 101 |         8 482 |               10 745 |       1.3x |
+
+See [production](04-production.md) for how to enable preloading, and to disable the error handler.
 
 ## Evolution
 
@@ -30,16 +45,35 @@ the difference between MicroFrameworkBundle and Symfony's skeleton:
 
 | Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
 |---------|--------|---------:|--------------:|---------------------:|-----------:|
-| 8.2     | 0.12   |    5 470 |         6 243 |                9 682 |       1.8x |
-| 8.1     | 0.11   |    4 667 |         5 300 |                8 992 |       1.9x |
-| 8.0     | 0.10   |    5 243 |         5 973 |                9 917 |       1.9x |
-| 7.4     | 0.9    |    5 086 |         5 779 |                9 539 |       1.9x |
-| 6.4     | 0.8    |    5 523 |         6 384 |                9 970 |       1.8x |
-| 5.4     | 0.7    |    6 790 |         8 151 |               10 855 |       1.6x |
-| 4.4     | 0.6    |    7 160 |         7 977 |               10 562 |       1.5x |
+| 8.2     | 0.12   |    6 429 |         6 737 |                9 542 |       1.5x |
+| 8.1     | 0.11   |    5 379 |         5 392 |                9 020 |       1.7x |
+| 8.0     | 0.10   |    6 111 |         6 053 |               10 028 |       1.6x |
+| 7.4     | 0.9    |    5 853 |         5 838 |                9 502 |       1.6x |
+| 6.4     | 0.8    |    6 467 |         6 438 |                9 793 |       1.5x |
+| 5.4     | 0.7    |    7 959 |         8 172 |               11 005 |       1.4x |
+| 4.4     | 0.6    |    7 109 |         8 040 |               10 482 |       1.5x |
 
-From Symfony 4.4 to 8.2, the skeleton lost 24% of its requests per second,
-and the application with MicroFrameworkBundle lost 8%.
+From Symfony 8.1 to 8.2, the skeleton gained 20% and the application with MicroFrameworkBundle 6%:
+that's why the difference is smaller.
+
+The Runtime component wasn't used here, to compare the same thing for each version:
+the skeleton has it since Symfony 5.3, and the Empty Edition since v8.2.2.
+With it, the skeleton answers 13% to 15% fewer requests per second, depending on the version.
+
+And here's the number of dependencies:
+
+| Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle |
+|---------|--------|---------:|--------------:|---------------------:|
+| 8.2     | 0.12   |       32 |            32 |                   29 |
+| 8.1     | 0.11   |       32 |            30 |                   27 |
+| 8.0     | 0.10   |       31 |            29 |                   26 |
+| 7.4     | 0.9    |       32 |            30 |                   27 |
+| 6.4     | 0.8    |       31 |            30 |                   27 |
+| 5.4     | 0.7    |       33 |            32 |                   28 |
+| 4.4     | 0.6    |       33 |            33 |                   29 |
+
+In 8.2, the two more dependencies of the Empty Edition, also used with MicroFrameworkBundle,
+are the Dotenv and Runtime components. The skeleton already had them.
 
 All the versions were measured in the same session, with PHP 8.4. The older ones needed some changes to run on it:
 
@@ -49,20 +83,25 @@ All the versions were measured in the same session, with PHP 8.4. The older ones
 * Symfony 4.4, 5.4 and 6.4: in the Empty Edition, `AppKernel` has return types and doesn't use `rootDir`,
   `kernel.root_dir` is replaced with `kernel.project_dir`, and `web/app.php` doesn't call `loadClassCache()`
 
+To not use Runtime, `public/index.php` creates the kernel itself, as explained in
+[installation](01-installation.md#without-symfony-flex-and-runtime).
+
+Before v8.2.2 of the Empty Edition, the page is `/app.php/hello-world` and the directory to serve is `web`.
+
 ## Measuring
 
 Each application was served by PHP's built-in web server, and called by
 [ab](https://httpd.apache.org/docs/current/programs/ab.html), one request at a time,
-for 3 seconds or 50 000 requests (the limit of `ab -t`):
+for 2 seconds or 50 000 requests (the limit of `ab -t`):
 
 ```console
 APP_ENV=prod php -d opcache.enable=1 -S 127.0.0.1:8000 -t public
-ab -t 3 http://127.0.0.1:8000/index.php/hello-world
+ab -t 2 http://127.0.0.1:8000/index.php/hello-world
 ```
 
 Flat PHP and the applications of each Symfony version were measured one after the other,
 three times in a row. The tables give the median.
-It was then done again with `opcache.enable=0` for flat PHP and Symfony 8.2.
+It was then done again for Symfony 8.2, with the settings and with `opcache.enable=0`.
 
 The cache of the applications was already generated, and the `.env` files were compiled
 (the Empty Edition only has one since 8.2.1). Displaying and logging PHP errors was turned off
@@ -132,7 +171,7 @@ php bin/console cache:clear --no-debug
 ## Empty Edition
 
 ```console
-composer create-project --no-install gnugat/symfony-empty-edition:"~8.2.1" empty
+composer create-project --no-install gnugat/symfony-empty-edition:"~8.2.2" empty
 cd empty
 ```
 
@@ -143,8 +182,6 @@ composer update -o --no-dev
 bin/console dotenv:dump prod
 bin/console cache:clear -e prod --no-debug
 ```
-
-The page is `http://127.0.0.1:8000/app.php/hello-world`, and the directory to serve is `web`.
 
 > **Note**: Composer installs the latest Symfony 8 packages here. To keep them on 8.2 once
 > there's a newer version, add one `--with "symfony/<component>:8.2.*"` option
@@ -176,22 +213,21 @@ In `bin/console`, so is its application:
 +use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;
 ```
 
-In `config/services.yaml`, the `framework` configuration and the controllers are removed
-(controllers with a `#[Route]` attribute are automatically public):
+In `config/services.yaml`, the `framework` configuration is removed:
 
 ```diff
 -framework:
+-    secret: '%env(APP_SECRET)%'
 -    router:
 -        resource: '%kernel.project_dir%/config/routings/'
 -        type: directory
+-        default_uri: '%env(DEFAULT_URI)%'
+-
+-when@test:
+-    framework:
+-        test: true
 -
  services:
-```
-
-```diff
--    App\Controller\:
--        resource: '../src/Controller/'
--        tags: ['controller.service_arguments']
 ```
 
 Then, after removing the cache that was generated with `FrameworkBundle`:
