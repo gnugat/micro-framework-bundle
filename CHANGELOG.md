@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.11.2: benchmark evolution
+
+* added the evolution of the benchmark, from Symfony 4.4 to 8.1
+
 ## 0.11.1: Symfony 8.1 benchmark
 
 * added Symfony 8.1 to the 2026 benchmark
