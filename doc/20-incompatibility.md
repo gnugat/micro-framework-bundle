@@ -67,6 +67,8 @@ which can be set in `config/services.yaml`:
 
 * `http_kernel.handle_all_throwables`: whether PHP errors (e.g. `TypeError`) go through
   the `kernel.exception` event like exceptions do, `true` by default
+* `router.request_context.base_url`: the start of the URLs generated in commands,
+  the `DEFAULT_URI` environment variable by default
 * `router.resource`: where the routes are, `%kernel.project_dir%/config/routings` by default
 * `router.resource_type`: how to load them, `directory` by default
 
