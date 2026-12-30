@@ -92,7 +92,18 @@ parameters:
     kernel.trusted_hosts: ['^example\.com$']
 ```
 
-> **Note**: The `SYMFONY_TRUSTED_*` environment variables aren't used.
+`FrameworkBundle` reads the `SYMFONY_TRUSTED_PROXIES` and `SYMFONY_TRUSTED_HOSTS` environment variables,
+`MicroFrameworkBundle` doesn't. To use them, set the parameters from these variables
+(several values are separated by commas):
+
+```yaml
+parameters:
+    kernel.trusted_proxies: '%env(default::SYMFONY_TRUSTED_PROXIES)%'
+    kernel.trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
+    kernel.trusted_hosts: '%env(default::SYMFONY_TRUSTED_HOSTS)%'
+```
+
+With `default::`, nothing is trusted or rejected when the variables aren't set.
 
 ## Locale
 
