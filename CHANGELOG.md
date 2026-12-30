@@ -232,6 +232,29 @@ These come from the next versions, for the applications that use Symfony 5 (it n
 > * dropped support for `league/tactician-bundle`
 > * dropped support for PHP 7.1 (accordingly with Symfony 5)
 
+## 0.6.1: error pages
+
+These come from the next versions, for the applications that use Symfony 4 (it now requires Symfony 4.4):
+
+* allowed PHP 8
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+* added redirects for trailing slashes and for `https` routes
+* used the `DEFAULT_URI` environment variable for the URLs generated in commands
+* added support for controllers as services with the `Class::method` format
+* added autowiring for `UrlGeneratorInterface`, and for `ClockInterface` when `symfony/clock` 6.3 is installed
+* added autoconfiguration for commands, event subscribers, `EnvVarLoaderInterface`, `EnvVarProcessorInterface`
+  and `ResetInterface`
+* added the reset of services between requests, when the same kernel handles many of them
+* allowed event listeners to use the class of the event instead of its name
+* used the `config/routings` directory of the project for the routes, when there isn't any next to the kernel
+* fixed `cache:warmup`, it now warms up the cache of the router
+* fixed commands that only set their name in `configure()`: they weren't registered
+* fixed the display of errors when commands can't be registered
+* fixed the deprecations of Symfony 4.4
+* documented the installation with Symfony's skeleton, environment variables, trusted proxies, locales and preloading
+
 ## 0.6.0: Symfony 4 support
 
 ## 0.5.2: OS X cache clear
