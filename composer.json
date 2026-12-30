@@ -36,6 +36,7 @@
         "friendsofphp/php-cs-fixer": "^3.6",
         "monolog/monolog": "^2.0",
         "phpunit/phpunit": "^9.0",
+        "symfony/clock": "^6.3",
         "symfony/monolog-bridge": "^6.0",
         "symfony/monolog-bundle": "^3.0",
         "symfony/yaml": "^6.0"

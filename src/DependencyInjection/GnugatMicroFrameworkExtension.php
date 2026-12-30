@@ -12,6 +12,7 @@
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection;
 
 use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\ConsoleTrait;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\DependencyInjectionTrait;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\EventDispatcherTrait;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\HttpKernelTrait;
 use Symfony\Component\Config\FileLocator;
@@ -24,6 +25,7 @@ use Symfony\Component\HttpKernel\DependencyInjection\Extension;
 class GnugatMicroFrameworkExtension extends Extension
 {
     use ConsoleTrait;
+    use DependencyInjectionTrait;
     use EventDispatcherTrait;
     use HttpKernelTrait;
 
@@ -38,6 +40,7 @@ class GnugatMicroFrameworkExtension extends Extension
         $loader->load('services/');
 
         $this->loadConsole($configs, $container);
+        $this->loadDependencyInjection($configs, $container);
         $this->loadEventDispatcher($configs, $container);
         $this->loadHttpKernel($configs, $container);
         $this->configureRoutingParameters($container);
