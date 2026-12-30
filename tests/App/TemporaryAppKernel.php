@@ -19,10 +19,12 @@ use Symfony\Component\Config\Loader\LoaderInterface;
 class TemporaryAppKernel extends AppKernel
 {
     private $projectDir;
+    private $buildDir;
 
-    public function __construct(string $projectDir, bool $debug)
+    public function __construct(string $projectDir, bool $debug, ?string $buildDir = null)
     {
         $this->projectDir = $projectDir;
+        $this->buildDir = $buildDir;
         parent::__construct('temporary', $debug);
     }
 
@@ -40,6 +42,11 @@ class TemporaryAppKernel extends AppKernel
     public function getCacheDir(): string
     {
         return "{$this->projectDir}/var/cache";
+    }
+
+    public function getBuildDir(): string
+    {
+        return $this->buildDir ?? parent::getBuildDir();
     }
 
     protected function getContainerClass(): string

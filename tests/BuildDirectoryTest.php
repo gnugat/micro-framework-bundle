@@ -1,0 +1,69 @@
+<?php
+
+/*
+ * This file is part of the gnugat/micro-framework-bundle package.
+ *
+ * (c) Loïc Faugeron <faugeron.loic@gmail.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace tests\Gnugat\MicroFrameworkBundle;
+
+use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
+use Symfony\Component\Console\Tester\ApplicationTester;
+use tests\Gnugat\MicroFrameworkBundle\App\MinimalAppKernel;
+
+class BuildDirectoryTest extends TemporaryAppTestCase
+{
+    private $buildDir;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->write('config/services.yaml', <<<'YAML'
+services:
+    tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
+        autoconfigure: true
+        public: true
+
+YAML
+        );
+        $this->writeControllerRoutes();
+        $this->buildDir = "{$this->projectDir}/var/build";
+    }
+
+    /**
+     * @test
+     */
+    public function it_caches_routes_in_the_build_directory(): void
+    {
+        $this->runCommand('cache:warmup');
+
+        self::assertFileExists("{$this->buildDir}/url_matching_routes.php");
+        self::assertFileExists("{$this->buildDir}/url_generating_routes.php");
+        self::assertFileNotExists("{$this->projectDir}/var/cache/url_matching_routes.php");
+    }
+
+    /**
+     * @test
+     */
+    public function it_clears_the_build_directory(): void
+    {
+        $this->runCommand('cache:warmup');
+
+        $this->runCommand('cache:clear');
+
+        self::assertDirectoryNotExists($this->buildDir);
+        self::assertDirectoryNotExists("{$this->projectDir}/var/cache");
+    }
+
+    private function runCommand(string $command): void
+    {
+        $application = new KernelApplication(new MinimalAppKernel($this->projectDir, false, $this->buildDir));
+        $application->setAutoExit(false);
+        $applicationTester = new ApplicationTester($application);
+        self::assertSame(0, $applicationTester->run(['command' => $command]), $applicationTester->getDisplay());
+    }
+}
