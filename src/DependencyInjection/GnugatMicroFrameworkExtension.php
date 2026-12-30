@@ -13,6 +13,7 @@ namespace Gnugat\MicroFrameworkBundle\DependencyInjection;
 
 use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\ConsoleTrait;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\EventDispatcherTrait;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\HttpKernelTrait;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Loader\LoaderResolver;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -24,6 +25,7 @@ class GnugatMicroFrameworkExtension extends Extension
 {
     use ConsoleTrait;
     use EventDispatcherTrait;
+    use HttpKernelTrait;
 
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -37,6 +39,7 @@ class GnugatMicroFrameworkExtension extends Extension
 
         $this->loadConsole($configs, $container);
         $this->loadEventDispatcher($configs, $container);
+        $this->loadHttpKernel($configs, $container);
         $this->configureRoutingParameters($container);
     }
 
