@@ -11,13 +11,13 @@ Requests per second with Symfony 8.2:
 
 | Application          | Dependencies | With OPcache | Without OPcache |
 |----------------------|-------------:|-------------:|----------------:|
-| Flat PHP             |            0 |       49 970 |          45 774 |
-| Symfony's skeleton   |           32 |        4 974 |             109 |
-| Empty Edition        |           30 |        6 334 |             128 |
-| MicroFrameworkBundle |           27 |        9 413 |             177 |
+| Flat PHP             |            0 |       50 147 |          45 300 |
+| Symfony's skeleton   |           32 |        4 926 |             109 |
+| Empty Edition        |           30 |        6 205 |             126 |
+| MicroFrameworkBundle |           27 |        9 847 |             196 |
 
-With MicroFrameworkBundle, the application answers 1.9 times more requests per second
-than Symfony's skeleton with OPcache, and 1.6 times more without it.
+With MicroFrameworkBundle, the application answers 2.0 times more requests per second
+than Symfony's skeleton with OPcache, and 1.8 times more without it.
 
 > **Note**: "Hello World" examples rarely reflect real world applications.
 > Once an application queries a database, most of the time is spent there,
@@ -30,16 +30,16 @@ the difference between MicroFrameworkBundle and Symfony's skeleton:
 
 | Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
 |---------|--------|---------:|--------------:|---------------------:|-----------:|
-| 8.2     | 0.12   |    4 974 |         6 334 |                9 413 |       1.9x |
-| 8.1     | 0.11   |    4 275 |         5 254 |                8 809 |       2.1x |
-| 8.0     | 0.10   |    4 878 |         5 914 |                9 911 |       2.0x |
-| 7.4     | 0.9    |    4 605 |         5 729 |                9 505 |       2.1x |
-| 6.4     | 0.8    |    5 150 |         6 390 |                9 848 |       1.9x |
-| 5.4     | 0.7    |    6 270 |         8 010 |               10 931 |       1.7x |
-| 4.4     | 0.6    |    6 387 |         7 897 |               10 493 |       1.6x |
+| 8.2     | 0.12   |    4 926 |         6 205 |                9 847 |       2.0x |
+| 8.1     | 0.11   |    4 207 |         5 184 |                8 642 |       2.1x |
+| 8.0     | 0.10   |    4 771 |         5 787 |                9 712 |       2.0x |
+| 7.4     | 0.9    |    4 553 |         5 666 |                9 297 |       2.0x |
+| 6.4     | 0.8    |    5 063 |         6 200 |                9 702 |       1.9x |
+| 5.4     | 0.7    |    6 103 |         7 873 |               10 766 |       1.8x |
+| 4.4     | 0.6    |    6 251 |         7 758 |               10 343 |       1.7x |
 
-From Symfony 4.4 to 8.2, the skeleton lost 22% of its requests per second,
-and the application with MicroFrameworkBundle lost 10%.
+From Symfony 4.4 to 8.2, the skeleton lost 21% of its requests per second,
+and the application with MicroFrameworkBundle lost 5%.
 
 All the versions were measured in the same session, with PHP 8.4. The older ones needed some changes to run on it:
 
