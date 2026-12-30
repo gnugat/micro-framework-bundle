@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.12.0: Symfony 8.2
+
+* requires Symfony 8.2 (use 0.11 with Symfony 8.1)
+* deprecated the autowiring of `EventDispatcherInterface` from the EventDispatcher component
+  (as in Symfony 8.2), use the one from the Symfony Contracts instead
+* added autowiring for `ListenerIntrospectionInterface`
+* added Symfony 8.2 to the benchmark, and styled the tables of the website
+
 ## 0.11.2: benchmark evolution
 
 * added the evolution of the benchmark, from Symfony 4.4 to 8.1

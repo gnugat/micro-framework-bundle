@@ -7,17 +7,17 @@ This page compares four "Hello World" applications:
 * the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), also with FrameworkBundle
 * the Symfony Empty Edition, with MicroFrameworkBundle
 
-With Symfony 8.1:
+Requests per second with Symfony 8.2:
 
-| Application          | Dependencies | Requests per second (OPcache) | Requests per second (no OPcache) |
-|----------------------|-------------:|------------------------------:|---------------------------------:|
-| Flat PHP             |            0 |                        50 950 |                           46 199 |
-| Symfony's skeleton   |           32 |                         4 361 |                              111 |
-| Empty Edition        |           30 |                         5 336 |                              130 |
-| MicroFrameworkBundle |           27 |                         9 007 |                              188 |
+| Application          | Dependencies | With OPcache | Without OPcache |
+|----------------------|-------------:|-------------:|----------------:|
+| Flat PHP             |            0 |       49 970 |          45 774 |
+| Symfony's skeleton   |           32 |        4 974 |             109 |
+| Empty Edition        |           30 |        6 334 |             128 |
+| MicroFrameworkBundle |           27 |        9 413 |             177 |
 
-With MicroFrameworkBundle, the application answers 2.1 times more requests per second
-than Symfony's skeleton with OPcache, and 1.7 times more without it.
+With MicroFrameworkBundle, the application answers 1.9 times more requests per second
+than Symfony's skeleton with OPcache, and 1.6 times more without it.
 
 > **Note**: "Hello World" examples rarely reflect real world applications.
 > Once an application queries a database, most of the time is spent there,
@@ -25,19 +25,21 @@ than Symfony's skeleton with OPcache, and 1.7 times more without it.
 
 ## Evolution
 
-Requests per second with OPcache, for each version of Symfony:
+Requests per second with OPcache, for each version of Symfony. The last column is
+the difference between MicroFrameworkBundle and Symfony's skeleton:
 
-| Symfony | MicroFrameworkBundle version | Symfony's skeleton | Empty Edition | MicroFrameworkBundle | Compared to the skeleton |
-|---------|------------------------------|-------------------:|--------------:|---------------------:|-------------------------:|
-| 8.1     | 0.11                         |              4 361 |         5 336 |                9 007 |                     2.1x |
-| 8.0     | 0.10                         |              4 947 |         6 046 |               10 064 |                     2.0x |
-| 7.4     | 0.9                          |              4 706 |         5 853 |                9 541 |                     2.0x |
-| 6.4     | 0.8                          |              5 189 |         6 516 |               10 007 |                     1.9x |
-| 5.4     | 0.7                          |              6 364 |         8 171 |               11 065 |                     1.7x |
-| 4.4     | 0.6                          |              6 506 |         8 118 |               10 606 |                     1.6x |
+| Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
+|---------|--------|---------:|--------------:|---------------------:|-----------:|
+| 8.2     | 0.12   |    4 974 |         6 334 |                9 413 |       1.9x |
+| 8.1     | 0.11   |    4 275 |         5 254 |                8 809 |       2.1x |
+| 8.0     | 0.10   |    4 878 |         5 914 |                9 911 |       2.0x |
+| 7.4     | 0.9    |    4 605 |         5 729 |                9 505 |       2.1x |
+| 6.4     | 0.8    |    5 150 |         6 390 |                9 848 |       1.9x |
+| 5.4     | 0.7    |    6 270 |         8 010 |               10 931 |       1.7x |
+| 4.4     | 0.6    |    6 387 |         7 897 |               10 493 |       1.6x |
 
-From Symfony 4.4 to 8.1, the skeleton went from 6 506 to 4 361 requests per second (33% fewer),
-and the application with MicroFrameworkBundle from 10 606 to 9 007 (15% fewer).
+From Symfony 4.4 to 8.2, the skeleton lost 22% of its requests per second,
+and the application with MicroFrameworkBundle lost 10%.
 
 All the versions were measured in the same session, with PHP 8.4. The older ones needed some changes to run on it:
 
@@ -60,13 +62,13 @@ ab -t 3 http://127.0.0.1:8000/index.php/hello-world
 
 Flat PHP and the applications of each Symfony version were measured one after the other,
 three times in a row. The tables give the median.
-It was then done again with `opcache.enable=0` for flat PHP and Symfony 8.1.
+It was then done again with `opcache.enable=0` for flat PHP and Symfony 8.2.
 
 The cache of the applications was already generated, and displaying and logging PHP errors was turned off
 (`-d display_errors=0 -d log_errors=0`): PHP 8.4 reports deprecations in the code of Symfony 4.4.
 
 Everything ran in the same Docker container, on an Apple M4 Max, with PHP 8.4.29,
-and the latest version of each Symfony branch on 2026-12-30 (8.1.16 for Symfony 8.1).
+and the latest version of each Symfony branch on 2026-12-30 (8.2.3 for Symfony 8.2).
 
 The dependencies are the directories in `vendor`:
 
@@ -74,7 +76,7 @@ The dependencies are the directories in `vendor`:
 find vendor -mindepth 2 -maxdepth 2 -type d | wc -l
 ```
 
-The next sections explain how the applications were created for Symfony 8.1.
+The next sections explain how the applications were created for Symfony 8.2.
 
 ## Flat PHP
 
@@ -88,7 +90,7 @@ echo 'Hello World';
 ## Symfony's skeleton
 
 ```console
-composer create-project symfony/skeleton:"8.1.*" flex
+composer create-project symfony/skeleton:"8.2.*" flex
 cd flex
 ```
 
@@ -128,7 +130,7 @@ APP_ENV=prod php bin/console cache:clear --no-debug
 ## Empty Edition
 
 ```console
-composer create-project --no-install gnugat/symfony-empty-edition:"8.0.*" empty
+composer create-project --no-install gnugat/symfony-empty-edition:"8.2.*" empty
 cd empty
 ```
 
@@ -141,9 +143,9 @@ bin/console cache:clear -e prod --no-debug
 
 The page is `http://127.0.0.1:8000/app.php/hello-world`, and the directory to serve is `web`.
 
-> **Note**: Composer installs the latest Symfony 8 packages here. For this benchmark
-> they've all been kept on 8.1, with one `--with "symfony/<component>:8.1.*"` option
-> for each of them in the `composer update` command.
+> **Note**: Composer installs the latest Symfony 8 packages here. To keep them on 8.2 once
+> there's a newer version, add one `--with "symfony/<component>:8.2.*"` option
+> for each of them to the `composer update` command.
 
 ## MicroFrameworkBundle
 
@@ -151,7 +153,7 @@ Starting again from the Empty Edition and its controller:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts gnugat/micro-framework-bundle:^0.11
+composer require --no-scripts gnugat/micro-framework-bundle:^0.12
 ```
 
 In `config/bundles.php`, `FrameworkBundle` is replaced:

@@ -1,0 +1,21 @@
+
+/* Tables: Couscous' template doesn't style them */
+main table {
+    display: block;
+    max-width: 100%;
+    margin: 1.5em 0;
+    overflow-x: auto;
+}
+main th,
+main td {
+    padding: 0.4em 1.2em;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap;
+}
+main th {
+    border-bottom: 2px solid #bbb;
+    vertical-align: bottom;
+}
+main tbody tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
