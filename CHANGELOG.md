@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.12.2: `DEFAULT_URI`
+
+* used the `DEFAULT_URI` environment variable for the URLs generated in commands
+* documented environment variables, and how to use Dotenv
+
 ## 0.12.1: router from the Routing component
 
 * used the router from the Routing component's `DependencyInjection` namespace: the route loaders

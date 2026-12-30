@@ -122,6 +122,140 @@ In the `bin/console` file, replace:
 The commands that `FrameworkBundle` provides aren't available, apart from
 `cache:clear` and `cache:warmup`.
 
+## Environment variables
+
+The values that depend on the machine or on the environment (e.g. passwords) can be read from
+environment variables, and from the `.env` files with
+[Dotenv](https://symfony.com/doc/current/configuration.html#configuring-environment-variables-in-env-files).
+
+Projects created with `symfony/skeleton` already have it: the Runtime component loads the `.env` files.
+For example, with this variable in `.env`:
+
+```
+DATABASE_HOST=127.0.0.1
+```
+
+It can be used in `config/services.yaml`:
+
+```yaml
+parameters:
+    database_host: '%env(DATABASE_HOST)%'
+```
+
+Or directly in a service, with `#[Autowire]`:
+
+```php
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+
+class MyService
+{
+    public function __construct(
+        #[Autowire(env: 'DATABASE_HOST')]
+        private string $databaseHost,
+    ) {
+    }
+}
+```
+
+Its value is read when the service is created, so the cache doesn't need to be cleared when it changes.
+[Processors](https://symfony.com/doc/current/configuration/env_var_processors.html)
+(e.g. `%env(int:DATABASE_PORT)%`) can be used, and so can your own ones:
+classes implementing `EnvVarProcessorInterface` are automatically registered.
+
+In production, set `APP_ENV=prod` and the other values as real environment variables: they have
+priority over the `.env` files. When deploying, compile these files so they aren't parsed on each request:
+
+```console
+composer dump-env prod
+```
+
+### Without Symfony Flex and Runtime
+
+First, install Dotenv:
+
+```console
+composer require symfony/dotenv
+```
+
+Then load the `.env` file in the front controller, before creating the kernel:
+
+```php
+<?php
+
+use App\Kernel;
+use Symfony\Component\Dotenv\Dotenv;
+use Symfony\Component\HttpFoundation\Request;
+
+require_once __DIR__.'/../vendor/autoload.php';
+
+(new Dotenv())->bootEnv(__DIR__.'/../.env');
+
+$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
+$request = Request::createFromGlobals();
+$response = $kernel->handle($request);
+$response->send();
+$kernel->terminate($request, $response);
+```
+
+And in `bin/console`, after applying the `--env` and `--no-debug` options:
+
+```php
+#!/usr/bin/env php
+<?php
+
+use App\Kernel;
+use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;
+use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\Dotenv\Dotenv;
+
+require_once __DIR__.'/../vendor/autoload.php';
+
+$input = new ArgvInput();
+if (null !== $env = $input->getParameterOption(['--env', '-e'], null, true)) {
+    $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = $env;
+}
+if ($input->hasParameterOption('--no-debug', true)) {
+    $_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = '0';
+}
+(new Dotenv())->bootEnv(__DIR__.'/../.env');
+
+$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
+$application = new Application($kernel);
+$application->run($input);
+```
+
+> **Note**: This is what the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition) does.
+
+### Commands
+
+The commands from Dotenv aren't registered by `MicroFrameworkBundle`,
+they can be added in `config/services.yaml`:
+
+```yaml
+services:
+    # `bin/console debug:dotenv`: lists the `.env` files, and their variables
+    Symfony\Component\Dotenv\Command\DebugCommand:
+        arguments: ['%kernel.environment%', '%kernel.project_dir%']
+        autoconfigure: true
+
+    # `bin/console dotenv:dump prod`: same as `composer dump-env prod`, without Symfony Flex
+    Symfony\Component\Dotenv\Command\DotenvDumpCommand:
+        arguments: ['%kernel.project_dir%']
+        autoconfigure: true
+```
+
+### URLs in commands
+
+The URLs generated in commands start with `http://localhost`,
+unless the `DEFAULT_URI` variable is set:
+
+```
+DEFAULT_URI=https://example.com
+```
+
+> **Note**: `symfony/skeleton` already has this variable in `.env`. To use something else,
+> set the `router.request_context.base_url` parameter.
+
 ## First controller
 
 Here's a controller to try it all, `src/Controller/HelloController.php`:

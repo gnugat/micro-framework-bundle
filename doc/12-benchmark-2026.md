@@ -11,13 +11,13 @@ Requests per second with Symfony 8.2:
 
 | Application          | Dependencies | With OPcache | Without OPcache |
 |----------------------|-------------:|-------------:|----------------:|
-| Flat PHP             |            0 |       50 147 |          45 300 |
-| Symfony's skeleton   |           32 |        4 926 |             109 |
-| Empty Edition        |           30 |        6 205 |             126 |
-| MicroFrameworkBundle |           27 |        9 847 |             196 |
+| Flat PHP             |            0 |       50 219 |          46 200 |
+| Symfony's skeleton   |           32 |        5 470 |             111 |
+| Empty Edition        |           31 |        6 243 |             125 |
+| MicroFrameworkBundle |           28 |        9 682 |             186 |
 
-With MicroFrameworkBundle, the application answers 2.0 times more requests per second
-than Symfony's skeleton with OPcache, and 1.8 times more without it.
+With MicroFrameworkBundle, the application answers 1.8 times more requests per second
+than Symfony's skeleton with OPcache, and 1.7 times more without it.
 
 > **Note**: "Hello World" examples rarely reflect real world applications.
 > Once an application queries a database, most of the time is spent there,
@@ -30,16 +30,16 @@ the difference between MicroFrameworkBundle and Symfony's skeleton:
 
 | Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
 |---------|--------|---------:|--------------:|---------------------:|-----------:|
-| 8.2     | 0.12   |    4 926 |         6 205 |                9 847 |       2.0x |
-| 8.1     | 0.11   |    4 207 |         5 184 |                8 642 |       2.1x |
-| 8.0     | 0.10   |    4 771 |         5 787 |                9 712 |       2.0x |
-| 7.4     | 0.9    |    4 553 |         5 666 |                9 297 |       2.0x |
-| 6.4     | 0.8    |    5 063 |         6 200 |                9 702 |       1.9x |
-| 5.4     | 0.7    |    6 103 |         7 873 |               10 766 |       1.8x |
-| 4.4     | 0.6    |    6 251 |         7 758 |               10 343 |       1.7x |
+| 8.2     | 0.12   |    5 470 |         6 243 |                9 682 |       1.8x |
+| 8.1     | 0.11   |    4 667 |         5 300 |                8 992 |       1.9x |
+| 8.0     | 0.10   |    5 243 |         5 973 |                9 917 |       1.9x |
+| 7.4     | 0.9    |    5 086 |         5 779 |                9 539 |       1.9x |
+| 6.4     | 0.8    |    5 523 |         6 384 |                9 970 |       1.8x |
+| 5.4     | 0.7    |    6 790 |         8 151 |               10 855 |       1.6x |
+| 4.4     | 0.6    |    7 160 |         7 977 |               10 562 |       1.5x |
 
-From Symfony 4.4 to 8.2, the skeleton lost 21% of its requests per second,
-and the application with MicroFrameworkBundle lost 5%.
+From Symfony 4.4 to 8.2, the skeleton lost 24% of its requests per second,
+and the application with MicroFrameworkBundle lost 8%.
 
 All the versions were measured in the same session, with PHP 8.4. The older ones needed some changes to run on it:
 
@@ -56,7 +56,7 @@ Each application was served by PHP's built-in web server, and called by
 for 3 seconds or 50 000 requests (the limit of `ab -t`):
 
 ```console
-APP_ENV=prod SYMFONY_ENV=prod php -d opcache.enable=1 -S 127.0.0.1:8000 -t public
+APP_ENV=prod php -d opcache.enable=1 -S 127.0.0.1:8000 -t public
 ab -t 3 http://127.0.0.1:8000/index.php/hello-world
 ```
 
@@ -64,7 +64,8 @@ Flat PHP and the applications of each Symfony version were measured one after th
 three times in a row. The tables give the median.
 It was then done again with `opcache.enable=0` for flat PHP and Symfony 8.2.
 
-The cache of the applications was already generated, and displaying and logging PHP errors was turned off
+The cache of the applications was already generated, and the `.env` files were compiled
+(the Empty Edition only has one since 8.2.1). Displaying and logging PHP errors was turned off
 (`-d display_errors=0 -d log_errors=0`): PHP 8.4 reports deprecations in the code of Symfony 4.4.
 
 Everything ran in the same Docker container, on an Apple M4 Max, with PHP 8.4.29,
@@ -121,16 +122,17 @@ Then:
 
 ```console
 composer update -o --no-dev
-APP_ENV=prod php bin/console cache:clear --no-debug
+composer dump-env prod
+php bin/console cache:clear --no-debug
 ```
 
-> **Note**: the skeleton is in the `dev` environment by default, which is slower:
-> `APP_ENV=prod` is also needed when starting the web server.
+> **Note**: `dump-env` compiles the `.env` files, so they aren't parsed on each request.
+> It also sets the environment to `prod`: it's `dev` by default, which is slower.
 
 ## Empty Edition
 
 ```console
-composer create-project --no-install gnugat/symfony-empty-edition:"8.2.*" empty
+composer create-project --no-install gnugat/symfony-empty-edition:"~8.2.1" empty
 cd empty
 ```
 
@@ -138,6 +140,7 @@ With the same controller, but without `AbstractController`. Then:
 
 ```console
 composer update -o --no-dev
+bin/console dotenv:dump prod
 bin/console cache:clear -e prod --no-debug
 ```
 
