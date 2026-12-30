@@ -9,16 +9,20 @@ parameters:
         matcher_dumper_class: 'Symfony\Component\Routing\Matcher\Dumper\CompiledUrlMatcherDumper'
 
 services:
+    # Only creates `routing.loader` when the routes aren't cached
     router:
-        class: 'Symfony\Component\Routing\Router'
+        class: 'Symfony\Component\Routing\DependencyInjection\Router'
         public: false
         arguments:
-            - '@routing.loader'
+            - '@Psr\Container\ContainerInterface' # Replaced with a locator for `routing.loader`
             - '%router.resource%'
             - '%router.options%'
             - '@router.request_context'
+            - '@parameter_bag'
         calls:
             - [ setConfigCacheFactory, ['@config_cache_factory'] ]
+        tags:
+            - { name: container.service_subscriber, id: routing.loader }
 
     'Symfony\Component\Routing\RouterInterface':
         alias: router

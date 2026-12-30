@@ -16,6 +16,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use tests\Gnugat\MicroFrameworkBundle\App\Extra\CountingLoader;
 use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class RoutingCacheTest extends TestCase
@@ -100,6 +101,33 @@ class RoutingCacheTest extends TestCase
         $this->waitForNewModificationTime();
         $this->write('config/routings/extra.yaml', self::NO_EXTRA_ROUTE);
         self::assertSame(404, $this->getExtra(debug: true));
+    }
+
+    #[Test]
+    public function it_only_creates_the_route_loaders_when_routes_are_not_cached(): void
+    {
+        $this->write('config/services.yaml', self::EXTRA_SERVICE.<<<'YAML'
+                tests\Gnugat\MicroFrameworkBundle\App\Extra\CountingLoader:
+                    tags: [routing.loader]
+
+            YAML);
+        $this->write('config/routings/extra.yaml', self::EXTRA_ROUTE);
+
+        CountingLoader::$instances = 0;
+        self::assertSame(200, $this->getExtra(debug: false));
+        self::assertSame(1, CountingLoader::$instances);
+
+        self::assertSame(200, $this->getExtra(debug: false));
+        self::assertSame(1, CountingLoader::$instances);
+    }
+
+    #[Test]
+    public function it_replaces_the_parameters_in_routes(): void
+    {
+        $this->write('config/services.yaml', "parameters:\n    extra_path: extra\n\n".self::EXTRA_SERVICE);
+        $this->write('config/routings/extra.yaml', str_replace('path: /extra', "path: '/%extra_path%'", self::EXTRA_ROUTE));
+
+        self::assertSame(200, $this->getExtra(debug: false));
     }
 
     #[Test]
