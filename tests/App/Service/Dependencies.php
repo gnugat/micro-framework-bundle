@@ -11,7 +11,9 @@
 
 namespace tests\Gnugat\MicroFrameworkBundle\App\Service;
 
+use Psr\Clock\ClockInterface as PsrClockInterface;
 use Psr\EventDispatcher\EventDispatcherInterface as PsrEventDispatcherInterface;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -24,6 +26,8 @@ use Symfony\Contracts\EventDispatcher\ListenerIntrospectionInterface;
 class Dependencies
 {
     public function __construct(
+        public ClockInterface $clock,
+        public PsrClockInterface $psrClock,
         public EventDispatcherInterface $eventDispatcher,
         public PsrEventDispatcherInterface $psrEventDispatcher,
         public Filesystem $filesystem,

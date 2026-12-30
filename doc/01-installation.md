@@ -45,8 +45,6 @@ services:
 
     App\:
         resource: '../src/'
-        exclude:
-            - '../src/Kernel.php'
 ```
 
 The routes are loaded from the `#[Route]` attribute of the controllers, which are automatically public
@@ -65,36 +63,26 @@ controllers:
 
 ## Kernel
 
-`MicroKernelTrait` is provided by `FrameworkBundle`, so `src/Kernel.php` needs to
-load the bundles and the configuration:
+`MicroKernelTrait` is provided by `FrameworkBundle`. `src/Kernel.php` doesn't need it, as Symfony's `Kernel`
+loads `config/bundles.php`, `config/packages/` and `config/services.yaml`:
 
 ```php
 <?php
 
 namespace App;
 
-use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
 
 class Kernel extends BaseKernel
 {
-    public function registerBundles(): iterable
+    public function getProjectDir(): string
     {
-        $bundles = require $this->getProjectDir().'/config/bundles.php';
-        foreach ($bundles as $class => $envs) {
-            if ($envs[$this->environment] ?? $envs['all'] ?? false) {
-                yield new $class();
-            }
-        }
-    }
-
-    public function registerContainerConfiguration(LoaderInterface $loader): void
-    {
-        $loader->load($this->getProjectDir().'/config/packages/*.yaml', 'glob');
-        $loader->load($this->getProjectDir().'/config/services.yaml');
+        return \dirname(__DIR__);
     }
 }
 ```
+
+> **Note**: `getProjectDir()` is optional: without it, Symfony looks for `composer.json` on each request.
 
 ## Front controller
 
@@ -223,8 +211,6 @@ $kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
 $application = new Application($kernel);
 $application->run($input);
 ```
-
-> **Note**: This is what the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition) does.
 
 ### Commands
 

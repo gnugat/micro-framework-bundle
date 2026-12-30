@@ -31,10 +31,6 @@ services:
 
     App\:
         resource: '../src/'
-        exclude:
-            - '../src/DependencyInjection/'
-            - '../src/Entity/'
-            - '../src/AppKernel.php'
 ```
 
 That's it: the routes are loaded from the `#[Route]` attribute of your controllers.
@@ -52,6 +48,8 @@ That's it: the routes are loaded from the `#[Route]` attribute of your controlle
     * [more information](doc/12-benchmark-2026.md)
 * supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
 * supports Routing Attributes
+* error pages, redirects, trusted proxies and locales, [more information](doc/03-http.md)
+* runs on FrankenPHP, [more information](doc/04-production.md)
 * there are however some intentional incompatibilities, [more information](doc/20-incompatibility.md)
 
 ## Want to know more?

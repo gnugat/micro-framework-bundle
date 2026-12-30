@@ -12,14 +12,9 @@
 namespace tests\Gnugat\MicroFrameworkBundle;
 
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
-use Symfony\Component\Filesystem\Filesystem;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use tests\Gnugat\MicroFrameworkBundle\App\Extra\CountingLoader;
-use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
-class RoutingCacheTest extends TestCase
+class RoutingCacheTest extends TemporaryAppTestCase
 {
     private const NO_EXTRA_SERVICE = "services: {}\n";
     private const EXTRA_SERVICE = <<<'YAML'
@@ -35,20 +30,6 @@ class RoutingCacheTest extends TestCase
             controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController
 
         YAML;
-
-    private Filesystem $filesystem;
-    private string $projectDir;
-
-    protected function setUp(): void
-    {
-        $this->filesystem = new Filesystem();
-        $this->projectDir = sys_get_temp_dir().'/'.uniqid('micro-framework-bundle-', true);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->filesystem->remove($this->projectDir);
-    }
 
     #[Test]
     public function it_refreshes_routes_from_the_configuration_when_debugging(): void
@@ -131,6 +112,24 @@ class RoutingCacheTest extends TestCase
     }
 
     #[Test]
+    public function it_loads_routes_from_services_with_the_as_route_loader_attribute(): void
+    {
+        $this->write('config/services.yaml', self::EXTRA_SERVICE.<<<'YAML'
+                tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraRouteLoader:
+                    autoconfigure: true
+
+            YAML);
+        $this->write('config/routings/loader.yaml', <<<'YAML'
+            loader:
+                resource: tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraRouteLoader
+                type: service
+
+            YAML);
+
+        self::assertSame(200, $this->get('/from-loader')->getStatusCode());
+    }
+
+    #[Test]
     public function it_loads_routes_without_deprecations(): void
     {
         $this->write('config/services.yaml', self::EXTRA_SERVICE);
@@ -155,18 +154,7 @@ class RoutingCacheTest extends TestCase
 
     private function getExtra(bool $debug): int
     {
-        $kernel = new TemporaryAppKernel($this->projectDir, $debug);
-
-        try {
-            return $kernel->handle(Request::create('/extra'))->getStatusCode();
-        } catch (NotFoundHttpException $e) {
-            return $e->getStatusCode();
-        }
-    }
-
-    private function write(string $path, string $content): void
-    {
-        $this->filesystem->dumpFile("{$this->projectDir}/{$path}", $content);
+        return $this->get('/extra', $debug)->getStatusCode();
     }
 
     private function waitForNewModificationTime(): void

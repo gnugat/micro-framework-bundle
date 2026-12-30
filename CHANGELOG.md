@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 0.12.3: error pages
+
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+* added redirects for trailing slashes and for `https` routes, and support for the `redirect_to_route` route key
+* added autowiring for `ClockInterface`, when `symfony/clock` is installed
+* added support for `#[AsRouteLoader]`
+* fixed controller attributes that were silently ignored (e.g. `#[IsSignatureValid]`): the container can't be compiled
+  when a service uses them
+* cached the routes in the build directory, and cleared it with `cache:clear`
+* documented the simplified kernel, trusted proxies, locales, preloading and FrankenPHP
+
 ## 0.12.2: `DEFAULT_URI`
 
 * used the `DEFAULT_URI` environment variable for the URLs generated in commands

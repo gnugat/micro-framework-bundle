@@ -14,6 +14,7 @@ namespace Gnugat\MicroFrameworkBundle\DependencyInjection\Extension;
 use Gnugat\MicroFrameworkBundle\Routing\ControllerServicesLoader;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\Routing\Attribute\AsRouteLoader;
 use Symfony\Component\Routing\Attribute\Route;
 
 trait RoutingTrait
@@ -30,6 +31,10 @@ trait RoutingTrait
             ->addTag('routing.loader', ['priority' => -10]);
         $container->registerAttributeForAutoconfiguration(Route::class, static function (ChildDefinition $definition, Route $attribute, \ReflectionClass|\ReflectionMethod $reflector): void {
             $definition->addTag('routing.controller');
+        });
+
+        $container->registerAttributeForAutoconfiguration(AsRouteLoader::class, static function (ChildDefinition $definition): void {
+            $definition->addTag('routing.route_loader');
         });
 
         if (false === $container->hasParameter('router.resource')) {

@@ -61,7 +61,7 @@ automatically tagged, when `autoconfigure` is enabled:
 * config: `ResourceCheckerInterface`
 * dependency injection: `EnvVarLoaderInterface`, `EnvVarProcessorInterface`, `ServiceLocator`,
   `ServiceSubscriberInterface` and `ResetInterface`
-* routing: `#[Route]` (it also makes the controller public)
+* routing: `#[Route]` (it also makes the controller public) and `#[AsRouteLoader]`
 
 Bundles that rely on `FrameworkBundle` to tag anything else (e.g. message
 handlers, validators or normalizers) need these services to be tagged manually.
@@ -70,6 +70,7 @@ handlers, validators or normalizers) need these services to be tagged manually.
 
 These services can be autowired, by using their type:
 
+* clock: `ClockInterface` (from the Clock component and PSR-20), when `symfony/clock` is installed
 * config: `FileLocator` (from the DependencyInjection component)
 * dependency injection: `ContainerBagInterface`, `ParameterBagInterface` and `ServicesResetterInterface`
 * event dispatcher: `EventDispatcherInterface` (from the Symfony Contracts and PSR-14),
@@ -87,7 +88,7 @@ dependency on frontend tools (which we might not need if we're only creating API
 It is still possible to install it by registering `DataCollectors` as well as the
 `Profiler`.
 
-> **Note**: The `ErrorHandler` component is still present as it is a `HttpKernel` dependency.
+> **Note**: The `ErrorHandler` component is used for the [error pages](03-http.md).
 
 ### HttpCache
 
