@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.12.1: router from the Routing component
+
+* used the router from the Routing component's `DependencyInjection` namespace: the route loaders
+  aren't created on each request anymore, only when the routes aren't cached
+* added support for `%parameters%` in routes (a `%` has to be escaped with another one: `%%`)
+
 ## 0.12.0: Symfony 8.2
 
 * requires Symfony 8.2 (use 0.11 with Symfony 8.1)
