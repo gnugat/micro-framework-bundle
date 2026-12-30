@@ -195,6 +195,30 @@ These come from 0.12, for the applications that use Symfony 6:
 * Upgraded tests to PHPUnit 9
 * Added PHP CS Fixer for development purposes
 
+## 0.7.1: error pages
+
+These come from the next versions, for the applications that use Symfony 5 (it now requires Symfony 5.4):
+
+* allowed PHP 8
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+* added redirects for trailing slashes and for `https` routes
+* used the `DEFAULT_URI` environment variable for the URLs generated in commands
+* added support for controllers as services with the `Class::method` format
+* added support for routing attributes (`#[Route()]`), from PHP 8
+* added autowiring for `UrlGeneratorInterface`, and for `ClockInterface` when `symfony/clock` 6.3 is installed
+* added autoconfiguration for commands, event subscribers, `#[AsEventListener]`, `EnvVarLoaderInterface`,
+  `EnvVarProcessorInterface` and `ResetInterface`
+* added the reset of services between requests, when the application stays in memory (e.g. FrankenPHP)
+* allowed event listeners to use the class of the event instead of its name
+* fixed `cache:warmup`, it now warms up the cache of the router
+* fixed commands that only set their name in `configure()`: they weren't registered
+* fixed the display of errors when commands can't be registered
+* cached the routes in the build directory, and cleared it with `cache:clear`
+* documented the installation with Symfony's skeleton, environment variables, trusted proxies, locales,
+  preloading and FrankenPHP
+
 ## 0.7.0: Symfony 5 support
 
 * Upgraded support to Symfony 5
