@@ -6,6 +6,8 @@ services:
 
     kernel_cache_clearer:
         class: 'Gnugat\MicroFrameworkBundle\Service\KernelCacheClearer'
+        arguments:
+            - '%kernel.build_dir%'
         tags:
             - { name: kernel.cache_clearer }
 

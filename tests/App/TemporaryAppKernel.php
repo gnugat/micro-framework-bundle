@@ -21,6 +21,7 @@ class TemporaryAppKernel extends AppKernel
     public function __construct(
         private string $projectDir,
         bool $debug,
+        private ?string $buildDir = null,
     ) {
         parent::__construct('temporary', $debug);
     }
@@ -39,6 +40,11 @@ class TemporaryAppKernel extends AppKernel
     public function getCacheDir(): string
     {
         return "{$this->projectDir}/var/cache";
+    }
+
+    public function getBuildDir(): string
+    {
+        return $this->buildDir ?? parent::getBuildDir();
     }
 
     protected function getContainerClass(): string
