@@ -48,7 +48,7 @@ the difference between MicroFrameworkBundle and Symfony's skeleton:
 | 8.2     | 0.12   |    6 429 |         6 737 |                9 542 |       1.5x |
 | 8.1     | 0.11   |    5 379 |         5 392 |                9 020 |       1.7x |
 | 8.0     | 0.10   |    6 111 |         6 053 |               10 028 |       1.6x |
-| 7.4     | 0.9    |    5 853 |         5 838 |                9 502 |       1.6x |
+| 7.4     | 0.9    |    5 833 |         6 072 |                9 030 |       1.5x |
 | 6.4     | 0.8    |    6 467 |         6 438 |                9 793 |       1.5x |
 | 5.4     | 0.7    |    7 959 |         8 172 |               11 005 |       1.4x |
 | 4.4     | 0.6    |    7 109 |         8 040 |               10 482 |       1.5x |
@@ -57,7 +57,7 @@ From Symfony 8.1 to 8.2, the skeleton gained 20% and the application with MicroF
 that's why the difference is smaller.
 
 The Runtime component wasn't used here, to compare the same thing for each version:
-the skeleton has it since Symfony 5.3, and the Empty Edition since v8.2.2.
+the skeleton has it since Symfony 5.3, and the Empty Edition only in v7.4.0 and v8.2.2.
 With it, the skeleton answers 13% to 15% fewer requests per second, depending on the version.
 
 And here's the number of dependencies:
@@ -67,15 +67,20 @@ And here's the number of dependencies:
 | 8.2     | 0.12   |       32 |            32 |                   29 |
 | 8.1     | 0.11   |       32 |            30 |                   27 |
 | 8.0     | 0.10   |       31 |            29 |                   26 |
-| 7.4     | 0.9    |       32 |            30 |                   27 |
+| 7.4     | 0.9    |       32 |            32 |                   29 |
 | 6.4     | 0.8    |       31 |            30 |                   27 |
 | 5.4     | 0.7    |       33 |            32 |                   28 |
 | 4.4     | 0.6    |       33 |            33 |                   29 |
 
-In 8.2, the two more dependencies of the Empty Edition, also used with MicroFrameworkBundle,
+In 7.4 and 8.2, the two more dependencies of the Empty Edition, also used with MicroFrameworkBundle,
 are the Dotenv and Runtime components. The skeleton already had them.
 
-All the versions were measured in the same session, with PHP 8.4. The older ones needed some changes to run on it:
+All the versions were measured in the same session, with PHP 8.4. Symfony 7.4 was then measured again
+for v7.4.0 of the Empty Edition and 0.9.12 of MicroFrameworkBundle, along with 8.2 to check that the numbers
+were still the same (they were within 1%).
+
+Only the Symfony components of each version were installed, with Composer's `--with` option.
+The older versions needed some changes to run on PHP 8.4:
 
 * Symfony 4.4 and 5.4: MicroFrameworkBundle 0.6 and 0.7 require PHP 7, they were installed
   with Composer's `--ignore-platform-req=php` option
@@ -86,7 +91,7 @@ All the versions were measured in the same session, with PHP 8.4. The older ones
 To not use Runtime, `public/index.php` creates the kernel itself, as explained in
 [installation](01-installation.md#without-symfony-flex-and-runtime).
 
-Before v8.2.2 of the Empty Edition, the page is `/app.php/hello-world` and the directory to serve is `web`.
+In the Empty Edition, except for v7.4.0 and v8.2.2, the page is `/app.php/hello-world` and the directory to serve is `web`.
 
 ## Measuring
 
