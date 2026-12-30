@@ -27,3 +27,11 @@ menu:
         introduction:
             text: Benchmark
             relativeUrl: doc/03-benchmark.html
+
+        http:
+            text: HTTP
+            relativeUrl: doc/04-http.html
+
+        production:
+            text: Production
+            relativeUrl: doc/05-production.html

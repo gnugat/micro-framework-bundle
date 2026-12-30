@@ -7,19 +7,60 @@ micro-framework which follows the "add what you need" philosophy.
 
 First install it using [Composer](https://getcomposer.org/download):
 
-    composer require gnugat/micro-framework-bundle:^0.5
+```console
+composer require gnugat/micro-framework-bundle:^0.7
+```
 
-Then enable it in your application's kernel (e.g. `app/AppKernel.php`):
+Then enable it in your application, for example by adding it in `config/bundles.php`:
 
-    new Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle()
+```php
+<?php
+
+return [
+    \Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
+];
+```
+
+Next, set up autowiring / autoconfigure in `config/services.yaml`:
+
+```yaml
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/AppKernel.php'
+
+    # Controllers have to be marked as "public"
+    App\Controller\:
+        resource: '../src/Controller/'
+        public: true
+```
+
+Finally enable Routing Attributes (from PHP 8) in `config/routings/attributes.yaml`:
+
+```yaml
+controllers:
+    resource: ../../src/Controller/
+    type: annotation
+```
 
 [More information](doc/01-installation.md)
 
 ## Features
 
 * compatible with most third party bundles, [more information](doc/02-compatibility.md)
+* supports autoconfiguration of commands (`#[AsCommand]`), event subscribers and `#[AsEventListener]`
+* supports routing attributes (`#[Route]`)
+* error pages, redirects, trusted proxies and locales, [more information](doc/04-http.md)
+* runs on FrankenPHP, [more information](doc/05-production.md)
 * micro framework spirit, including:
-    * "add what you need" philosohpy
+    * "add what you need" philosophy
     * few dependencies
     * small API
     * small footprint for better performance
