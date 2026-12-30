@@ -1,4 +1,6 @@
 parameters:
+    # Start of the URLs generated in commands (`http://localhost` if it's empty)
+    router.request_context.base_url: '%env(string:default::DEFAULT_URI)%'
     router.options:
         cache_dir: '%kernel.cache_dir%'
         debug: '%kernel.debug%'
@@ -23,6 +25,9 @@ services:
     'Symfony\Component\Routing\RouterInterface':
         alias: router
 
+    'Symfony\Component\Routing\Generator\UrlGeneratorInterface':
+        alias: router
+
     routing.loader:
         class: 'Symfony\Component\Config\Loader\DelegatingLoader'
         public: false
@@ -44,6 +49,16 @@ services:
         public: true
         arguments:
             - '@router.request_context'
+
+    'Gnugat\MicroFrameworkBundle\Routing\DefaultUriListener':
+        public: false
+        arguments:
+            - '@router.request_context'
+            - '@request_stack'
+            - '%router.request_context.base_url%'
+        tags:
+            # Before the other listeners, so they can generate URLs too
+            - { name: kernel.event_listener, event: console.command, method: onConsoleCommand, priority: 1024 }
 
     config_cache_factory:
         class: 'Symfony\Component\Config\ResourceCheckerConfigCacheFactory'
