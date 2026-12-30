@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.10.1: Symfony 8.1
+
+* fixed the deprecation of `Bundle::registerCommands()` in Symfony 8.1,
+  it's now only called for the bundles that override it
+* fixed the deprecation of the `FileLocator` from the HttpKernel component in Symfony 8.1,
+  by using the one from the DependencyInjection component
+* added support for commands from methods (Symfony 8.1): `#[AsCommand]` can be used on
+  the methods of a class, which doesn't extend `Command`
+
 ## 0.10.0: Symfony 8 support
 
 * Upgraded support to Symfony 8

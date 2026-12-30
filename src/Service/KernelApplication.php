@@ -130,7 +130,7 @@ class KernelApplication extends Application
         $container = $this->kernel->getContainer();
 
         foreach ($this->kernel->getBundles() as $bundle) {
-            if ($bundle instanceof Bundle) {
+            if ($bundle instanceof Bundle && $this->overridesRegisterCommands($bundle)) {
                 try {
                     $bundle->registerCommands($this);
                 } catch (\Throwable $e) {
@@ -158,6 +158,15 @@ class KernelApplication extends Application
                 }
             }
         }
+    }
+
+    /**
+     * `Bundle::registerCommands()` is deprecated since Symfony 8.1, and does nothing unless it is overridden.
+     */
+    private function overridesRegisterCommands(Bundle $bundle): bool
+    {
+        return method_exists($bundle, 'registerCommands')
+            && Bundle::class !== (new \ReflectionMethod($bundle, 'registerCommands'))->getDeclaringClass()->getName();
     }
 
     private function renderRegistrationErrors(InputInterface $input, OutputInterface $output): void

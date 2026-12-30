@@ -34,7 +34,6 @@ services:
         class: 'Symfony\Component\HttpKernel\Config\FileLocator'
         arguments:
             - '@kernel'
-            - '%kernel.project_dir%/Resources'
 
     'Symfony\Component\HttpKernel\Config\FileLocator':
         alias: file_locator
