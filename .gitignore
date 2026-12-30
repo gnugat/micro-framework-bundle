@@ -2,8 +2,8 @@
 /composer.lock
 /vendor
 /phpunit.xml
+/.phpunit.result.cache
 /.couscous
 
 # Temporary
-/Tests/app/cache
-/Tests/app/logs
+/tests/App/var

@@ -62,5 +62,7 @@ HELP
         $this->cacheWarmer->warmup($this->cacheDir);
 
         $io->success('Cache warmed up');
+
+        return 0;
     }
 }

@@ -62,5 +62,7 @@ HELP
         $this->cacheClearer->clear($this->cacheDir);
 
         $io->success('Cache cleared');
+
+        return 0;
     }
 }

@@ -11,16 +11,17 @@
 
 namespace tests\Gnugat\MicroFrameworkBundle;
 
-use Gnugat\MicroFrameworkBundle\Tests\Bundle\CommandBus\SayHello;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\Request;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
+use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Service\MonologTester;
 
 class MonologBundleTest extends TestCase
 {
+    private const LOG = 'Monolog is working';
+
     private $kernel;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->kernel = new AppKernel('test', false);
         $this->kernel->boot();
@@ -29,18 +30,25 @@ class MonologBundleTest extends TestCase
     /**
      * @test
      */
-    public function it_has_logger()
+    public function it_has_logger(): void
     {
-        self::assertTrue($this->kernel->getContainer()->has('logger'));
+        $monologTester = $this->kernel->getContainer()->get(
+            MonologTester::class
+        );
+
+        self::assertTrue($monologTester->hasMonolog());
     }
 
     /**
      * @test
      */
-    public function it_can_log()
+    public function it_can_log(): void
     {
-        $this->kernel->getContainer()->get('logger')->debug('Checked logger');
+        $monologTester = $this->kernel->getContainer()->get(
+            MonologTester::class
+        );
+        $monologTester->log(self::LOG);
 
-        self::assertTrue(true, 'Failed to log');
+        self::assertSame(self::LOG, $monologTester->getLog());
     }
 }

@@ -31,6 +31,8 @@ services:
         arguments:
             - '@kernel'
             - '%kernel.root_dir%/Resources'
+            - []
+            - false # The previous arguments are deprecated in Symfony 4.4
 
     'Symfony\Component\HttpKernel\Config\FileLocator':
         alias: file_locator

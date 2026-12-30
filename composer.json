@@ -4,12 +4,12 @@
     "type": "symfony-bundle",
     "description": "Symfony Micro Framework Bundle",
     "keywords": ["symfony", "micro", "framework", "bundle"],
-    "homepage": "http://gnugat.github.io/micro-framework-bundle",
+    "homepage": "https://gnugat.github.io/micro-framework-bundle",
     "authors": [
         {
             "name": "Loïc Faugeron",
             "email": "faugeron.loic@gmail.com",
-            "homepage": "http://gnugat.github.io",
+            "homepage": "https://gnugat.github.io",
             "role": "Developer"
         }
     ],
@@ -20,22 +20,23 @@
         "psr-4": { "tests\\Gnugat\\MicroFrameworkBundle\\": "tests/" }
     },
     "require": {
-        "php": "^7.1",
-        "symfony/config": "^4.0@rc",
-        "symfony/console": "^4.0@rc",
-        "symfony/debug": "^4.0@rc",
-        "symfony/dependency-injection": "^4.0@rc",
-        "symfony/event-dispatcher": "^4.0@rc",
-        "symfony/filesystem": "^4.0@rc",
-        "symfony/finder": "^4.0@rc",
-        "symfony/http-foundation": "^4.0@rc",
-        "symfony/http-kernel": "^4.0@rc",
-        "symfony/routing": "^4.0@rc"
+        "php": "^7.1.3|^8.0",
+        "symfony/config": "^4.4",
+        "symfony/console": "^4.4",
+        "symfony/debug": "^4.4",
+        "symfony/dependency-injection": "^4.4",
+        "symfony/error-handler": "^4.4",
+        "symfony/event-dispatcher": "^4.4",
+        "symfony/filesystem": "^4.4",
+        "symfony/finder": "^4.4",
+        "symfony/http-foundation": "^4.4",
+        "symfony/http-kernel": "^4.4",
+        "symfony/routing": "^4.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "^6.0",
-        "symfony/monolog-bridge": "^4.0@rc",
+        "phpunit/phpunit": "^7.5|^8.5",
+        "symfony/monolog-bridge": "^4.4",
         "symfony/monolog-bundle": "^3.0",
-        "symfony/yaml": "^4.0@rc"
+        "symfony/yaml": "^4.4"
     }
 }
