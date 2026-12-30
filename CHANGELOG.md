@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 0.8.4: error pages
+
+These come from 0.12, for the applications that use Symfony 6:
+
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+* added redirects for trailing slashes and for `https` routes
+* used the `DEFAULT_URI` environment variable for the URLs generated in commands
+* added autowiring for `UrlGeneratorInterface`, and for `ClockInterface` when `symfony/clock` 6.3 is installed
+* added autoconfiguration for `EnvVarLoaderInterface`, `EnvVarProcessorInterface` and `ResetInterface`
+* added the reset of services between requests, when the application stays in memory (e.g. FrankenPHP)
+* fixed the `#[Cache]` controller attribute, which was silently ignored: the container can't be compiled
+  when a service uses it
+* fixed the deprecations of the classes from the bundle in Symfony 6.4
+* cached the routes in the build directory, and cleared it with `cache:clear`
+* documented environment variables, trusted proxies, locales, preloading and FrankenPHP
+
 ## 0.8.3: fixed routing deprecations
 
 * fixed the deprecations of the `Annotation*Loader` classes in Symfony 6.4, by using the `Attribute*Loader` ones

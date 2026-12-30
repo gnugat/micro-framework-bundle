@@ -57,6 +57,8 @@ controllers:
 * compatible with most third party bundles, [more information](doc/02-compatibility.md)
 * supports autoconfiguration of commands (`#[AsCommand]`), event subscribers and `#[AsEventListener]`
 * supports routing attributes (`#[Route]`)
+* error pages, redirects, trusted proxies and locales, [more information](doc/04-http.md)
+* runs on FrankenPHP, [more information](doc/05-production.md)
 * micro framework spirit, including:
     * "add what you need" philosophy
     * few dependencies

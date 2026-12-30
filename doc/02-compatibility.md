@@ -56,6 +56,7 @@ Services with the following interfaces, parent classes and attributes are
 automatically tagged, when `autoconfigure` is enabled:
 
 * console: `Command` (and `#[AsCommand]`)
+* dependency injection: `EnvVarLoaderInterface`, `EnvVarProcessorInterface` and `ResetInterface`
 * event dispatcher: `EventSubscriberInterface` and `#[AsEventListener]`
 
 Bundles that rely on `FrameworkBundle` to tag anything else (e.g. cache
@@ -69,7 +70,7 @@ dependency on frontend tools (which we might not need if we're only creating API
 It is still possible to install it by registering `DataCollectors` as well as the
 `Profiler`.
 
-> **Note**: The `ErrorHandler` component is still present as it is a `HttpKernel` dependency.
+> **Note**: The `ErrorHandler` component is used for the [error pages](04-http.md).
 
 ### PHP errors
 
@@ -80,6 +81,13 @@ PHP errors (e.g. `TypeError`) can go through it too, by setting this parameter:
 parameters:
     http_kernel.handle_all_throwables: true
 ```
+
+### Controller attributes
+
+The `#[Cache]` attribute (Symfony 6.2) is read by a listener that `MicroFrameworkBundle` doesn't have.
+
+The container can't be compiled when a service uses it, unless the application registers this listener:
+`Symfony\Component\HttpKernel\EventListener\CacheAttributeListener`.
 
 ### HttpCache
 
