@@ -5,7 +5,7 @@ parameters:
         resource_type: '%router.resource_type%'
         generator_class: 'Symfony\Component\Routing\Generator\CompiledUrlGenerator'
         generator_dumper_class: 'Symfony\Component\Routing\Generator\Dumper\CompiledUrlGeneratorDumper'
-        matcher_class: 'Symfony\Component\Routing\Matcher\CompiledUrlMatcher'
+        matcher_class: 'Gnugat\MicroFrameworkBundle\Routing\RedirectableCompiledUrlMatcher'
         matcher_dumper_class: 'Symfony\Component\Routing\Matcher\Dumper\CompiledUrlMatcherDumper'
 
 services:
@@ -39,6 +39,11 @@ services:
 
     'Symfony\Component\Routing\RequestContext':
         alias: router.request_context
+
+    'Gnugat\MicroFrameworkBundle\Routing\RedirectController':
+        public: true
+        arguments:
+            - '@router.request_context'
 
     config_cache_factory:
         class: 'Symfony\Component\Config\ResourceCheckerConfigCacheFactory'
