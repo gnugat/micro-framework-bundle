@@ -11,13 +11,30 @@
 
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection\Extension;
 
+use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\HttpKernel\Attribute\Cache;
+use Symfony\Component\HttpKernel\Attribute\IsSignatureValid;
+use Symfony\Component\HttpKernel\Attribute\Lock;
+use Symfony\Component\HttpKernel\Attribute\RateLimit;
+use Symfony\Component\HttpKernel\Attribute\Serialize;
 use Symfony\Component\HttpKernel\CacheClearer\CacheClearerInterface;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 use Symfony\Component\HttpKernel\DataCollector\DataCollectorInterface;
 
 trait HttpKernelTrait
 {
+    /**
+     * They're read by listeners that this bundle doesn't have.
+     */
+    private const array CONTROLLER_ATTRIBUTES = [
+        Cache::class,
+        IsSignatureValid::class,
+        Lock::class,
+        RateLimit::class,
+        Serialize::class,
+    ];
+
     private function loadHttpKernel(array $configs, ContainerBuilder $container): void
     {
         $container->registerForAutoconfiguration(DataCollectorInterface::class)
@@ -26,5 +43,14 @@ trait HttpKernelTrait
             ->addTag('kernel.cache_clearer');
         $container->registerForAutoconfiguration(CacheWarmerInterface::class)
             ->addTag('kernel.cache_warmer');
+
+        foreach (self::CONTROLLER_ATTRIBUTES as $class) {
+            $container->registerAttributeForAutoconfiguration($class, static function (ChildDefinition $definition, object $attribute, \ReflectionClass|\ReflectionMethod $reflector): void {
+                $definition->addTag('gnugat_micro_framework.controller_attribute', [
+                    'attribute' => $attribute::class,
+                    'used_on' => $reflector instanceof \ReflectionMethod ? "{$reflector->class}::{$reflector->name}()" : $reflector->name,
+                ]);
+            });
+        }
     }
 }
