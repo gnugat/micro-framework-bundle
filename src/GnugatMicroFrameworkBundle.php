@@ -27,6 +27,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
 use Symfony\Component\EventDispatcher\DependencyInjection\RegisterListenersPass;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
+use Symfony\Component\HttpKernel\DependencyInjection\ResettableServicePass;
 use Symfony\Component\HttpKernel\Event\ControllerArgumentsEvent;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
@@ -63,6 +64,8 @@ class GnugatMicroFrameworkBundle extends Bundle
         $container->addCompilerPass(new CacheClearerCompilerPass());
         $container->addCompilerPass(new CacheWarmerCompilerPass());
         $container->addCompilerPass(new ConsoleCommandCompilerPass());
+        // After the passes that can still add `kernel.reset` tags
+        $container->addCompilerPass(new ResettableServicePass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -32);
         $container->addCompilerPass(new RoutingResolverCompilerPass());
         // Before MonologBundle's `LoggerChannelPass`
         $container->addCompilerPass(new ErrorListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 16);
