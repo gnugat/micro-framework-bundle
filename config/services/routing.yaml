@@ -7,7 +7,7 @@ parameters:
         resource_type: '%router.resource_type%'
         generator_class: 'Symfony\Component\Routing\Generator\CompiledUrlGenerator'
         generator_dumper_class: 'Symfony\Component\Routing\Generator\Dumper\CompiledUrlGeneratorDumper'
-        matcher_class: 'Symfony\Component\Routing\Matcher\CompiledUrlMatcher'
+        matcher_class: 'Symfony\Component\Routing\Matcher\RedirectableCompiledUrlMatcher'
         matcher_dumper_class: 'Symfony\Component\Routing\Matcher\Dumper\CompiledUrlMatcherDumper'
 
 services:
@@ -41,6 +41,15 @@ services:
     routing.resolver:
         class: 'Symfony\Component\Config\Loader\LoaderResolver'
         public: false
+
+    # Used by the matcher (trailing slash, https), and by the routes with `redirect_to_route` or `redirect_to`
+    'Symfony\Component\Routing\Controller\RedirectController':
+        public: true
+        shared: false
+        arguments:
+            - '@router'
+            - !service { class: int, factory: ['@router.request_context', getHttpPort] }
+            - !service { class: int, factory: ['@router.request_context', getHttpsPort] }
 
     router.request_context:
         class: 'Symfony\Component\Routing\RequestContext'
