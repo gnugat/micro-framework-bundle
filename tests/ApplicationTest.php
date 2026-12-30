@@ -13,7 +13,6 @@ namespace tests\Gnugat\MicroFrameworkBundle;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
 
 class ApplicationTest extends TestCase
@@ -44,9 +43,9 @@ class ApplicationTest extends TestCase
      */
     public function it_only_loads_routes_for_the_current_environment(): void
     {
-        $this->expectException(NotFoundHttpException::class);
+        $response = $this->kernel->handle(Request::create('/only-in-prod'));
 
-        $this->kernel->handle(Request::create('/only-in-prod'));
+        self::assertSame(404, $response->getStatusCode());
     }
 
     /**
