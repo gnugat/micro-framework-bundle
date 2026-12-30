@@ -42,6 +42,9 @@ class KernelApplication extends Application
         return $this->kernel;
     }
 
+    /**
+     * @return int
+     */
     public function doRun(InputInterface $input, OutputInterface $output)
     {
         $this->registerCommands();
@@ -55,6 +58,9 @@ class KernelApplication extends Application
         return parent::doRun($input, $output);
     }
 
+    /**
+     * @return Command
+     */
     public function find($name)
     {
         $this->registerCommands();
@@ -62,6 +68,9 @@ class KernelApplication extends Application
         return parent::find($name);
     }
 
+    /**
+     * @return Command
+     */
     public function get($name)
     {
         $this->registerCommands();
@@ -75,6 +84,9 @@ class KernelApplication extends Application
         return $command;
     }
 
+    /**
+     * @return Command[]
+     */
     public function all($namespace = null)
     {
         $this->registerCommands();
@@ -82,6 +94,9 @@ class KernelApplication extends Application
         return parent::all($namespace);
     }
 
+    /**
+     * @return Command|null
+     */
     public function add(Command $command)
     {
         $this->registerCommands();
