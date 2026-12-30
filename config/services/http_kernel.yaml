@@ -17,6 +17,11 @@ services:
     'Symfony\Component\HttpKernel\KernelInterface':
         alias: kernel
 
+    # Called by the kernel between requests, its arguments are set by ResettableServicePass
+    services_resetter:
+        class: 'Symfony\Component\HttpKernel\DependencyInjection\ServicesResetter'
+        public: true
+
     service_controller_resolver:
         class: 'Gnugat\MicroFrameworkBundle\Service\ServiceControllerResolver'
         arguments:
