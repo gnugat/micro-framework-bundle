@@ -1,6 +1,6 @@
-# Benchmark - 2026
+# Benchmark
 
-This page compares four "Hello World" applications, the last three with Symfony 8.1, then 8.0:
+This page compares four "Hello World" applications:
 
 * flat PHP, as a point of reference
 * [Symfony's skeleton](https://github.com/symfony/skeleton), with Symfony Flex and FrameworkBundle
@@ -11,29 +11,41 @@ With Symfony 8.1:
 
 | Application          | Dependencies | Requests per second (OPcache) | Requests per second (no OPcache) |
 |----------------------|-------------:|------------------------------:|---------------------------------:|
-| Flat PHP             |            0 |                        55 615 |                           49 993 |
-| Symfony's skeleton   |           32 |                         4 424 |                              113 |
-| Empty Edition        |           30 |                         5 354 |                              131 |
-| MicroFrameworkBundle |           27 |                         9 263 |                              191 |
+| Flat PHP             |            0 |                        50 950 |                           46 199 |
+| Symfony's skeleton   |           32 |                         4 361 |                              111 |
+| Empty Edition        |           30 |                         5 336 |                              130 |
+| MicroFrameworkBundle |           27 |                         9 007 |                              188 |
 
-With Symfony 8.0:
-
-| Application          | Dependencies | Requests per second (OPcache) | Requests per second (no OPcache) |
-|----------------------|-------------:|------------------------------:|---------------------------------:|
-| Flat PHP             |            0 |                        55 615 |                           49 993 |
-| Symfony's skeleton   |           31 |                         5 023 |                              125 |
-| Empty Edition        |           29 |                         6 186 |                              146 |
-| MicroFrameworkBundle |           26 |                        10 349 |                              216 |
-
-With MicroFrameworkBundle, the application answers 2 times more requests per second
-than Symfony's skeleton with OPcache, and 1.7 times more without it, in both versions.
-
-The three Symfony applications answer 10 to 13% fewer requests per second with 8.1 than with 8.0.
-The additional dependency in 8.1 is `symfony/polyfill-deepclone`.
+With MicroFrameworkBundle, the application answers 2.1 times more requests per second
+than Symfony's skeleton with OPcache, and 1.7 times more without it.
 
 > **Note**: "Hello World" examples rarely reflect real world applications.
 > Once an application queries a database, most of the time is spent there,
 > and the difference between frameworks gets smaller.
+
+## Evolution
+
+Requests per second with OPcache, for each version of Symfony:
+
+| Symfony | MicroFrameworkBundle version | Symfony's skeleton | Empty Edition | MicroFrameworkBundle | Compared to the skeleton |
+|---------|------------------------------|-------------------:|--------------:|---------------------:|-------------------------:|
+| 8.1     | 0.11                         |              4 361 |         5 336 |                9 007 |                     2.1x |
+| 8.0     | 0.10                         |              4 947 |         6 046 |               10 064 |                     2.0x |
+| 7.4     | 0.9                          |              4 706 |         5 853 |                9 541 |                     2.0x |
+| 6.4     | 0.8                          |              5 189 |         6 516 |               10 007 |                     1.9x |
+| 5.4     | 0.7                          |              6 364 |         8 171 |               11 065 |                     1.7x |
+| 4.4     | 0.6                          |              6 506 |         8 118 |               10 606 |                     1.6x |
+
+From Symfony 4.4 to 8.1, the skeleton went from 6 506 to 4 361 requests per second (33% fewer),
+and the application with MicroFrameworkBundle from 10 606 to 9 007 (15% fewer).
+
+All the versions were measured in the same session, with PHP 8.4. The older ones needed some changes to run on it:
+
+* Symfony 4.4 and 5.4: MicroFrameworkBundle 0.6 and 0.7 require PHP 7, they were installed
+  with Composer's `--ignore-platform-req=php` option
+* Symfony 4.4 and 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
+* Symfony 4.4, 5.4 and 6.4: in the Empty Edition, `AppKernel` has return types and doesn't use `rootDir`,
+  `kernel.root_dir` is replaced with `kernel.project_dir`, and `web/app.php` doesn't call `loadClassCache()`
 
 ## Measuring
 
@@ -46,12 +58,15 @@ APP_ENV=prod SYMFONY_ENV=prod php -d opcache.enable=1 -S 127.0.0.1:8000 -t publi
 ab -t 3 http://127.0.0.1:8000/index.php/hello-world
 ```
 
-Flat PHP, the three applications with 8.0 and the three with 8.1 were measured
-one after the other, three times in a row.
-The table gives the median. It was then done again with `opcache.enable=0`.
+Flat PHP and the applications of each Symfony version were measured one after the other,
+three times in a row. The tables give the median.
+It was then done again with `opcache.enable=0` for flat PHP and Symfony 8.1.
+
+The cache of the applications was already generated, and displaying and logging PHP errors was turned off
+(`-d display_errors=0 -d log_errors=0`): PHP 8.4 reports deprecations in the code of Symfony 4.4.
 
 Everything ran in the same Docker container, on an Apple M4 Max, with PHP 8.4.29,
-Symfony 8.1.15 with MicroFrameworkBundle 0.11.0, and Symfony 8.0.15 with MicroFrameworkBundle 0.10.0.
+and the latest version of each Symfony branch on 2026-12-30 (8.1.16 for Symfony 8.1).
 
 The dependencies are the directories in `vendor`:
 
@@ -59,10 +74,7 @@ The dependencies are the directories in `vendor`:
 find vendor -mindepth 2 -maxdepth 2 -type d | wc -l
 ```
 
-> **Note**: these numbers can't be compared with the ones from [2024](11-benchmark-2024.md),
-> which come from another setup.
-
-The commands below are for Symfony 8.1, see [Symfony 8.0](#symfony-80) for the differences.
+The next sections explain how the applications were created for Symfony 8.1.
 
 ## Flat PHP
 
@@ -186,23 +198,11 @@ bin/console cache:clear -e prod --no-debug
 bin/console cache:warmup -e prod --no-debug
 ```
 
-## Symfony 8.0
+## Previous benchmarks
 
-The applications with Symfony 8.0 were created with the same commands, except for:
+These come from other setups, so their requests per second can't be compared with the ones above:
 
-* `symfony/skeleton:"8.0.*"`, and the `--with "symfony/<component>:8.0.*"` options
-* `gnugat/micro-framework-bundle:^0.10`, as Symfony 8.0 isn't supported by 0.11
-
-With MicroFrameworkBundle 0.10, controllers have to be marked as public in `config/services.yaml`:
-
-```diff
-     App\Controller\:
-         resource: '../src/Controller/'
--        tags: ['controller.service_arguments']
-+        public: true
-```
-
-At the time of writing, the 8.0 versions of some Symfony components have known vulnerabilities,
-which are fixed in Symfony 8.1 and 8.2. Composer refuses to install them by default:
-set the `COMPOSER_NO_SECURITY_BLOCKING=1` environment variable to reproduce this benchmark,
-and use Symfony 8.1 or higher for your applications.
+| Benchmark                         | Compared with             | Difference |
+|-----------------------------------|---------------------------|-----------:|
+| [2024](11-benchmark-2024.md)      | Symfony's skeleton (7.1)  |       2.2x |
+| [2016](10-benchmark-2016.md)      | Symfony Standard Edition  |       4.1x |
