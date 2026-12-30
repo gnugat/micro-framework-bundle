@@ -13,6 +13,7 @@ services:
             - '../AppKernel.php'
             - '../BrokenAppKernel.php'
             - '../Extra/'
+            - '../MinimalAppKernel.php'
             - '../NoRoutingsAppKernel.php'
             - '../TemporaryAppKernel.php'
 
