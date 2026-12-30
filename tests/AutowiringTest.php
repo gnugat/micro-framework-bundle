@@ -13,12 +13,15 @@ namespace tests\Gnugat\MicroFrameworkBundle;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Contracts\EventDispatcher\ListenerIntrospectionInterface;
 use tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController;
 use tests\Gnugat\MicroFrameworkBundle\App\Service\Counter;
 use tests\Gnugat\MicroFrameworkBundle\App\Service\CounterSubscriber;
 use tests\Gnugat\MicroFrameworkBundle\App\Service\Dependencies;
+use tests\Gnugat\MicroFrameworkBundle\App\Service\ListenerReader;
 use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class AutowiringTest extends TestCase
@@ -96,10 +99,26 @@ class AutowiringTest extends TestCase
 
         $eventDispatcher = $this->kernel->getContainer()->get('event_dispatcher');
         self::assertSame($eventDispatcher, $dependencies->eventDispatcher);
-        self::assertSame($eventDispatcher, $dependencies->contractsEventDispatcher);
         self::assertSame($eventDispatcher, $dependencies->psrEventDispatcher);
         self::assertSame($this->projectDir, $dependencies->parameterBag->get('kernel.project_dir'));
         self::assertSame('/extra', $dependencies->urlGenerator->generate(ExtraController::class));
+    }
+
+    #[Test]
+    public function it_autowires_the_introspection_of_listeners(): void
+    {
+        if (!is_subclass_of(EventDispatcher::class, ListenerIntrospectionInterface::class)) {
+            self::markTestSkipped('Requires Symfony 8.2');
+        }
+        $this->filesystem->appendToFile("{$this->projectDir}/config/services.yaml", <<<'YAML'
+                tests\Gnugat\MicroFrameworkBundle\App\Service\ListenerReader: ~
+
+            YAML);
+        $this->filesystem->remove("{$this->projectDir}/var/cache");
+        $kernel = new TemporaryAppKernel($this->projectDir, true);
+        $kernel->boot();
+
+        self::assertTrue($kernel->getContainer()->get(ListenerReader::class)->listens('kernel.request'));
     }
 
     #[Test]

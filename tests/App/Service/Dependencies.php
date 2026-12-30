@@ -13,10 +13,9 @@ namespace tests\Gnugat\MicroFrameworkBundle\App\Service;
 
 use Psr\EventDispatcher\EventDispatcherInterface as PsrEventDispatcherInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Contracts\EventDispatcher\EventDispatcherInterface as ContractsEventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
  * Services from the bundle that can be autowired.
@@ -25,7 +24,6 @@ class Dependencies
 {
     public function __construct(
         public EventDispatcherInterface $eventDispatcher,
-        public ContractsEventDispatcherInterface $contractsEventDispatcher,
         public PsrEventDispatcherInterface $psrEventDispatcher,
         public Filesystem $filesystem,
         public ParameterBagInterface $parameterBag,
