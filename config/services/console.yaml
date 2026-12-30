@@ -1,0 +1,8 @@
+services:
+    console.error_listener:
+        class: 'Symfony\Component\Console\EventListener\ErrorListener'
+        arguments:
+            - '@logger' # Replaced by ErrorListenersCompilerPass when there's no logger
+        tags:
+            - { name: kernel.event_listener, event: console.error, method: onConsoleError, priority: -128 }
+            - { name: monolog.logger, channel: console }
