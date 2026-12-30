@@ -23,14 +23,14 @@ class CacheClearCommand extends Command
     private $cacheClearer;
     private $cacheDir;
 
-    public function __construct(CacheClearerInterface $cacheClearer, $cacheDir)
+    public function __construct(CacheClearerInterface $cacheClearer, string $cacheDir)
     {
         $this->cacheClearer = $cacheClearer;
         $this->cacheDir = $cacheDir;
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('cache:clear');
         $this->setDescription('Clears the cache');
@@ -43,10 +43,12 @@ After running it, you might want to warm up the cache:
     php bin/console cache:clear
     php bin/console cache:warmup
 HELP
-            )
-        ;
+            );
     }
 
+    /**
+     * @return int
+     */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         $io = new SymfonyStyle($input, $output);

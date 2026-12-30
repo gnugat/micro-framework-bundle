@@ -24,7 +24,9 @@ services:
             - '@controller_resolver'
 
     controller_resolver:
-        class: 'Symfony\Component\HttpKernel\Controller\ControllerResolver'
+        class: 'Symfony\Component\HttpKernel\Controller\ContainerControllerResolver'
+        arguments:
+            - '@service_container'
 
     file_locator:
         class: 'Symfony\Component\HttpKernel\Config\FileLocator'

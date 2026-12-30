@@ -12,7 +12,6 @@
 namespace tests\Gnugat\MicroFrameworkBundle;
 
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\Request;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
 use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Service\MonologTester;
 
@@ -31,7 +30,7 @@ class MonologBundleTest extends TestCase
     /**
      * @test
      */
-    public function it_has_logger()
+    public function it_has_logger(): void
     {
         $monologTester = $this->kernel->getContainer()->get(
             MonologTester::class
@@ -43,7 +42,7 @@ class MonologBundleTest extends TestCase
     /**
      * @test
      */
-    public function it_can_log()
+    public function it_can_log(): void
     {
         $monologTester = $this->kernel->getContainer()->get(
             MonologTester::class

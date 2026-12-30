@@ -12,7 +12,6 @@
 namespace tests\Gnugat\MicroFrameworkBundle;
 
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\Request;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
 
 class ServiceTest extends TestCase
@@ -28,7 +27,7 @@ class ServiceTest extends TestCase
     /**
      * @test
      */
-    public function it_provides_event_dispatcher()
+    public function it_provides_event_dispatcher(): void
     {
         self::assertTrue(
             $this->kernel->getContainer()->has('event_dispatcher')
@@ -38,7 +37,7 @@ class ServiceTest extends TestCase
     /**
      * @test
      */
-    public function it_provides_http_kernel()
+    public function it_provides_http_kernel(): void
     {
         self::assertTrue(
             $this->kernel->getContainer()->has('http_kernel')
@@ -48,7 +47,7 @@ class ServiceTest extends TestCase
     /**
      * @test
      */
-    public function it_provides_request_stack()
+    public function it_provides_request_stack(): void
     {
         self::assertTrue(
             $this->kernel->getContainer()->has('request_stack')

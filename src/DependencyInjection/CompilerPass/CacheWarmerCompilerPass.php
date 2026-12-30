@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class CacheWarmerCompilerPass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         if (false === $container->hasDefinition('cache_warmer')) {
             return;
@@ -25,7 +25,7 @@ class CacheWarmerCompilerPass implements CompilerPassInterface
         $warmers = [];
         $taggedServices = $container->findTaggedServiceIds('kernel.cache_warmer');
         foreach ($taggedServices as $id => $attributes) {
-            $clearers[] = new Reference($id);
+            $warmers[] = new Reference($id);
         }
         $container->getDefinition('cache_warmer')->replaceArgument(0, $warmers);
     }

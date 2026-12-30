@@ -23,14 +23,14 @@ class CacheWarmupCommand extends Command
     private $cacheWarmer;
     private $cacheDir;
 
-    public function __construct(CacheWarmerInterface $cacheWarmer, $cacheDir)
+    public function __construct(CacheWarmerInterface $cacheWarmer, string $cacheDir)
     {
         $this->cacheWarmer = $cacheWarmer;
         $this->cacheDir = $cacheDir;
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('cache:warmup');
         $this->setDescription('Warms up an empty cache');
@@ -47,6 +47,9 @@ HELP
         );
     }
 
+    /**
+     * @return int
+     */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         $io = new SymfonyStyle($input, $output);

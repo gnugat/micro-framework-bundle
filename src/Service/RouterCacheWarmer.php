@@ -26,12 +26,17 @@ class RouterCacheWarmer implements CacheWarmerInterface
         $this->router = $router;
     }
 
-    public function warmUp($cacheDir)
+    public function warmUp(string $cacheDir, ?string $buildDir = null): array
     {
         $this->router->getMatcher();
         $this->router->getGenerator();
+
+        return [];
     }
 
+    /**
+     * @return bool
+     */
     public function isOptional()
     {
         return true;

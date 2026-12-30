@@ -29,7 +29,7 @@ class SayHelloCommand extends Command
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('say-hello');
         $this->addArgument(

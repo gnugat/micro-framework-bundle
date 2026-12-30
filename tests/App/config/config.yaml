@@ -1,2 +1,3 @@
 imports:
     - { resource: vendors/ }
+    - { resource: services.yaml }

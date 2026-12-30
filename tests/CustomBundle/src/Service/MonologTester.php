@@ -19,10 +19,8 @@ class MonologTester
     private $logger;
     private $monologHandlerTester;
 
-    public function __construct(
-        Logger $logger,
-        MonologHandlerTester $monologHandlerTester
-    ) {
+    public function __construct(Logger $logger, MonologHandlerTester $monologHandlerTester)
+    {
         $this->logger = $logger;
         $this->monologHandlerTester = $monologHandlerTester;
     }
