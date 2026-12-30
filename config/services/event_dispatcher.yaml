@@ -9,11 +9,14 @@ services:
         alias: event_dispatcher
         deprecated:
             package: 'gnugat/micro-framework-bundle'
-            version: '0.11.3'
+            version: '0.12.0'
             message: 'The "%alias_id%" alias is deprecated, use "Symfony\Contracts\EventDispatcher\EventDispatcherInterface" instead.'
 
     'Symfony\Contracts\EventDispatcher\EventDispatcherInterface':
         alias: event_dispatcher
 
     'Psr\EventDispatcher\EventDispatcherInterface':
+        alias: event_dispatcher
+
+    'Symfony\Contracts\EventDispatcher\ListenerIntrospectionInterface':
         alias: event_dispatcher

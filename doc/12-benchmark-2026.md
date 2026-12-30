@@ -30,7 +30,7 @@ the difference between MicroFrameworkBundle and Symfony's skeleton:
 
 | Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
 |---------|--------|---------:|--------------:|---------------------:|-----------:|
-| 8.2     | 0.11   |    4 974 |         6 334 |                9 413 |       1.9x |
+| 8.2     | 0.12   |    4 974 |         6 334 |                9 413 |       1.9x |
 | 8.1     | 0.11   |    4 275 |         5 254 |                8 809 |       2.1x |
 | 8.0     | 0.10   |    4 878 |         5 914 |                9 911 |       2.0x |
 | 7.4     | 0.9    |    4 605 |         5 729 |                9 505 |       2.1x |
@@ -153,7 +153,7 @@ Starting again from the Empty Edition and its controller:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts gnugat/micro-framework-bundle:^0.11
+composer require --no-scripts gnugat/micro-framework-bundle:^0.12
 ```
 
 In `config/bundles.php`, `FrameworkBundle` is replaced:

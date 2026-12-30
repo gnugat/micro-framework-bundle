@@ -5,7 +5,7 @@
 Here's how to create a new Symfony 8 project:
 
 ```console
-composer create-project symfony/skeleton:"^8.1" my_project_directory
+composer create-project symfony/skeleton:"^8.2" my_project_directory
 cd my_project_directory
 ```
 

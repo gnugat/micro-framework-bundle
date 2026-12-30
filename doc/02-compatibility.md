@@ -73,7 +73,7 @@ These services can be autowired, by using their type:
 * config: `FileLocator` (from the DependencyInjection component)
 * dependency injection: `ContainerBagInterface`, `ParameterBagInterface` and `ServicesResetterInterface`
 * event dispatcher: `EventDispatcherInterface` (from the Symfony Contracts and PSR-14),
-  and `ListenerIntrospectionInterface` (since Symfony 8.2)
+  and `ListenerIntrospectionInterface`
 * filesystem: `Filesystem`
 * HTTP foundation: `RequestStack`
 * HTTP kernel: `HttpKernelInterface` and `KernelInterface`

@@ -16,6 +16,7 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\ListenerIntrospectionInterface;
 
 /**
  * Services from the bundle that can be autowired.
@@ -26,6 +27,7 @@ class Dependencies
         public EventDispatcherInterface $eventDispatcher,
         public PsrEventDispatcherInterface $psrEventDispatcher,
         public Filesystem $filesystem,
+        public ListenerIntrospectionInterface $listeners,
         public ParameterBagInterface $parameterBag,
         public UrlGeneratorInterface $urlGenerator,
         public string $loadedEnvVar,
