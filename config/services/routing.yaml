@@ -23,6 +23,9 @@ services:
     'Symfony\Component\Routing\RouterInterface':
         alias: router
 
+    'Symfony\Component\Routing\Generator\UrlGeneratorInterface':
+        alias: router
+
     routing.loader:
         class: 'Symfony\Component\Config\Loader\DelegatingLoader'
         public: false

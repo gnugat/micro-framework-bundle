@@ -13,16 +13,13 @@ services:
             - '../AppKernel.php'
             - '../BrokenAppKernel.php'
             - '../Extra/'
+            - '../Service/'
             - '../NoRoutingsAppKernel.php'
             - '../TemporaryAppKernel.php'
 
     tests\Gnugat\MicroFrameworkBundle\App\Game\Public\:
         resource: '../Game/Public'
         public: true # Making public so we can test they're in the container
-
-    tests\Gnugat\MicroFrameworkBundle\App\Controller\:
-        resource: '../Controller/'
-        public: true
 
     tests\Gnugat\MicroFrameworkBundle\App\CacheWarmer\RecordDirectoriesCacheWarmer:
         public: true

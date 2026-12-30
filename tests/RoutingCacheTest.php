@@ -25,7 +25,6 @@ class RoutingCacheTest extends TestCase
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
                 autoconfigure: true
-                public: true
 
         YAML;
     private const NO_EXTRA_ROUTE = "{}\n";

@@ -15,7 +15,6 @@ use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use Symfony\Component\Filesystem\Filesystem;
@@ -153,11 +152,6 @@ class ConsoleTest extends TestCase
     #[DataProvider('methodCommands')]
     public function it_runs_commands_from_methods(string $commandName, string $expectedDisplay): void
     {
-        $commandAttribute = (new \ReflectionClass(AsCommand::class))->getAttributes()[0]->newInstance();
-        if (0 === ($commandAttribute->flags & \Attribute::TARGET_METHOD)) {
-            self::markTestSkipped('Commands from methods require symfony/console 8.1');
-        }
-
         $filesystem = new Filesystem();
         $projectDir = sys_get_temp_dir().'/'.uniqid('micro-framework-bundle-', true);
         $filesystem->dumpFile("{$projectDir}/config/services.yaml", <<<'YAML'

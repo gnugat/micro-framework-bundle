@@ -8,7 +8,7 @@ micro-framework which follows the "add what you need" philosophy.
 First install it using [Composer](https://getcomposer.org/download):
 
 ```console
-composer require gnugat/micro-framework-bundle:^0.10
+composer require gnugat/micro-framework-bundle:^0.11
 ```
 
 Then enable it in your application, for example by adding it in `config/bundles.php`:
@@ -35,11 +35,6 @@ services:
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/AppKernel.php'
-
-    # Controllers have to be marked as "public"
-    App\Controller\:
-        resource: '../src/Controller/'
-        public: true
 ```
 
 That's it: the routes are loaded from the `#[Route]` attribute of your controllers.

@@ -23,7 +23,7 @@ trait ConsoleTrait
         $container->registerForAutoconfiguration(Command::class)
             ->addTag('console.command');
 
-        // Commands that don't extend `Command`: invokable ones and, since Symfony 8.1, methods
+        // Commands that don't extend `Command`: invokable ones and methods
         $container->registerAttributeForAutoconfiguration(AsCommand::class, static function (ChildDefinition $definition, AsCommand $attribute, \ReflectionClass|\ReflectionMethod $reflector): void {
             if ($reflector instanceof \ReflectionClass && $reflector->isSubclassOf(Command::class)) {
                 return;

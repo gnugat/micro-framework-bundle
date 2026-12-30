@@ -31,9 +31,16 @@ services:
         class: 'Symfony\Component\HttpKernel\Controller\ControllerResolver'
 
     file_locator:
-        class: 'Symfony\Component\HttpKernel\Config\FileLocator'
+        class: 'Symfony\Component\DependencyInjection\Kernel\FileLocator'
         arguments:
             - '@kernel'
 
+    'Symfony\Component\DependencyInjection\Kernel\FileLocator':
+        alias: file_locator
+
     'Symfony\Component\HttpKernel\Config\FileLocator':
         alias: file_locator
+        deprecated:
+            package: 'gnugat/micro-framework-bundle'
+            version: '0.11.0'
+            message: 'The "%alias_id%" alias is deprecated, use "Symfony\Component\DependencyInjection\Kernel\FileLocator" instead.'

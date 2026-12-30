@@ -55,14 +55,28 @@ as well as how to fix it.
 Services with the following interfaces, parent classes and attributes are
 automatically tagged, when `autoconfigure` is enabled:
 
-* console: `Command` and `#[AsCommand]` (including invokable commands and, since Symfony 8.1, methods)
+* console: `Command` and `#[AsCommand]` (including invokable commands, and methods)
 * event dispatcher: `EventDispatcherInterface`, `EventSubscriberInterface` and `#[AsEventListener]`
 * HTTP kernel: `CacheClearerInterface`, `CacheWarmerInterface` and `DataCollectorInterface`
 * config: `ResourceCheckerInterface`
-* dependency injection: `EnvVarLoaderInterface`, `EnvVarProcessorInterface`, `ServiceLocator` and `ResetInterface`
+* dependency injection: `EnvVarLoaderInterface`, `EnvVarProcessorInterface`, `ServiceLocator`,
+  `ServiceSubscriberInterface` and `ResetInterface`
+* routing: `#[Route]` (it also makes the controller public)
 
 Bundles that rely on `FrameworkBundle` to tag anything else (e.g. message
 handlers, validators or normalizers) need these services to be tagged manually.
+
+### Autowiring
+
+These services can be autowired, by using their type:
+
+* config: `FileLocator` (from the DependencyInjection component)
+* dependency injection: `ContainerBagInterface`, `ParameterBagInterface` and `ServicesResetterInterface`
+* event dispatcher: `EventDispatcherInterface` (from the EventDispatcher component, the Symfony Contracts and PSR-14)
+* filesystem: `Filesystem`
+* HTTP foundation: `RequestStack`
+* HTTP kernel: `HttpKernelInterface` and `KernelInterface`
+* routing: `RouterInterface`, `UrlGeneratorInterface` and `RequestContext`
 
 ### Debug Toolbar and Profiler
 

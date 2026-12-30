@@ -7,3 +7,9 @@ services:
 
     'Symfony\Component\EventDispatcher\EventDispatcherInterface':
         alias: event_dispatcher
+
+    'Symfony\Contracts\EventDispatcher\EventDispatcherInterface':
+        alias: event_dispatcher
+
+    'Psr\EventDispatcher\EventDispatcherInterface':
+        alias: event_dispatcher

@@ -1,0 +1,6 @@
+services:
+    filesystem:
+        class: 'Symfony\Component\Filesystem\Filesystem'
+
+    'Symfony\Component\Filesystem\Filesystem':
+        alias: filesystem
