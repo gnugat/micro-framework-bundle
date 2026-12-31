@@ -76,7 +76,8 @@ Number of dependencies, for each version of Symfony:
 | 4.4     | 0.6    |       34 |            34 |                   30 |
 | 3.4     | 0.5    | <sup>*</sup>87 |            23 |                   19 |
 
-> **Note**: <sup>*</sup>with Symfony 3.4, it's the Standard Edition, with the 51 packages that `symfony/symfony` replaces.
+> **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
+> Symfony's skeleton replaced it in Symfony 4.0.
 
 ## How to reproduce it
 
@@ -178,7 +179,7 @@ They were created as above, except for the ones with MicroFrameworkBundle, which
 * PHP: the oldest version that can run the three applications (8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33),
   from the official Docker images
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
-* Standard Edition: v3.4.47
+* Standard Edition: v3.4.47. Its dependencies include the 51 packages that `symfony/symfony` replaces
 * Empty Edition: v2.1.0, v4.4.1, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2
 * MicroFrameworkBundle: 0.5.2, 0.6.1, 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
 
