@@ -32,18 +32,18 @@ composer require --no-scripts gnugat/micro-framework-bundle
 
 With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) updates `config/bundles.php`,
 and deletes the files that came with `FrameworkBundle`, even if they've been changed.
-Get back the ones that are still needed:
+Get back the ones that are still needed, and delete `config/packages/routing.yaml`
+so that the `DEFAULT_URI` environment variable isn't read on each request:
 
 ```console
 git checkout .gitignore config/preload.php config/services.yaml public/index.php src/Kernel.php
+rm config/packages/routing.yaml
 ```
 
+> **Note**: In existing applications, `config/packages/routing.yaml` might have other options.
+> If so, only remove `default_uri` from it.
+
 > **Note**: Older applications might not have Symfony Flex, here's [what to do without it](#without-symfony-flex).
-
-Next, delete `config/packages/routing.yaml`. It's an optimisation: with this file, the `DEFAULT_URI`
-environment variable is read on each request, but `MicroFrameworkBundle` only needs it in commands.
-
-> **Note**: In existing applications, this file might have other options. If so, only remove `default_uri` from it.
 
 The `framework` configuration key isn't available anymore. If your application uses it, remove it from
 `config/services.yaml` and from the files in `config/packages/`:
