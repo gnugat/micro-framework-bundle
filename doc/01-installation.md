@@ -78,12 +78,12 @@ class Kernel extends BaseKernel
 > **Note**: `getProjectDir()` is optional, it's an optimisation:
 > without it, Symfony looks for `composer.json` on each request.
 
-## Console
+Finally, edit `bin/console` by replacing the `Application` class:
 
-In the `bin/console` file, replace:
-
-* `use Symfony\Bundle\FrameworkBundle\Console\Application;`
-* with `use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;`
+```diff
+-use Symfony\Bundle\FrameworkBundle\Console\Application;
++use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;
+```
 
 The commands that `FrameworkBundle` provides aren't available, apart from
 `cache:clear`, `cache:warmup` and `debug:dotenv`.
@@ -162,7 +162,7 @@ Then create `.env`, and copy these files from the Symfony Empty Edition, which d
 
 * [`public/index.php`](https://github.com/gnugat/symfony-empty-edition/blob/main/public/index.php)
 * [`bin/console`](https://github.com/gnugat/symfony-empty-edition/blob/main/bin/console)
-  (with the [change for `MicroFrameworkBundle`](#console))
+  (with the same change of the `Application` class as above)
 
 In both, replace `App\AppKernel` with the class of your kernel.
 
