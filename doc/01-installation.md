@@ -83,8 +83,11 @@ Finally, edit `bin/console` by replacing:
 * `use Symfony\Bundle\FrameworkBundle\Console\Application;`
 * with `use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;`
 
-The commands that `FrameworkBundle` provides aren't available, apart from
-`cache:clear`, `cache:warmup` and `debug:dotenv`.
+Out of the commands that `FrameworkBundle` provides, only these ones are available:
+
+* `cache:clear`
+* `cache:warmup`
+* `debug:dotenv`
 
 ## First controller
 
