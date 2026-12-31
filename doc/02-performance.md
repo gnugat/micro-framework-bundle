@@ -82,15 +82,20 @@ Or in worker mode, to stay in memory between requests:
 frankenphp php-server --listen :8000 --root public --worker public/index.php
 ```
 
-Before any other optimisation, the API answers 2.3 times more requests in worker mode (2 160 per second instead of 959).
+In worker mode, the API answers 2.3 times more requests before any other optimisation, and 3.5 times more after all of them.
+
+Restart FrankenPHP after each deployment, as the code also stays in memory.
+In development, add `--watch` to restart the application after each change.
 
 [Symfony Docker](https://github.com/dunglas/symfony-docker) has development and production images with FrankenPHP.
 
-> **Note**: in worker mode, the services that keep data have to
-> [be reset between requests](https://symfony.com/doc/current/service_container.html#resetting-services).
+> **Note**: in worker mode, services also keep their data between requests. To clear it, implement
+> [`Symfony\Contracts\Service\ResetInterface`](https://symfony.com/doc/current/service_container.html#resetting-services):
+> Symfony calls its `reset()` method between requests.
 
 For each request, FrankenPHP first looks for a static file in `public/`.
-If the application doesn't have any (e.g. an API), send all the requests to Symfony with this `Caddyfile`:
+If the application doesn't have any (e.g. an API), send all the requests to Symfony with this `Caddyfile`.
+The API then answered 9% more requests in worker mode, and 3% in classic mode:
 
 ```caddyfile
 {
@@ -101,7 +106,7 @@ If the application doesn't have any (e.g. an API), send all the requests to Symf
 	}
 }
 
-http://localhost:8000 {
+:8000 {
 	root ./public
 	rewrite * /index.php
 	php
