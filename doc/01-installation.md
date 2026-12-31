@@ -32,6 +32,7 @@ composer require --no-scripts gnugat/micro-framework-bundle
 
 With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) updates `config/bundles.php`,
 and deletes the files that came with `FrameworkBundle`, even if they've been changed.
+
 Get back the ones that are still needed, and delete `config/packages/routing.yaml`
 so that the `DEFAULT_URI` environment variable isn't read on each request:
 
@@ -40,14 +41,15 @@ git checkout .gitignore config/preload.php config/services.yaml public/index.php
 rm config/packages/routing.yaml
 ```
 
-> **Note**: In existing applications, `config/packages/routing.yaml` might have other options.
-> If so, only remove `default_uri` from it.
+<details markdown="1">
+<summary>For existing applications</summary>
 
-> **Note**: Older applications might not have Symfony Flex, here's [what to do without it](#without-symfony-flex).
+* The `framework` configuration key isn't available anymore: remove it from `config/services.yaml`
+  and from the files in `config/packages/` ([here's what can be configured](20-incompatibility.md#framework-configuration))
+* If `config/packages/routing.yaml` has other options, only remove `default_uri` from it
+* Older applications might not have Symfony Flex, here's [what to do without it](#without-symfony-flex)
 
-The `framework` configuration key isn't available anymore. If your application uses it, remove it from
-`config/services.yaml` and from the files in `config/packages/`:
-[here's what can be configured](20-incompatibility.md#framework-configuration).
+</details>
 
 > **Note**: Oh noes, two new config files have appeared: `config/reference.php` and `config/schema.json`!
 > Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
