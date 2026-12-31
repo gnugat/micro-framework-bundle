@@ -124,8 +124,8 @@ Then:
 1. clear and warm up the cache: `bin/console cache:clear`
    (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
 2. list the commands: `bin/console`
-3. start the web server of the Symfony CLI: `symfony server:start`, then open `http://localhost:8000/hello`
-   (or use the one of PHP: `php -S localhost:8000 -t public`)
+3. [install FrankenPHP](https://frankenphp.dev/docs/#getting-started) and start it with
+   `frankenphp php-server --listen :8000 --root public`, then open `http://localhost:8000/hello`
 4. run your tests
 
 If any step fails, then check:
@@ -133,9 +133,21 @@ If any step fails, then check:
 * if there's any `framework` configuration left
 * if one of your bundles needs `FrameworkBundle` (see [Compatibility](04-compatibility.md))
 
+## Classic and worker modes
+
+The command above starts FrankenPHP in classic mode: Symfony starts for each request, as with PHP-FPM.
+
+In worker mode, Symfony stays in memory between requests, which is [faster](02-performance.md#worker-mode).
+With `--watch`, it starts again when a file changes:
+
+```console
+frankenphp php-server --listen :8000 --root public --worker public/index.php --watch
+```
+
 ## Without the Runtime component
 
-Symfony's skeleton comes with the Runtime component, which loads the `.env` files and handles the request.
+Symfony's skeleton comes with the Runtime component, which loads the `.env` files and handles the requests
+(it's also needed for the worker mode of FrankenPHP).
 To add it to an older application:
 
 ```console

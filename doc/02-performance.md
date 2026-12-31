@@ -58,13 +58,19 @@ opcache.jit=tracing
 
 ## Worker mode
 
-With [FrankenPHP](https://frankenphp.dev), the application can stay in memory between requests:
+With [FrankenPHP](https://frankenphp.dev), the application can be started in classic mode:
 
 ```console
-frankenphp php-server --root public --worker public/index.php
+frankenphp php-server --listen :8000 --root public
 ```
 
-Before any other optimisation, the API answers 3 times more requests with it (114 per second instead of 38).
+Or in worker mode, to stay in memory between requests:
+
+```console
+frankenphp php-server --listen :8000 --root public --worker public/index.php
+```
+
+Before any other optimisation, the API answers 3 times more requests in worker mode (114 per second instead of 38).
 
 [Symfony Docker](https://github.com/dunglas/symfony-docker) has development and production images with FrankenPHP.
 
@@ -83,7 +89,7 @@ If the application doesn't have any (e.g. an API), send all the requests to Symf
 	}
 }
 
-http://localhost:8080 {
+http://localhost:8000 {
 	root ./public
 	rewrite * /index.php
 	php
@@ -204,7 +210,7 @@ Then in the controller, pass the result to `JsonResponse::fromJsonString()`.
 
 ## Error handler
 
-On each request, the Runtime component registers Symfony's error handler.
+In classic mode, the Runtime component registers Symfony's error handler on each request.
 It can be disabled, to save about 15 µs per request (10% of a "Hello World"):
 
 ```console
@@ -217,3 +223,5 @@ Without it:
 * fatal errors (e.g. no memory left) display a blank page
 * PHP warnings are written in the logs of PHP, instead of the ones of the application
 * in development, PHP warnings don't display an error page anymore
+
+In worker mode, leave it on: it's only registered when Symfony starts, so there's nothing to gain.
