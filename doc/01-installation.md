@@ -65,7 +65,6 @@ controllers:
 
 When debugging, Symfony writes two files to help with the autocompletion of the configuration:
 `config/reference.php` (for PHP files) and `config/schema.json` (for YAML and JSON files).
-They can be added to `.gitignore`.
 
 ## Kernel
 
