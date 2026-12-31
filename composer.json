@@ -40,6 +40,7 @@
         "symfony/lock": "^8.2",
         "symfony/monolog-bridge": "^8.2",
         "symfony/monolog-bundle": "^4.0",
+        "symfony/security-bundle": "^8.2",
         "symfony/yaml": "^8.2"
     }
 }

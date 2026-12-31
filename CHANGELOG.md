@@ -24,6 +24,8 @@
 * changed the names of the routes without one, they're now the same as with FrameworkBundle
   (e.g. `app_article_show` instead of `app_controller_articlecontroller_show`)
 * added support for services as method arguments of commands
+* fixed the compile error with SecurityBundle: stateless firewalls and `#[IsGranted]` can now be used
+* the container can't be compiled anymore when `#[IsGranted]` or `#[IsCsrfTokenValid]` would be ignored
 * added the `debug:dotenv` command, and autoconfiguration for `LoggerAwareInterface`
 * fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
   they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page

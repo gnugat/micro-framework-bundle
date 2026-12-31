@@ -37,6 +37,22 @@ class ControllerAttributeTest extends TemporaryAppTestCase
     }
 
     #[Test]
+    public function it_fails_when_is_granted_would_be_ignored(): void
+    {
+        $this->write('config/services.yaml', <<<'YAML'
+            services:
+                tests\Gnugat\MicroFrameworkBundle\App\Extra\SecuredController:
+                    autoconfigure: true
+
+            YAML);
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('The "#[Symfony\Component\Security\Http\Attribute\IsGranted]" attribute on "tests\Gnugat\MicroFrameworkBundle\App\Extra\SecuredController::admin()" would be ignored');
+
+        $this->get('/private/admin');
+    }
+
+    #[Test]
     public function it_allows_controller_attributes_when_the_application_has_their_listener(): void
     {
         $this->write('config/services.yaml', self::SERVICES.<<<'YAML'

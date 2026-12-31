@@ -17,6 +17,7 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersC
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\IgnoredControllerAttributesCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControllersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RouterMatchCommandCompilerPass;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\SecurityListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\Service\LazyLogger;
 use Symfony\Component\Console\ConsoleBundle;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
@@ -65,7 +66,9 @@ class GnugatMicroFrameworkBundle extends Bundle
         // Allows the conditions of routes to use the services that have the `AsRoutingConditionService` attribute
         $container->addCompilerPass(new AddExpressionLanguageProvidersPass());
         $container->addCompilerPass(new RouterMatchCommandCompilerPass());
-        $container->addCompilerPass(new IgnoredControllerAttributesCompilerPass());
+        // After SecurityBundle's `RegisterCsrfFeaturesPass`
+        $container->addCompilerPass(new SecurityListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -16);
+        $container->addCompilerPass(new IgnoredControllerAttributesCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -16);
         // Before MonologBundle's `LoggerChannelPass`
         $container->addCompilerPass(new ErrorListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 16);
         // Allows listeners to use the class of the event (e.g. `ResponseEvent`) as well as its name (e.g. `kernel.response`)

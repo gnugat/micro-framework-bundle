@@ -56,6 +56,9 @@ As some of them protect the controller, the container can't be compiled when a s
 The exception is when the application registers `Symfony\Component\HttpKernel\EventListener\ControllerAttributesListener`:
 it's then in charge of the listeners for these attributes.
 
+`#[IsGranted]` and `#[IsCsrfTokenValid]` need [SecurityBundle](04-compatibility.md#securitybundle),
+the container can't be compiled without it either.
+
 ## Private controllers
 
 Controllers are retrieved from the container, so they have to be public services.

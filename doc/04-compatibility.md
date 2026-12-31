@@ -108,6 +108,22 @@ Kernel to access its registered bundles.
 > **Note**: Commands with a direct dependency on `FrameworkBundle`'s console `Application`
 > are incompatible with `MicroFrameworkBundle`.
 
+### SecurityBundle
+
+`symfony/security-bundle` can be used with stateless firewalls (e.g. `http_basic` and `access_token`),
+`access_control` and `#[IsGranted]`:
+
+```console
+composer require --no-scripts symfony/security-bundle
+rm config/packages/csrf_protection.yaml
+```
+
+> **Note**: `config/packages/csrf_protection.yaml` is created by Symfony Flex, but it needs `FrameworkBundle`.
+
+Then add `stateless: true` to the firewall in `config/packages/security.yaml`.
+
+Form login, sessions and CSRF tokens need more configuration, as `MicroFrameworkBundle` doesn't provide any for sessions.
+
 ### Symfony components
 
 To follow the "add what you need" micro framework philosophy, `symfony/cache`

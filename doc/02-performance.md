@@ -19,6 +19,7 @@ These gains come from [an API with a SQLite database](https://gnugat.github.io/2
 | [Reusing prepared statements](#database)                  |          -5% |        +11% |
 | [Writing JSON with the database](#json)                   |          +5% |         +4% |
 | [Sending all requests to Symfony](#worker-mode)           |          +3% |         +6% |
+| [Using the firewall only where needed](#security)         |          +7% |         +3% |
 
 In classic mode, Symfony starts for each request (as with PHP-FPM).
 In [worker mode](#worker-mode), it stays in memory between requests.
@@ -150,6 +151,21 @@ Then in the controller:
 ```php
 $createPost = CreatePost::fromRequest($request);
 ```
+
+## Security
+
+With [SecurityBundle](04-compatibility.md#securitybundle), only use the firewall for the requests that need it.
+For example in an API where everybody can read posts, but only users can write them:
+
+```yaml
+security:
+    firewalls:
+        main:
+            pattern: ^/posts
+            methods: [POST]
+```
+
+> **Note**: `methods` is ignored without `pattern` or `host`.
 
 ## JSON
 
