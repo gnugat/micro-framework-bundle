@@ -15,6 +15,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\HttpKernel\CacheClearer\CacheClearerInterface;
 
 class CacheClearCommand extends Command
@@ -50,6 +51,8 @@ class CacheClearCommand extends Command
         $io->comment("Clearing the cache (<info>{$this->cacheDir}</info>)");
 
         $this->cacheClearer->clear($this->cacheDir);
+        // The listeners that aren't created yet would be loaded from the files that have just been removed
+        $this->getApplication()?->setDispatcher(new EventDispatcher());
 
         $io->success('Cache cleared');
 

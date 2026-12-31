@@ -112,6 +112,40 @@ class ConsoleTest extends TestCase
     }
 
     #[Test]
+    public function it_clears_the_cache_with_the_clearers_of_the_application(): void
+    {
+        $filesystem = new Filesystem();
+        $projectDir = sys_get_temp_dir().'/'.uniqid('micro-framework-bundle-', true);
+        $filesystem->dumpFile("{$projectDir}/config/services.yaml", <<<'YAML'
+            services:
+                tests\Gnugat\MicroFrameworkBundle\App\Extra\FileCacheClearer:
+                    arguments: ['@file_cache_clearer.filesystem', '%kernel.project_dir%/cached-file']
+                    tags:
+                        - { name: kernel.cache_clearer, priority: -10 }
+                # Created from its own file in the cache, because of the factory
+                file_cache_clearer.filesystem:
+                    class: Symfony\Component\Filesystem\Filesystem
+                    factory: [tests\Gnugat\MicroFrameworkBundle\App\Extra\FileCacheClearer, createFilesystem]
+                    public: true
+
+            YAML);
+        $filesystem->touch("{$projectDir}/cached-file");
+
+        try {
+            $application = new KernelApplication(new TemporaryAppKernel($projectDir, false));
+            $application->setAutoExit(false);
+            $app = new ApplicationTester($application);
+            $statusCode = $app->run(['cache:clear']);
+
+            self::assertSame(Command::SUCCESS, $statusCode, $app->getDisplay());
+            self::assertFileDoesNotExist("{$projectDir}/cached-file");
+            self::assertDirectoryDoesNotExist("{$projectDir}/var/cache");
+        } finally {
+            $filesystem->remove($projectDir);
+        }
+    }
+
+    #[Test]
     public function it_registers_commands_without_deprecations(): void
     {
         $deprecations = [];

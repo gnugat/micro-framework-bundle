@@ -2,7 +2,7 @@ services:
     cache_warmer:
         class: 'Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerAggregate'
         arguments:
-            - []
+            - !tagged_iterator kernel.cache_warmer
         calls:
             - [ enableOptionalWarmers, [] ]
 

@@ -11,8 +11,6 @@
 
 namespace Gnugat\MicroFrameworkBundle;
 
-use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheClearerCompilerPass;
-use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheWarmerCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\IgnoredControllerAttributesCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControllersCompilerPass;
@@ -38,8 +36,6 @@ class GnugatMicroFrameworkBundle extends Bundle
     #[\Override]
     public function build(ContainerBuilder $container): void
     {
-        $container->addCompilerPass(new CacheClearerCompilerPass());
-        $container->addCompilerPass(new CacheWarmerCompilerPass());
         $container->addCompilerPass(new RoutingControllerPass());
         $container->addCompilerPass(new PublicControllersCompilerPass());
         $container->addCompilerPass(new RoutingResolverPass());

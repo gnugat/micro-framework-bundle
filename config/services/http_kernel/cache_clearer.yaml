@@ -2,14 +2,15 @@ services:
     cache_clearer:
         class: 'Symfony\Component\HttpKernel\CacheClearer\ChainCacheClearer'
         arguments:
-            - []
+            - !tagged_iterator kernel.cache_clearer
 
     kernel_cache_clearer:
         class: 'Gnugat\MicroFrameworkBundle\Service\KernelCacheClearer'
         arguments:
             - '%kernel.build_dir%'
         tags:
-            - { name: kernel.cache_clearer }
+            # Last, as the other clearers are created from the files it removes
+            - { name: kernel.cache_clearer, priority: -1024 }
 
     cache_clear_command:
         class: 'Gnugat\MicroFrameworkBundle\Command\CacheClearCommand'
