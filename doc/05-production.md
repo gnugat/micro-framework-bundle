@@ -36,9 +36,8 @@ PHP has to be restarted after each deployment.
 
 ## Error handler
 
-The Runtime component registers Symfony's error handler on each request, to log PHP warnings and to display
-fatal errors. When `http_kernel.handle_all_throwables` is `true`, the [error pages](04-http.md) don't need it,
-so it can be disabled in `composer.json`, to handle more requests:
+On each request, the Runtime component registers Symfony's error handler. When `http_kernel.handle_all_throwables`
+is `true`, it can be disabled in `composer.json`, to handle more requests:
 
 ```json
 {
@@ -51,6 +50,12 @@ so it can be disabled in `composer.json`, to handle more requests:
 ```
 
 Run `composer dump-autoload` after changing it.
+
+The [error pages](04-http.md) are still displayed for exceptions, but without the error handler:
+
+* fatal errors (e.g. no memory left) display a blank page
+* PHP warnings are written in the logs of PHP, instead of the ones of the application
+* in development, PHP warnings don't display an error page anymore
 
 ## FrankenPHP
 

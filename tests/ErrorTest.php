@@ -13,6 +13,9 @@ namespace tests\Gnugat\MicroFrameworkBundle;
 
 use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
 use Symfony\Component\Console\Tester\ApplicationTester;
+use Symfony\Component\ErrorHandler\BufferingLogger;
+use Symfony\Component\ErrorHandler\ErrorHandler;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\WithHttpStatus;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\HttpKernel;
@@ -165,5 +168,65 @@ class ErrorTest extends TemporaryAppTestCase
 
         self::assertSame(1, $statusCode);
         self::assertStringContainsString('Error thrown while running command "fail". Message: "It failed"', $this->getLogs());
+    }
+
+    /**
+     * @test
+     */
+    public function it_logs_php_warnings_without_breaking_the_page(): void
+    {
+        $response = $this->getWithErrorHandler('/warning', debug: false);
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('Displayed', $response->getContent());
+        self::assertStringContainsString('Something unexpected', $this->getLogs());
+        self::assertStringNotContainsString('Something silenced', $this->getLogs());
+        self::assertStringNotContainsString('Something deprecated', $this->getLogs());
+    }
+
+    /**
+     * @test
+     */
+    public function it_shows_php_warnings_when_debugging(): void
+    {
+        $response = $this->getWithErrorHandler('/warning', debug: true);
+
+        self::assertSame(500, $response->getStatusCode());
+        self::assertStringContainsString('Something unexpected', $response->getContent());
+        self::assertStringContainsString('Something deprecated', $this->getLogs());
+    }
+
+    /**
+     * @test
+     */
+    public function it_logs_php_warnings_with_the_logger_of_the_application(): void
+    {
+        $this->write('config/services.yaml', self::SERVICES.<<<'YAML'
+                logger:
+                    class: Symfony\Component\HttpKernel\Log\Logger
+                    arguments: [~, '%kernel.project_dir%/application.log']
+
+            YAML);
+
+        $this->getWithErrorHandler('/warning', debug: false);
+
+        self::assertStringNotContainsString('Something unexpected', $this->getLogs());
+        self::assertStringContainsString('Something unexpected', file_get_contents("{$this->projectDir}/application.log"));
+    }
+
+    /**
+     * Registers Symfony's error handler, as the Runtime component does.
+     */
+    private function getWithErrorHandler(string $uri, bool $debug): Response
+    {
+        $errorHandler = new ErrorHandler(new BufferingLogger(), $debug);
+        set_error_handler([$errorHandler, 'handleError']);
+        $errorReporting = error_reporting(\E_ALL & ~\E_DEPRECATED & ~\E_USER_DEPRECATED);
+        try {
+            return $this->get($uri, $debug);
+        } finally {
+            error_reporting($errorReporting);
+            restore_error_handler();
+        }
     }
 }
