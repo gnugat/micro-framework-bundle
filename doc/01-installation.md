@@ -33,12 +33,14 @@ composer require --no-scripts gnugat/micro-framework-bundle
 With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) updates `config/bundles.php`.
 
 But it also deletes the files that came with `FrameworkBundle`, even if they've been changed!
+And it removes `cache:clear` from the scripts that `composer install` executes.
 
-Get back the ones that are still needed, and delete `config/packages/routing.yaml`
+Get back what's still needed, and delete `config/packages/routing.yaml`
 so that the `DEFAULT_URI` environment variable isn't read on each request:
 
 ```console
 git checkout .gitignore config/preload.php config/services.yaml public/index.php src/Kernel.php
+composer config scripts.auto-scripts.cache:clear symfony-cmd
 rm config/packages/routing.yaml
 ```
 
