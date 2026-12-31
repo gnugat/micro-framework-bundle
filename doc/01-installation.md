@@ -47,12 +47,13 @@ git checkout .gitignore config/preload.php config/services.yaml public/index.php
 
 ## Configuration
 
+Delete `config/packages/routing.yaml` (or only remove `default_uri` from it, if you've added other options).
+It's an optimisation: with `default_uri`, the `DEFAULT_URI` environment variable is read on each request,
+but `MicroFrameworkBundle` only needs it in commands.
+
 The `framework` configuration key isn't available anymore. If your application uses it, remove it from
 `config/services.yaml` and from the files in `config/packages/`:
 [here's what can be configured](20-incompatibility.md#framework-configuration).
-
-Also delete `config/packages/routing.yaml`, if it only has `default_uri`: with this file, the `DEFAULT_URI`
-environment variable is read on each request. `MicroFrameworkBundle` only reads it in commands.
 
 > **Note**: Oh noes! Two new config files have appeared: `config/reference.php` and `config/schema.json`!
 > Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
