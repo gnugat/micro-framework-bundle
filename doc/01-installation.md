@@ -56,8 +56,8 @@ rm config/packages/routing.yaml
 >
 > Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
 
-Next, edit `src/Kernel.php`: remove `MicroKernelTrait`, which was in `FrameworkBundle`,
-and `getAllowedEnvs()`, which doesn't work without it:
+Next, edit `src/Kernel.php` by removing `MicroKernelTrait` and `getAllowedEnvs()`,
+which only work with `FrameworkBundle`:
 
 ```php
 <?php
