@@ -5,19 +5,25 @@ Here's how to handle more requests, first with settings, then by changing the co
 These gains come from [an API with a SQLite database](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html)
 (with Symfony 8.1, FrameworkBundle and Doctrine). Each step was measured on top of the previous ones:
 
-| Step                                                | Classic mode | Worker mode |
-|-----------------------------------------------------|-------------:|------------:|
-| [OPcache settings](#php-settings)                   |          +3% |         +2% |
-| [Preloading](#php-settings)                         |         +21% |         +3% |
-| [JIT](#php-settings)                                |          +7% |        +30% |
-| [Read models instead of entities](#database)        |         +25% |        +58% |
-| [JsonStreamer instead of Serializer](#json)         |         +18% |        +40% |
-| [Reading with SQL instead of DQL](#database)        |         +15% |        +23% |
-| [Persistent connections](#database)                 |         +41% |         +2% |
-| [Writing with SQL, and removing the ORM](#database) |         +30% |        +12% |
+| Step                                                      | Classic mode | Worker mode |
+|-----------------------------------------------------------|-------------:|------------:|
+| [OPcache settings](#php-settings)                         |          +3% |         +2% |
+| [Preloading](#php-settings)                               |         +21% |         +3% |
+| [JIT](#php-settings)                                      |          +7% |        +30% |
+| [Read models instead of entities](#database)              |         +25% |        +58% |
+| [JsonStreamer instead of Serializer](#json)               |         +18% |        +40% |
+| [Reading with SQL instead of DQL](#database)              |         +15% |        +23% |
+| [Persistent connections](#database)                       |         +41% |         +2% |
+| [Writing with SQL, and removing the ORM](#database)       |         +30% |        +12% |
+| [No Serializer and Validator for requests](#request-body) |          +3% |         +6% |
+| [Reusing prepared statements](#database)                  |          -5% |        +11% |
+| [Writing JSON with the database](#json)                   |          +5% |         +4% |
+| [Sending all requests to Symfony](#worker-mode)           |          +3% |         +6% |
 
 In classic mode, Symfony starts for each request (as with PHP-FPM).
 In [worker mode](#worker-mode), it stays in memory between requests.
+
+> **Note**: the same measure can vary by up to 5%.
 
 ## Deployment
 
@@ -65,6 +71,27 @@ Before any other optimisation, the API answers 3 times more requests with it (11
 > **Note**: in worker mode, the services that keep data have to
 > [be reset between requests](https://symfony.com/doc/current/service_container.html#resetting-services).
 
+For each request, FrankenPHP first looks for a static file in `public/`.
+If the application doesn't have any (e.g. an API), send all the requests to Symfony with this `Caddyfile`:
+
+```
+{
+	frankenphp {
+		worker {
+			file ./public/index.php
+		}
+	}
+}
+
+http://localhost:8080 {
+	root ./public
+	rewrite * /index.php
+	php
+}
+```
+
+Then start it with `frankenphp run`.
+
 ## Database
 
 * To display data, select only what's needed in a single query, and put it in a small class (a "read model").
@@ -72,6 +99,51 @@ Before any other optimisation, the API answers 3 times more requests with it (11
 * Write these queries in SQL, so that Doctrine doesn't have to translate them from DQL
 * In classic mode, keep the connection open between requests, with the `PDO::ATTR_PERSISTENT` option
 * Once all the queries are in SQL, remove the ORM: Doctrine DBAL or PDO are enough
+* In worker mode, keep the prepared statements to use them again in the next requests.
+  With Doctrine DBAL, this needs a middleware
+  ([here's an example](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html)).
+  Don't do it in classic mode, which was 5% slower with it
+
+## Request body
+
+With `MicroFrameworkBundle`, [controllers only have a `Request` argument](05-incompatibility.md#controller-method-arguments).
+For small requests, read and validate the body by hand, instead of installing the Serializer and Validator components:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Payload;
+
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+
+class CreatePost
+{
+    public function __construct(
+        public string $title,
+    ) {
+    }
+
+    public static function fromRequest(Request $request): self
+    {
+        $payload = json_decode($request->getContent(), true);
+        $title = $payload['title'] ?? null;
+        if (!is_string($title) || '' === trim($title)) {
+            throw new BadRequestHttpException('The title is required');
+        }
+
+        return new self(trim($title));
+    }
+}
+```
+
+Then in the controller:
+
+```php
+$createPost = CreatePost::fromRequest($request);
+```
 
 ## JSON
 
@@ -113,6 +185,22 @@ return JsonResponse::fromJsonString($json);
 ```
 
 > **Note**: `Type` is `Symfony\Component\TypeInfo\Type`.
+
+To go further, the database can write the JSON, without creating any read model. For example with SQLite:
+
+```sql
+SELECT json_group_array(json_object('id', id, 'title', title) ORDER BY id DESC)
+FROM posts
+```
+
+And with PostgreSQL:
+
+```sql
+SELECT COALESCE(json_agg(json_build_object('id', id, 'title', title) ORDER BY id DESC), '[]')
+FROM posts
+```
+
+Then in the controller, pass the result to `JsonResponse::fromJsonString()`.
 
 ## Error handler
 
