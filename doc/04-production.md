@@ -9,13 +9,28 @@ bin/console cache:clear
 bin/console cache:warmup
 ```
 
+To run them with each `composer install`, add them to `composer.json`
+(Symfony Flex removes `cache:clear` from it along with `FrameworkBundle`):
+
+```json
+{
+    "scripts": {
+        "auto-scripts": {
+            "cache:clear": "symfony-cmd",
+            "cache:warmup": "symfony-cmd"
+        }
+    }
+}
+```
+
 The container and the routes are written in the build directory, which is the same as the cache directory
 by default. To use another one, override `getBuildDir()` in the kernel.
 
 ## Preloading
 
 PHP can load classes when it starts, instead of doing it for each request. Symfony generates the list of these
-classes with the container, so create `config/preload.php`:
+classes with the container. It's loaded by `config/preload.php`, which is in `symfony/skeleton`.
+If your application doesn't have it, create it:
 
 ```php
 <?php
@@ -56,6 +71,10 @@ Run `composer dump-autoload` after changing it.
 
 [FrankenPHP](https://frankenphp.dev) can be used when `public/index.php` uses the
 [Runtime component](https://symfony.com/doc/current/components/runtime.html), see [installation](01-installation.md).
+
+[Symfony Docker](https://github.com/dunglas/symfony-docker) has development and production images with FrankenPHP.
+The production one doesn't start without `config/preload.php`. For it to have classes to preload,
+add the cache commands to `composer.json` (see [Cache](#cache)).
 
 In worker mode, the application stays in memory between requests:
 

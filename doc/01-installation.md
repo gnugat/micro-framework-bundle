@@ -27,7 +27,7 @@ When removing `FrameworkBundle`, Symfony Flex also deletes the files that came w
 Get back the ones that are still needed:
 
 ```console
-git checkout .gitignore config/services.yaml public/index.php src/Kernel.php
+git checkout .gitignore config/preload.php config/services.yaml public/index.php src/Kernel.php
 ```
 
 Symfony Flex, which is in `symfony/skeleton`, updates `config/bundles.php`.
