@@ -19,9 +19,10 @@ Requests per second with Symfony 8.2:
 With MicroFrameworkBundle, the application answers 1.4 times more requests per second
 than Symfony's skeleton, with and without OPcache.
 
-> **Note**: "Hello World" examples rarely reflect real world applications.
-> Once an application queries a database, most of the time is spent there,
-> and the difference between frameworks gets smaller.
+> **Note**: the framework also counts in applications that do more than a "Hello World".
+> For example in [this API with a SQLite database](https://gnugat.github.io/2026/12/09/blazingly-phpast-symfony-82.html)
+> (Symfony 8.1, with FrameworkBundle), 12% of the CPU is spent in SQL queries,
+> and about 50% in PHP, mostly in the framework.
 
 ## Settings
 
