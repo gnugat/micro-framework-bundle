@@ -19,3 +19,22 @@ main th {
 main tbody tr:nth-child(even) {
     background-color: #f7f7f7;
 }
+
+/* Foldable sections: Bootstrap hides the arrow, which shows that they can be opened */
+main details {
+    margin: 1.5em 0;
+    padding: 0.6em 1em;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+main summary {
+    display: list-item;
+    color: #2196f3;
+    cursor: pointer;
+}
+main summary:hover {
+    text-decoration: underline;
+}
+main details[open] summary {
+    margin-bottom: 0.6em;
+}
