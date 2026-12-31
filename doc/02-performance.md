@@ -184,8 +184,15 @@ In worker mode, prepared statements can also be kept for the next requests, with
 
 ## Request body
 
-With `MicroFrameworkBundle`, [controllers only have a `Request` argument](05-incompatibility.md#controller-method-arguments).
-For small requests, read and validate the body by hand, instead of installing the Serializer and Validator components:
+With `#[MapRequestPayload]`, Symfony reads the body with the Serializer component, then checks it with the Validator one.
+In the API measured above, [this took 71.5% of the time](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#no-serializer-no-validator)
+of the request that creates a post, which only has one field.
+
+After reading this field by hand and removing both components, the API answered 3% more requests in classic mode, and 6% in worker mode,
+even though only 1% of the requests create a post. Part of this gain comes from a listener that was only there for the Validator,
+and that Symfony called on each request.
+
+So for small requests, read and validate the body by hand:
 
 ```php
 <?php
@@ -222,6 +229,11 @@ Then in the controller:
 ```php
 $createPost = CreatePost::fromRequest($request);
 ```
+
+> **Note**: with `MicroFrameworkBundle`, [controllers only have a `Request` argument](05-incompatibility.md#controller-method-arguments).
+>
+> For requests with many fields, both components can still be [installed](04-compatibility.md#symfony-components)
+> and used from the controller.
 
 ## Security
 
