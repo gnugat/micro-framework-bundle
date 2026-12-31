@@ -58,6 +58,9 @@ forbidden:
 exception:
     path: /exception
     controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\FailingController::exception
+warning:
+    path: /warning
+    controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\FailingController::warning
 count:
     path: /count
     controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\ResettableCounter::count

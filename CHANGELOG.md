@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.7.2: PHP warnings
+
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+
 ## 0.7.1: error pages
 
 These come from the next versions, for the applications that use Symfony 5 (it now requires Symfony 5.4):
