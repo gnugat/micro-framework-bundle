@@ -29,13 +29,13 @@ to handle about 10% more requests on a "Hello World":
 }
 ```
 
-Run `composer dump-autoload` after changing it.
-
-The [error pages](20-incompatibility.md#error-pages) are still displayed for exceptions, but without the error handler:
+Without it:
 
 * fatal errors (e.g. no memory left) display a blank page
 * PHP warnings are written in the logs of PHP, instead of the ones of the application
 * in development, PHP warnings don't display an error page anymore
+
+Run `composer dump-autoload` after changing `composer.json`.
 
 ## FrankenPHP
 
