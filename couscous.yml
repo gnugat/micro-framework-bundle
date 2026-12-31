@@ -24,8 +24,10 @@ scripts:
         # The template comes with its own license, which replaces ours
         - mv .couscous/generated/LICENSE .couscous/generated/LICENSE-Template-Light
         - cp LICENSE .couscous/generated/LICENSE
-        # The template doesn't have any style for tables
+        # Catppuccin Macchiato, like the author's blog
         - cat doc/website.css >> .couscous/generated/css/main.css
+        # The template's highlight.js displays PHP attributes as comments
+        - find .couscous/generated -name '*.html' -exec perl -pi -e 's#//yastatic.net/highlightjs/8.2/#https://gnugat.github.io/js/#' {} +
 
 baseUrl: https://gnugat.github.io/micro-framework-bundle
 

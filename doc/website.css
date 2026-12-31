@@ -1,5 +1,224 @@
+/**
+ * The theme of https://gnugat.github.io, on top of Couscous' "Light" template
+ */
 
-/* Tables: Couscous' template doesn't style them */
+/* Catppuccin Macchiato palette, from @catppuccin/palette v1.8.0 (MIT License): https://catppuccin.com/palette */
+:root {
+    --rosewater: #f4dbd6;
+    --flamingo: #f0c6c6;
+    --pink: #f5bde6;
+    --mauve: #c6a0f6;
+    --red: #ed8796;
+    --maroon: #ee99a0;
+    --peach: #f5a97f;
+    --yellow: #eed49f;
+    --green: #a6da95;
+    --teal: #8bd5ca;
+    --sky: #91d7e3;
+    --sapphire: #7dc4e4;
+    --blue: #8aadf4;
+    --lavender: #b7bdf8;
+    --text: #cad3f5;
+    --subtext1: #b8c0e0;
+    --subtext0: #a5adcb;
+    --overlay2: #939ab7;
+    --overlay1: #8087a2;
+    --overlay0: #6e738d;
+    --surface2: #5b6078;
+    --surface1: #494d64;
+    --surface0: #363a4f;
+    --base: #24273a;
+    --mantle: #1e2030;
+    --crust: #181926;
+}
+
+/* Base */
+html,
+body {
+    background-color: var(--base);
+    color: var(--text);
+    color-scheme: dark;
+}
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+}
+a {
+    color: var(--blue);
+}
+a:hover,
+a:focus {
+    color: var(--sky);
+}
+hr,
+.page-header {
+    border-color: var(--surface1);
+}
+#content img {
+    padding: 0;
+    background-color: transparent;
+    border-color: var(--surface1);
+}
+
+/* Header */
+header.navbar {
+    background-color: var(--mantle);
+    border-bottom: 1px solid var(--surface0);
+    box-shadow: none;
+    opacity: 1;
+}
+.navbar-default .navbar-brand,
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus {
+    color: var(--mauve);
+}
+.navbar .navbar-brand small {
+    color: var(--sapphire);
+}
+
+/* Menu */
+#sidebar .nav > li > a:hover,
+#sidebar .nav > li > a:focus {
+    background-color: var(--surface0);
+    color: var(--sky);
+}
+
+/* Footer */
+footer {
+    background-color: var(--mantle);
+    opacity: 1;
+}
+footer .text-muted {
+    color: var(--overlay2);
+}
+
+/* Code */
+code,
+pre,
+.hljs {
+    background-color: var(--surface0);
+    border-color: var(--surface1);
+    color: var(--text);
+}
+pre code,
+pre code.hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 0.8em 1em;
+}
+
+/* Syntax highlighting (highlight.js) */
+.hljs-keyword,
+.hljs-literal,
+.hljs-title,
+.hljs-type {
+    /* The template has them in bold */
+    font-weight: normal;
+}
+.hljs-keyword,
+.hljs-variable,
+.hljs-variable.language_,
+.hljs-name {
+    color: var(--mauve);
+}
+
+.hljs-built_in,
+.hljs-doctag,
+.hljs-deletion {
+    color: var(--red);
+}
+
+.hljs-type,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-selector-tag {
+    color: var(--yellow);
+}
+
+.hljs-literal,
+.hljs-number,
+.hljs-meta,
+.hljs-variable.constant_ {
+    color: var(--peach);
+}
+
+.hljs-string,
+.hljs-attribute,
+.hljs-quote,
+.hljs-code,
+.hljs-addition {
+    color: var(--green);
+}
+
+.hljs-regexp,
+.hljs-char.escape_ {
+    color: var(--pink);
+}
+
+.hljs-symbol,
+.hljs-template-tag,
+.hljs-template-variable {
+    color: var(--flamingo);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section,
+.hljs-attr,
+.hljs-selector-id {
+    color: var(--blue);
+}
+
+.hljs-property,
+.hljs-tag,
+.hljs-bullet,
+.hljs-formula,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+    color: var(--teal);
+}
+
+.hljs-operator {
+    color: var(--sky);
+}
+
+.hljs-link {
+    color: var(--sapphire);
+}
+
+.hljs-punctuation,
+.hljs-subst {
+    color: var(--overlay2);
+}
+
+.hljs-params {
+    color: var(--text);
+}
+
+.hljs-comment {
+    color: var(--subtext0);
+    font-style: italic;
+}
+
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-strong {
+    font-weight: bold;
+}
+
+/* Quotes */
+blockquote {
+    border-left: 4px solid var(--mauve);
+    background-color: var(--surface0);
+    color: var(--subtext1);
+}
+blockquote code {
+    background-color: var(--surface1);
+}
+
+/* Tables: the template doesn't style them */
 main table {
     display: block;
     max-width: 100%;
@@ -9,30 +228,29 @@ main table {
 main th,
 main td {
     padding: 0.4em 1.2em;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--surface1);
     white-space: nowrap;
 }
 main th {
-    border-bottom: 2px solid #bbb;
+    border-bottom: 2px solid var(--surface2);
+    color: var(--subtext1);
     vertical-align: bottom;
-}
-main tbody tr:nth-child(even) {
-    background-color: #f7f7f7;
 }
 
 /* Foldable sections: Bootstrap hides the arrow, which shows that they can be opened */
 main details {
     margin: 1.5em 0;
     padding: 0.6em 1em;
-    border: 1px solid #ddd;
+    border: 1px solid var(--surface1);
     border-radius: 4px;
 }
 main summary {
     display: list-item;
-    color: #2196f3;
+    color: var(--blue);
     cursor: pointer;
 }
 main summary:hover {
+    color: var(--sky);
     text-decoration: underline;
 }
 main details[open] summary {

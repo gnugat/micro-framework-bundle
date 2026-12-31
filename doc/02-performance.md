@@ -81,7 +81,7 @@ Before any other optimisation, the API answers 3 times more requests in worker m
 For each request, FrankenPHP first looks for a static file in `public/`.
 If the application doesn't have any (e.g. an API), send all the requests to Symfony with this `Caddyfile`:
 
-```
+```caddyfile
 {
 	frankenphp {
 		worker {
