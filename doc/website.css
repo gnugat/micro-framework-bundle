@@ -71,8 +71,12 @@ header.navbar {
 .navbar-default .navbar-brand:focus {
     color: var(--mauve);
 }
-.navbar .navbar-brand small {
+.author {
+    /* Aligned with the bottom of the title, which is bigger */
+    padding-top: 6px;
     color: var(--lavender);
+    font-size: 18px;
+    font-weight: 300;
 }
 
 /* Profile picture, with a rainbow ring */
