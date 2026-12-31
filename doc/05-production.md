@@ -37,16 +37,11 @@ PHP has to be restarted after each deployment.
 ## Error handler
 
 On each request, the Runtime component registers Symfony's error handler. When `http_kernel.handle_all_throwables`
-is `true`, it can be disabled in `composer.json`, to handle more requests:
+is `true`, it can be disabled, to handle more requests:
 
-```json
-{
-    "extra": {
-        "runtime": {
-            "error_handler": false
-        }
-    }
-}
+```console
+composer config --json extra.runtime.error_handler false
+composer dump-autoload
 ```
 
 Without it:
@@ -54,8 +49,6 @@ Without it:
 * fatal errors (e.g. no memory left) display a blank page
 * PHP warnings are written in the logs of PHP, instead of the ones of the application
 * in development, PHP warnings don't display an error page anymore
-
-Run `composer dump-autoload` after changing `composer.json`.
 
 ## FrankenPHP
 
