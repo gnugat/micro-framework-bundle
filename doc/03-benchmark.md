@@ -20,10 +20,18 @@ In [worker mode](02-performance.md#worker-mode), it stays in memory between requ
 With MicroFrameworkBundle, the application answers 1.4 times more requests per second than Symfony's skeleton
 in classic mode, and 1.3 times more in worker mode.
 
-> **Note**: the framework also counts in applications that do more than a "Hello World".
-> For example in [this API with a SQLite database](https://gnugat.github.io/2026/12/09/blazingly-phpast-symfony-82.html)
-> (Symfony 8.1, with FrameworkBundle), 12% of the CPU is spent in SQL queries,
-> and about 50% in PHP, mostly in the framework.
+> **Note**: the same measure can vary by up to 8%.
+
+## With a database
+
+The difference is smaller in applications that do more than a "Hello World".
+For example with a page that lists 20 posts from a SQLite database,
+with the code of the [Performance](02-performance.md#database) page:
+
+| Application          | Classic mode |   Worker mode |
+|----------------------|-------------:|--------------:|
+| Symfony's skeleton   |        4 149 |        11 592 |
+| MicroFrameworkBundle | 5 457 (1.3x) | 13 782 (1.2x) |
 
 ## Settings
 
@@ -31,22 +39,23 @@ Requests per second with Symfony 8.2, after changing some settings
 (see [Performance](02-performance.md) for how to change them).
 In parentheses, the difference between MicroFrameworkBundle (Bundle) and Symfony's skeleton:
 
-| Settings         | Skeleton |       Bundle | Skeleton (worker) | Bundle (worker) |
-|------------------|---------:|-------------:|------------------:|----------------:|
-| As installed     |    4 900 | 6 648 (1.4x) |            15 876 |   20 365 (1.3x) |
-| JIT              |    4 979 | 6 722 (1.4x) |            18 620 |   21 853 (1.2x) |
-| No error handler |    5 340 | 7 349 (1.4x) |            15 570 |   19 568 (1.3x) |
-| Preloading       |    6 393 | 8 356 (1.3x) |            15 640 |   19 947 (1.3x) |
-| All of them      |    7 053 | 9 413 (1.3x) |            19 278 |   22 069 (1.1x) |
+| Settings           | Skeleton |       Bundle | Skeleton (worker) | Bundle (worker) |
+|--------------------|---------:|-------------:|------------------:|----------------:|
+| As installed       |    4 900 | 6 648 (1.4x) |            15 876 |   20 365 (1.3x) |
+| JIT                |    4 979 | 6 722 (1.4x) |            18 620 |   21 853 (1.2x) |
+| Preloading         |    6 393 | 8 356 (1.3x) |            15 640 |   19 947 (1.3x) |
+| JIT and preloading |    6 286 | 8 329 (1.3x) |            19 115 |   22 422 (1.2x) |
 
-In worker mode, Symfony only loads its classes and registers its error handler when it starts,
-so preloading and disabling the error handler have no measurable effect.
+In worker mode, Symfony only loads its classes when it starts, so preloading has no measurable effect.
+In classic mode, JIT is the one that doesn't have any.
 
 ## Evolution
 
 Requests per second with FrankenPHP, for each version of Symfony since the Runtime component includes its worker mode:
 
 ![Requests per second with FrankenPHP, from Symfony 7.4 to 8.2](03-benchmark-evolution.png)
+
+[This article](https://gnugat.github.io/2026/12/09/blazingly-phpast-symfony-82.html) explains where the gains of Symfony 8.2 come from.
 
 Here are the same numbers, with the ones of older versions. In parentheses, the difference between MicroFrameworkBundle (Bundle)
 and Symfony's skeleton. Symfony 6.4 and lower are served by PHP's built-in web server:
@@ -190,6 +199,17 @@ bin/console cache:clear
 From Symfony's skeleton, follow the [Installation](01-installation.md) page.
 
 Then use the same controller without `AbstractController`, and the same commands as with the skeleton.
+
+### With a database
+
+In both applications, install Doctrine DBAL and add the connection, `PostView` and `PostRepository`
+from the [Performance](02-performance.md#database) page.
+
+The database has 20 posts, written by 2 users. The controller, with `PostRepository` injected in its constructor, returns:
+
+```php
+return new JsonResponse($this->posts->findLatest(20));
+```
 
 ### Evolution and Dependencies tables
 
