@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 0.10.1: UTF-8 routes and error pages
+
+These come from 0.12, for the applications that use Symfony 8.0:
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+
 ## 0.10.0: Symfony 8 support
 
 * Upgraded support to Symfony 8
