@@ -39,8 +39,7 @@ In [worker mode](#worker-mode), it stays in memory between requests.
 
 ## Deployment
 
-Install the dependencies without the development ones, which also creates the cache,
-then compile the `.env` files so they aren't parsed on each request:
+Install the dependencies without the development ones, then compile the `.env` files:
 
 ```console
 export APP_ENV=prod
@@ -48,18 +47,28 @@ composer install --no-dev --optimize-autoloader
 composer dump-env prod
 ```
 
+The first command also creates Symfony's cache, with the `cache:clear` script from the [Installation](01-installation.md) page.
+
+In classic mode, on a page that lists 20 posts:
+
+* with the optimised autoloader, Composer doesn't look for the file of each class anymore: 62% more requests
+* with the compiled `.env` files, Symfony doesn't parse them anymore: 8% more requests
+
+In worker mode, this is only done when Symfony starts, so there's no measurable gain.
+
 > **Note**: without Symfony Flex, create the cache with `bin/console cache:clear`,
 > and compile the `.env` files with [`bin/console dotenv:dump`](01-installation.md#without-symfony-flex).
 
 ## PHP settings
 
+PHP's default settings are for development, for example it displays its errors.
 Start from [`php.ini-production`](https://github.com/php/php-src/blob/master/php.ini-production), and add:
 
 ```ini
 ; Don't check if the files have changed: restart PHP after each deployment
 opcache.validate_timestamps=0
 
-; Load the classes that Symfony uses when PHP starts, instead of on each request
+; Load Symfony's classes when PHP starts, instead of on each request
 opcache.preload=/path/to/project/config/preload.php
 ; Only needed when PHP is started by root
 opcache.preload_user=www-data
@@ -67,6 +76,13 @@ opcache.preload_user=www-data
 ; Compile the code that runs the most to machine code
 opcache.jit=tracing
 ```
+
+A page that lists 20 posts then answered 19% more requests in classic mode, with preloading,
+and 15% more in worker mode, with JIT.
+
+[Create Symfony's cache](#deployment) before starting PHP: without it nothing is preloaded, and there's no error.
+
+> **Note**: check that OPcache is enabled with `php -m`. Without it, this page answered 50 times fewer requests in classic mode.
 
 ## Worker mode
 
