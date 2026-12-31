@@ -56,7 +56,7 @@ between MicroFrameworkBundle and Symfony's skeleton:
 
 > **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
 > Symfony's skeleton replaced it in Symfony 4.0.
-> The three applications also don't use the Runtime component, as it requires PHP 7.2.
+> None of the applications in this row use the Runtime component, as it requires PHP 7.2.
 
 These applications were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
 
@@ -77,7 +77,7 @@ Number of dependencies, for each version of Symfony:
 
 > **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
 > Symfony's skeleton replaced it in Symfony 4.0.
-> The three applications also don't use the Runtime component, as it requires PHP 7.2.
+> None of the applications in this row use the Runtime component, as it requires PHP 7.2.
 
 ## How to reproduce it
 
