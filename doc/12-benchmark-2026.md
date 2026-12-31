@@ -45,20 +45,20 @@ between MicroFrameworkBundle and Symfony's skeleton:
 
 | Symfony | PHP | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
 |---------|-----|--------|---------:|--------------:|---------------------:|-----------:|
-| 8.2     | 8.4 | 0.12   |    6 429 |         6 737 |                9 542 |       1.5x |
-| 8.1     | 8.4 | 0.11   |    5 379 |         5 291 |                8 787 |       1.6x |
-| 8.0     | 8.4 | 0.10   |    6 111 |         6 026 |                9 703 |       1.6x |
-| 7.4     | 8.2 | 0.9    |    5 523 |         5 752 |                8 994 |       1.6x |
-| 6.4     | 8.1 | 0.8    |    6 264 |         6 527 |                8 919 |       1.4x |
-| 5.4     | 8.0 | 0.7    |    5 822 |         5 993 |                7 354 |       1.3x |
-| 4.4     | 7.2 | 0.6    |    4 251 |         4 562 |                5 946 |       1.4x |
-| 3.4     | 7.1 | 0.5    |    4 874 |         5 693 |                6 926 |       1.4x |
+| 8.2     | 8.4 | 0.12   |    5 463 |         5 723 |                7 604 |       1.4x |
+| 8.1     | 8.4 | 0.11   |    4 630 |         4 836 |                7 134 |       1.5x |
+| 8.0     | 8.4 | 0.10   |    5 251 |         5 482 |                7 882 |       1.5x |
+| 7.4     | 8.2 | 0.9    |    4 860 |         5 032 |                7 536 |       1.6x |
+| 6.4     | 8.1 | 0.8    |    5 472 |         5 527 |                7 443 |       1.4x |
+| 5.4     | 8.0 | 0.7    |    5 194 |         5 294 |                6 203 |       1.2x |
+| 4.4     | 7.2 | 0.6    |    3 842 |         4 082 |                5 118 |       1.3x |
+| 3.4     | 7.1 | 0.5    |    4 956 |         5 770 |                7 067 |       1.4x |
 
 > **Note**: the version of PHP changes too, it's the oldest one that can run the three applications.
-> For example with PHP 8.4, the skeleton with Symfony 4.4 answers 65% more requests per second than with PHP 7.2.
+> For example with PHP 8.4, the skeleton with Symfony 4.4 answers 64% more requests per second than with PHP 7.2.
 
-The Runtime component wasn't used here, to compare the same thing for each version: the skeleton only has it
-since Symfony 5.3. With it, the skeleton answers 13% to 15% fewer requests per second, depending on the version.
+All the applications use the Runtime component, except for the ones with Symfony 3.4, as the component requires PHP 7.2.
+Without it, the numbers are higher (see [Settings](#settings)).
 
 ## Dependencies
 
@@ -67,13 +67,13 @@ Number of dependencies, for each version of Symfony:
 | Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle |
 |---------|--------|---------:|--------------:|---------------------:|
 | 8.2     | 0.12   |       32 |            32 |                   29 |
-| 8.1     | 0.11   |       32 |            30 |                   27 |
-| 8.0     | 0.10   |       31 |            29 |                   26 |
+| 8.1     | 0.11   |       32 |            32 |                   29 |
+| 8.0     | 0.10   |       31 |            31 |                   28 |
 | 7.4     | 0.9    |       32 |            32 |                   29 |
 | 6.4     | 0.8    |       31 |            31 |                   28 |
 | 5.4     | 0.7    |       33 |            33 |                   29 |
-| 4.4     | 0.6    |       33 |            34 |                   30 |
-| 3.4     | 0.5    |       22 |            22 |                   18 |
+| 4.4     | 0.6    |       34 |            34 |                   30 |
+| 3.4     | 0.5    |       22 |            23 |                   19 |
 
 ## How to reproduce it
 
@@ -88,8 +88,7 @@ APP_ENV=prod php -d opcache.enable=1 -S 127.0.0.1:8000 -t public
 ab -t 2 http://127.0.0.1:8000/index.php/hello-world
 ```
 
-The applications were measured one after the other, three times in a row
-(four times from Symfony 3.4 to 7.4, for 1 second). The tables give the median.
+The applications were measured one after the other, three times in a row. The tables give the median.
 Displaying and logging PHP errors was turned off (`-d display_errors=0 -d log_errors=0`).
 
 Everything ran in Docker containers, on an Apple M4 Max, with PHP 8.4.29 and Symfony 8.2.3.
@@ -168,27 +167,9 @@ From Symfony's skeleton, follow the [Installation](01-installation.md) page.
 
 Then use the same controller without `AbstractController`, and the same commands as with the skeleton.
 
-### Previous versions of Symfony
+### Without the Runtime component
 
-The Evolution table was measured separately, so its numbers for Symfony 8.2 are slightly different
-from the ones in Settings.
-
-These applications were created in the same way, except for the ones with MicroFrameworkBundle:
-they come from the Empty Edition, instead of Symfony's skeleton.
-
-* PHP: 8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33, from the official Docker images
-* Symfony: the latest version of each branch on 2026-12-30, installed with Composer's `--with` option
-* Empty Edition: v2.1.0, v4.4.1, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2
-* MicroFrameworkBundle: 0.5.2, 0.6.1, 0.7.1, 0.8.4, 0.9.12, 0.10.0, 0.11.2 and 0.12.3
-
-There are some differences between them:
-
-* Symfony 3.4 and 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
-* Symfony 4.4: the Empty Edition uses the version 5.4 of the Dotenv and Runtime components
-* Symfony 3.4, 8.0 and 8.1: the Empty Edition doesn't have a `.env` file. It was added with the Dotenv component
-  to measure the requests per second, but isn't counted in the dependencies
-
-To not use Runtime, `public/index.php` loads the `.env` files and creates the kernel itself
+For the Settings table, `public/index.php` loads the `.env` files and creates the kernel itself
 (`App\AppKernel` in the Empty Edition):
 
 ```php
@@ -208,6 +189,27 @@ $response = $kernel->handle($request);
 $response->send();
 $kernel->terminate($request, $response);
 ```
+
+### Previous versions of Symfony
+
+The Evolution table was measured separately, so its numbers for Symfony 8.2 are slightly different
+from the ones in Settings.
+
+These applications were created in the same way, except for the ones with MicroFrameworkBundle:
+they come from the Empty Edition, instead of Symfony's skeleton.
+
+* PHP: 8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33, from the official Docker images
+* Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
+* Empty Edition: v2.1.0, v4.4.1, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2
+* MicroFrameworkBundle: 0.5.2, 0.6.1, 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
+
+There are some differences between them:
+
+* Symfony 3.4 and 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
+* Symfony 4.4: the version 5.4 of the Dotenv and Runtime components is used. They come with the Empty Edition,
+  and were added to the skeleton
+* Symfony 8.0 and 8.1: the Dotenv and Runtime components were added to the Empty Edition, with `public/index.php` from v8.2.2
+* Symfony 3.4: only the Dotenv component was added to the Empty Edition
 
 ## Previous benchmarks
 
