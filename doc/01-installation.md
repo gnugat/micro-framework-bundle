@@ -78,12 +78,10 @@ class Kernel extends BaseKernel
 > **Note**: `getProjectDir()` is optional, it's an optimisation:
 > without it, Symfony looks for `composer.json` on each request.
 
-Finally, edit `bin/console` by replacing the `Application` class:
+Finally, edit `bin/console` by replacing:
 
-```diff
--use Symfony\Bundle\FrameworkBundle\Console\Application;
-+use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;
-```
+* `use Symfony\Bundle\FrameworkBundle\Console\Application;`
+* with `use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;`
 
 The commands that `FrameworkBundle` provides aren't available, apart from
 `cache:clear`, `cache:warmup` and `debug:dotenv`.
