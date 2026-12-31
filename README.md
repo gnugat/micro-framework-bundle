@@ -41,7 +41,6 @@ See [Installation](doc/01-installation.md) for the other steps (kernel, console,
     * small footprint for better performance (see [Benchmark](doc/12-benchmark-2026.md))
 * supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
 * supports routing attributes (including `#[Route]`, `#[AsRouteLoader]` and `#[AsRoutingConditionService]`)
-* error pages, redirects, trusted proxies and locales (see [HTTP](doc/03-http.md))
 * runs on FrankenPHP (see [Production](doc/04-production.md))
 * there are however some intentional incompatibilities (see [Incompatibility](doc/20-incompatibility.md))
 
