@@ -108,15 +108,79 @@ Then start it with `frankenphp run`.
 
 ## Database
 
-* To display data, select only what's needed in a single query, and put it in a small class (a "read model").
-  With entities, Doctrine creates more objects, and often sends more queries (e.g. one per post, to get its author)
-* Write these queries in SQL, so that Doctrine doesn't have to translate them from DQL
-* In classic mode, keep the connection open between requests, with the `PDO::ATTR_PERSISTENT` option
-* Once all the queries are in SQL, remove the ORM: Doctrine DBAL or PDO are enough
-* In worker mode, keep the prepared statements to use them again in the next requests.
-  With Doctrine DBAL, this needs a middleware
-  ([here's an example](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html)).
-  Don't do it in classic mode, which was 5% slower with it
+Install Doctrine DBAL, without [its bundle](04-compatibility.md#doctrinebundle):
+
+```console
+composer require doctrine/dbal
+```
+
+Then add the connection to `config/services.yaml`, for example with SQLite:
+
+```yaml
+services:
+    Doctrine\DBAL\Connection:
+        factory: ['Doctrine\DBAL\DriverManager', getConnection]
+        arguments:
+            -
+                driver: pdo_sqlite
+                path: '%kernel.project_dir%/var/data.db'
+                driverOptions:
+                    # In classic mode, keeps the connection open between requests
+                    !php/const PDO::ATTR_PERSISTENT: true
+```
+
+To display data, select only what's needed in a single SQL query, and put it in a small class
+(a "read model", here [`PostView`](#json)):
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Repository;
+
+use App\View\PostView;
+use Doctrine\DBAL\Connection;
+
+class PostRepository
+{
+    public function __construct(
+        private Connection $connection,
+    ) {
+    }
+
+    /** @return list<PostView> */
+    public function findLatest(int $limit): array
+    {
+        $rows = $this->connection->fetchAllAssociative(<<<'SQL'
+            SELECT posts.id, posts.title, users.username
+            FROM posts
+            JOIN users ON users.id = posts.user_id
+            ORDER BY posts.id DESC
+            LIMIT ?
+            SQL,
+            [$limit],
+        );
+
+        return array_map(
+            fn (array $row): PostView => new PostView($row['id'], $row['title'], $row['username']),
+            $rows,
+        );
+    }
+}
+```
+
+With the ORM, there's more to do on each request:
+
+* with entities, Doctrine often sends more queries (e.g. one per post, to get its author) and creates more objects
+* with DQL, it also has to get the SQL translation from its cache
+* with `ServiceEntityRepository`, it loads the metadata of the entities in classic mode, even for SQL queries
+
+In worker mode, prepared statements can also be kept for the next requests, with
+[a DBAL middleware](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#reused-prepared-statements).
+
+> **Note**: persistent connections gained 41% with SQLite, which opens and locks files for each connection.
+> They haven't been measured with other databases.
 
 ## Request body
 
@@ -200,6 +264,7 @@ class PostView
     public function __construct(
         public int $id,
         public string $title,
+        public string $author,
     ) {
     }
 }

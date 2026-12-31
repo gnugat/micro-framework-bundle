@@ -124,6 +124,33 @@ Then add `stateless: true` to the firewall in `config/packages/security.yaml`.
 
 Form login, sessions and CSRF tokens need more configuration, as `MicroFrameworkBundle` doesn't provide any for sessions.
 
+### DoctrineBundle
+
+`doctrine/doctrine-bundle` isn't needed to use [Doctrine DBAL](02-performance.md#database), but it can be used for the ORM:
+
+```console
+composer require --no-scripts doctrine/doctrine-bundle doctrine/orm symfony/monolog-bundle
+rm config/packages/framework.yaml config/routes/framework.yaml
+```
+
+> **Note**: `doctrine/doctrine-bundle` requires `symfony/framework-bundle`,
+> so Symfony Flex registers `FrameworkBundle` and creates its configuration.
+>
+> It also needs a logger when debugging, here the one from `symfony/monolog-bundle`.
+
+Then edit `config/bundles.php` by replacing `FrameworkBundle` with `CacheBundle`, which `config/packages/doctrine.yaml` uses:
+
+```php
+<?php
+
+return [
+    Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
+    Symfony\Component\Cache\CacheBundle::class => ['all' => true],
+    Doctrine\Bundle\DoctrineBundle\DoctrineBundle::class => ['all' => true],
+    Symfony\Bundle\MonologBundle\MonologBundle::class => ['all' => true],
+];
+```
+
 ### Symfony components
 
 To follow the "add what you need" micro framework philosophy, `symfony/cache`
