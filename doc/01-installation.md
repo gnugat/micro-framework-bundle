@@ -23,7 +23,8 @@ composer remove --no-scripts symfony/framework-bundle
 composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
-Symfony Flex updates `config/bundles.php`. If it's not installed, then replace:
+Symfony Flex, which is in `symfony/skeleton`, updates `config/bundles.php`.
+If your application doesn't have it, then replace:
 
 * `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
 * with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`

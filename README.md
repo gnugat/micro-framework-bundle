@@ -5,23 +5,17 @@ micro-framework which follows the "add what you need" philosophy.
 
 ## Installation
 
-First install it using [Composer](https://getcomposer.org/download):
+Replace `FrameworkBundle` by `MicroFrameworkBundle`, using [Composer](https://getcomposer.org/download):
 
 ```console
-composer require gnugat/micro-framework-bundle:^0.12
+composer remove --no-scripts symfony/framework-bundle
+composer require --no-scripts gnugat/micro-framework-bundle:^0.12
 ```
 
-Then enable it in your application, for example by adding it in `config/bundles.php`:
+Symfony Flex updates `config/bundles.php`
+([here's what to do without it](doc/01-installation.md#dependencies)).
 
-```php
-<?php
-
-return [
-    \Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
-];
-```
-
-Next, set up autowiring / autoconfigure in `config/services.yaml`:
+Then set up autowiring / autoconfigure in `config/services.yaml`:
 
 ```yaml
 services:
