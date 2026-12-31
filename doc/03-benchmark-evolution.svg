@@ -4,10 +4,10 @@
 <rect width="1040" height="480" fill="#363a4f"/>
 <text x="80" y="36" fill="#cad3f5" font-size="20" font-weight="600">Requests per second</text>
 <text x="80" y="58" fill="#b8c0e0" font-size="13">"Hello World" on FrankenPHP, on one CPU core</text>
-<line x1="620" y1="40" x2="638" y2="40" stroke="#8aadf4" stroke-width="2"/><circle cx="629" cy="40" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"/>
-<text x="644" y="44" fill="#b8c0e0" font-size="12">MicroFrameworkBundle</text>
-<line x1="800" y1="40" x2="818" y2="40" stroke="#f5a97f" stroke-width="2"/><circle cx="809" cy="40" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
-<text x="824" y="44" fill="#b8c0e0" font-size="12">Skeleton</text>
+<rect x="600" y="38" width="28" height="4" rx="2" fill="#eed49f"/>
+<text x="635" y="44" fill="#b8c0e0" font-size="13">MicroFrameworkBundle</text>
+<rect x="795" y="38" width="28" height="4" rx="2" fill="#8aadf4"/>
+<text x="830" y="44" fill="#b8c0e0" font-size="13">Skeleton</text>
 <line x1="80" y1="420.0" x2="840" y2="420.0" stroke="#494d64" stroke-width="1"/>
 <text x="70" y="424.0" fill="#a5adcb" font-size="12" text-anchor="end">0</text>
 <line x1="80" y1="335.0" x2="840" y2="335.0" stroke="#494d64" stroke-width="1"/>
@@ -22,28 +22,28 @@
 <text x="333.3" y="444" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.0</text>
 <text x="586.7" y="444" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.1</text>
 <text x="840.0" y="444" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.2</text>
-<polyline points="80.0,87.9 333.3,79.0 586.7,109.4 840.0,85.2" fill="none" stroke="#8aadf4" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="80.0" cy="87.9" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 7.4: 19 535</title></circle>
-<circle cx="333.3" cy="79.0" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.0: 20 059</title></circle>
-<circle cx="586.7" cy="109.4" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.1: 18 271</title></circle>
-<circle cx="840.0" cy="85.2" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.2: 19 695</title></circle>
-<text x="852.0" y="90.2" fill="#cad3f5" font-size="15" font-weight="600">Worker: 19 695</text>
-<polyline points="80.0,180.9 333.3,169.2 586.7,199.0 840.0,156.5" fill="none" stroke="#f5a97f" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="80.0" cy="180.9" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 7.4: 14 066</title></circle>
-<circle cx="333.3" cy="169.2" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.0: 14 750</title></circle>
-<circle cx="586.7" cy="199.0" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.1: 13 001</title></circle>
-<circle cx="840.0" cy="156.5" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.2: 15 500</title></circle>
-<text x="852.0" y="161.5" fill="#cad3f5" font-size="15" font-weight="600">Worker: 15 500</text>
-<polyline points="80.0,313.3 333.3,308.4 586.7,315.8 840.0,307.9" fill="none" stroke="#8aadf4" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="80.0" cy="313.3" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 7.4: 6 276</title></circle>
-<circle cx="333.3" cy="308.4" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.0: 6 562</title></circle>
-<circle cx="586.7" cy="315.8" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.1: 6 130</title></circle>
-<circle cx="840.0" cy="307.9" r="4" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.2: 6 592</title></circle>
-<text x="852.0" y="312.9" fill="#cad3f5" font-size="15" font-weight="600">Classic: 6 592</text>
-<polyline points="80.0,342.7 333.3,340.7 586.7,348.6 840.0,338.1" fill="none" stroke="#f5a97f" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="80.0" cy="342.7" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 7.4: 4 548</title></circle>
-<circle cx="333.3" cy="340.7" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.0: 4 662</title></circle>
-<circle cx="586.7" cy="348.6" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.1: 4 201</title></circle>
-<circle cx="840.0" cy="338.1" r="4" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.2: 4 816</title></circle>
-<text x="852.0" y="343.1" fill="#cad3f5" font-size="15" font-weight="600">Classic: 4 816</text>
+<polyline points="80.0,87.9 333.3,79.0 586.7,109.4 840.0,85.2" fill="none" stroke="#eed49f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="80.0" cy="87.9" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 7.4: 19 535</title></circle>
+<circle cx="333.3" cy="79.0" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.0: 20 059</title></circle>
+<circle cx="586.7" cy="109.4" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.1: 18 271</title></circle>
+<circle cx="840.0" cy="85.2" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.2: 19 695</title></circle>
+<text x="852.0" y="90.2" fill="#cad3f5" font-size="15" font-weight="600">Bundle, worker: 19 695</text>
+<polyline points="80.0,180.9 333.3,169.2 586.7,199.0 840.0,156.5" fill="none" stroke="#8aadf4" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="80.0" cy="180.9" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 7.4: 14 066</title></circle>
+<circle cx="333.3" cy="169.2" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.0: 14 750</title></circle>
+<circle cx="586.7" cy="199.0" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.1: 13 001</title></circle>
+<circle cx="840.0" cy="156.5" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.2: 15 500</title></circle>
+<text x="852.0" y="161.5" fill="#cad3f5" font-size="15" font-weight="600">Skeleton, worker: 15 500</text>
+<polyline points="80.0,313.3 333.3,308.4 586.7,315.8 840.0,307.9" fill="none" stroke="#eed49f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="80.0" cy="313.3" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 7.4: 6 276</title></circle>
+<circle cx="333.3" cy="308.4" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.0: 6 562</title></circle>
+<circle cx="586.7" cy="315.8" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.1: 6 130</title></circle>
+<circle cx="840.0" cy="307.9" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.2: 6 592</title></circle>
+<text x="852.0" y="312.9" fill="#cad3f5" font-size="15" font-weight="600">Bundle, classic: 6 592</text>
+<polyline points="80.0,342.7 333.3,340.7 586.7,348.6 840.0,338.1" fill="none" stroke="#8aadf4" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="80.0" cy="342.7" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 7.4: 4 548</title></circle>
+<circle cx="333.3" cy="340.7" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.0: 4 662</title></circle>
+<circle cx="586.7" cy="348.6" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.1: 4 201</title></circle>
+<circle cx="840.0" cy="338.1" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.2: 4 816</title></circle>
+<text x="852.0" y="343.1" fill="#cad3f5" font-size="15" font-weight="600">Skeleton, classic: 4 816</text>
 </svg>

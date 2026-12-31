@@ -1,9 +1,14 @@
 # Performance
 
-Here's how to handle more requests, first with settings, then by changing the code.
+Here are some bits and bobs on how to soup up your Symfony app.
 
-These gains come from [an API with a SQLite database](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html)
-(with Symfony 8.1, FrameworkBundle and Doctrine). Each step was measured on top of the previous ones:
+They come from [a micro blogging API, made for a public performance challenge](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html),
+where each step was measured on top of the previous ones:
+
+![Requests per second after each step: from 114 to 648 in worker mode, and from 38 to 178 in classic mode](02-performance-steps.png)
+
+<details markdown="1">
+<summary>Gains of each step</summary>
 
 | Step                                                      | Classic mode | Worker mode |
 |-----------------------------------------------------------|-------------:|------------:|
@@ -20,6 +25,8 @@ These gains come from [an API with a SQLite database](https://gnugat.github.io/2
 | [Writing JSON with the database](#json)                   |          +5% |         +4% |
 | [Sending all requests to Symfony](#worker-mode)           |          +3% |         +6% |
 | [Using the firewall only where needed](#security)         |          +7% |         +3% |
+
+</details>
 
 In classic mode, Symfony starts for each request (as with PHP-FPM).
 In [worker mode](#worker-mode), it stays in memory between requests.

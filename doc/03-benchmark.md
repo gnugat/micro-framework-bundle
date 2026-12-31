@@ -46,7 +46,7 @@ so preloading and disabling the error handler have no measurable effect.
 
 Requests per second with FrankenPHP, for each version of Symfony since the Runtime component includes its worker mode:
 
-![Requests per second with FrankenPHP, from Symfony 7.4 to 8.2](03-benchmark-evolution.svg)
+![Requests per second with FrankenPHP, from Symfony 7.4 to 8.2](03-benchmark-evolution.png)
 
 Here are the same numbers, with the ones of older versions. In parentheses, the difference between MicroFrameworkBundle (Bundle)
 and Symfony's skeleton. Symfony 6.4 and lower are served by PHP's built-in web server:
