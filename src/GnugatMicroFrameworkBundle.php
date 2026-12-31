@@ -16,6 +16,8 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheWarmerComp
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ConsoleCommandCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RoutingResolverCompilerPass;
+use Gnugat\MicroFrameworkBundle\Service\LazyLogger;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Config\Resource\ClassExistenceResource;
 use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\DependencyInjection\AddConsoleCommandPass;
@@ -24,6 +26,7 @@ use Symfony\Component\Console\Event\ConsoleErrorEvent;
 use Symfony\Component\Console\Event\ConsoleTerminateEvent;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\ErrorHandler\ErrorHandler;
 use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
 use Symfony\Component\EventDispatcher\DependencyInjection\RegisterListenersPass;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
@@ -56,6 +59,26 @@ class GnugatMicroFrameworkBundle extends Bundle
         TerminateEvent::class => KernelEvents::TERMINATE,
         ViewEvent::class => KernelEvents::VIEW,
     ];
+
+    public function boot(): void
+    {
+        // Registered by the Runtime component
+        $callable = set_error_handler(null);
+        restore_error_handler();
+        if (!\is_array($callable) || !$callable[0] instanceof ErrorHandler) {
+            return;
+        }
+
+        [$errorHandler] = $callable;
+        $container = $this->container;
+        $errorHandler->setDefaultLogger(new LazyLogger(static function () use ($container): LoggerInterface {
+            return $container->get('error_handler_logger');
+        }), \E_ALL, true);
+        if (!$container->getParameter('kernel.debug')) {
+            // By default, it throws exceptions for the PHP warnings
+            $errorHandler->throwAt(0, true);
+        }
+    }
 
     public function build(ContainerBuilder $container): void
     {

@@ -26,4 +26,13 @@ class FailingController
     {
         throw new \RuntimeException('Something private');
     }
+
+    public function warning(Request $request): Response
+    {
+        trigger_error('Something deprecated', \E_USER_DEPRECATED);
+        @trigger_error('Something silenced', \E_USER_WARNING);
+        trigger_error('Something unexpected', \E_USER_WARNING);
+
+        return new Response('Displayed');
+    }
 }
