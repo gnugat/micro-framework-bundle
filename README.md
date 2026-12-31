@@ -9,27 +9,11 @@ Replace `FrameworkBundle` by `MicroFrameworkBundle`, using [Composer](https://ge
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts gnugat/micro-framework-bundle:^0.12
+composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
-Symfony Flex updates `config/bundles.php`
-([here's what to do without it](doc/01-installation.md#without-symfony-flex)).
-
-Then set up autowiring / autoconfigure in `config/services.yaml`:
-
-```yaml
-services:
-    _defaults:
-        autowire: true
-        autoconfigure: true
-
-    App\:
-        resource: '../src/'
-```
-
-That's it: the routes are loaded from the `#[Route]` attribute of your controllers.
-
-See [Installation](doc/01-installation.md) for the other steps (kernel, console, etc).
+Then follow the [Installation](doc/01-installation.md) page, to get back the files that Symfony Flex deletes,
+and to update the kernel and the console.
 
 ## Features
 
