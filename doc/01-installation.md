@@ -60,12 +60,14 @@ The `framework` configuration key isn't available anymore. If your application u
 
 ## Routes
 
-The routes are loaded from the `#[Route]` attribute of the controllers, which are automatically public
-(`config/routes.yaml` and `config/routes/` can be deleted).
+The routes are loaded from the `#[Route]` attribute of the controllers, which are automatically public.
 
-To load other routes (e.g. the ones of a third party bundle), create files in the
-`config/routings/` directory. Once it has any, only these files are used, so the routes
-of the controllers need to be added there too, for example in `config/routings/attributes.yaml`:
+Delete `config/routes.yaml`, as `MicroFrameworkBundle` doesn't read it.
+
+For an existing application, `config/routes.yaml` and `config/routes/` might have other routes
+(e.g. the ones of a third party bundle): move these files to `config/routings/`.
+Once this directory has any file, the routes are only loaded from there, so make sure that
+one of them also loads the controllers:
 
 ```yaml
 controllers:
