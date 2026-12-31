@@ -43,4 +43,14 @@ class FailingController
     {
         throw new \TypeError('Something private');
     }
+
+    #[Route('/warning', methods: ['GET'])]
+    public function warning(Request $request): Response
+    {
+        trigger_error('Something deprecated', \E_USER_DEPRECATED);
+        @trigger_error('Something silenced', \E_USER_WARNING);
+        trigger_error('Something unexpected', \E_USER_WARNING);
+
+        return new Response('Displayed');
+    }
 }

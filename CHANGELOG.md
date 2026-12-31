@@ -25,6 +25,8 @@
   (e.g. `app_article_show` instead of `app_controller_articlecontroller_show`)
 * added support for services as method arguments of commands
 * added the `debug:dotenv` command, and autoconfiguration for `LoggerAwareInterface`
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
 * `cache:clear` now also warms up the cache, as with FrameworkBundle. Use `--no-warmup` to get the previous behaviour
 * added the classes from the cache warmers (e.g. the ones of the router) to the preloaded ones
 * cache clearers and warmers now follow the priority of their tag

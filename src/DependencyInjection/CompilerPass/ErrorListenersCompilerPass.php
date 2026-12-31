@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass;
 
+use Psr\Log\LogLevel;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
@@ -42,6 +43,8 @@ class ErrorListenersCompilerPass implements CompilerPassInterface
         }
 
         if ($container->has('logger')) {
+            $container->setAlias('error_handler_logger', 'logger')->setPublic(true);
+
             return;
         }
         // Without a logger (e.g. from MonologBundle), the errors are written in stderr
@@ -50,5 +53,9 @@ class ErrorListenersCompilerPass implements CompilerPassInterface
                 $container->getDefinition($id)->replaceArgument($index, new Definition(Logger::class));
             }
         }
+        // Deprecations have the "info" level, they're only useful when debugging
+        $container->register('error_handler_logger', Logger::class)
+            ->setArguments([$container->getParameter('kernel.debug') ? LogLevel::INFO : LogLevel::WARNING])
+            ->setPublic(true);
     }
 }

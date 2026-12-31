@@ -17,11 +17,13 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersC
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\IgnoredControllerAttributesCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControllersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RouterMatchCommandCompilerPass;
+use Gnugat\MicroFrameworkBundle\Service\LazyLogger;
 use Symfony\Component\Console\ConsoleBundle;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
 use Symfony\Component\DependencyInjection\Kernel\ServicesBundle;
+use Symfony\Component\ErrorHandler\ErrorHandler;
 use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -35,6 +37,25 @@ use Symfony\Component\Routing\RouterBundle;
 #[RequiredBundle(RouterBundle::class)]
 class GnugatMicroFrameworkBundle extends Bundle
 {
+    #[\Override]
+    public function boot(): void
+    {
+        // Registered by the Runtime component
+        $callable = set_error_handler(null);
+        restore_error_handler();
+        if (!\is_array($callable) || !$callable[0] instanceof ErrorHandler) {
+            return;
+        }
+
+        [$errorHandler] = $callable;
+        $container = $this->container;
+        $errorHandler->setDefaultLogger(new LazyLogger(static fn () => $container->get('error_handler_logger')), replace: true);
+        if (!$container->getParameter('kernel.debug')) {
+            // By default, it throws exceptions for the PHP warnings
+            $errorHandler->throwAt(0, true);
+        }
+    }
+
     #[\Override]
     public function build(ContainerBuilder $container): void
     {
