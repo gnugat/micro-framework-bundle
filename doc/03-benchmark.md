@@ -10,9 +10,9 @@ Requests per second on one CPU core, with Symfony 8.2 and [FrankenPHP](https://f
 
 | Application          | Dependencies | Classic mode | Worker mode |
 |----------------------|-------------:|-------------:|------------:|
-| Flat PHP             |            0 |       31 625 |      40 242 |
-| Symfony's skeleton   |           32 |        4 946 |      15 993 |
-| MicroFrameworkBundle |           29 |        6 734 |      20 449 |
+| Flat PHP             |            0 |       32 561 |      41 385 |
+| Symfony's skeleton   |           32 |        4 900 |      15 876 |
+| MicroFrameworkBundle |           29 |        6 648 |      20 365 |
 
 In classic mode, Symfony starts for each request (as with PHP-FPM).
 In [worker mode](02-performance.md#worker-mode), it stays in memory between requests.
@@ -33,11 +33,11 @@ In parentheses, the difference between MicroFrameworkBundle (Bundle) and Symfony
 
 | Settings         | Skeleton |       Bundle | Skeleton (worker) | Bundle (worker) |
 |------------------|---------:|-------------:|------------------:|----------------:|
-| As installed     |    4 946 | 6 734 (1.4x) |            15 993 |   20 449 (1.3x) |
-| JIT              |    5 014 | 6 920 (1.4x) |            19 669 |   22 034 (1.1x) |
-| No error handler |    5 546 | 7 455 (1.3x) |            16 168 |   19 981 (1.2x) |
-| Preloading       |    6 410 | 8 533 (1.3x) |            16 124 |   20 352 (1.3x) |
-| All of them      |    7 118 | 9 481 (1.3x) |            19 558 |   22 645 (1.2x) |
+| As installed     |    4 900 | 6 648 (1.4x) |            15 876 |   20 365 (1.3x) |
+| JIT              |    4 979 | 6 722 (1.4x) |            18 620 |   21 853 (1.2x) |
+| No error handler |    5 340 | 7 349 (1.4x) |            15 570 |   19 568 (1.3x) |
+| Preloading       |    6 393 | 8 356 (1.3x) |            15 640 |   19 947 (1.3x) |
+| All of them      |    7 053 | 9 413 (1.3x) |            19 278 |   22 069 (1.1x) |
 
 In worker mode, Symfony only loads its classes and registers its error handler when it starts,
 so preloading and disabling the error handler have no measurable effect.
@@ -54,21 +54,19 @@ compare their differences with the ones of FrankenPHP, but not their requests pe
 
 | Symfony | PHP |          Skeleton |                    Bundle | Skeleton (worker) | Bundle (worker) |
 |---------|-----|------------------:|--------------------------:|------------------:|----------------:|
-| 8.2     | 8.4 |             4 816 |              6 592 (1.4x) |            15 500 |   19 695 (1.3x) |
-| 8.1     | 8.4 |             4 201 |              6 130 (1.5x) |            13 001 |   18 271 (1.4x) |
-| 8.0     | 8.4 |             4 662 |              6 562 (1.4x) |            14 750 |   20 059 (1.4x) |
-| 7.4     | 8.4 |             4 548 |              6 276 (1.4x) |            14 066 |   19 535 (1.4x) |
-| 6.4     | 8.1 |             5 537 |              7 483 (1.4x) |                 - |               - |
-| 5.4     | 8.0 |             5 265 |              6 245 (1.2x) |                 - |               - |
-| 4.4     | 7.2 |             3 879 |              5 127 (1.3x) |                 - |               - |
-| 3.4     | 7.1 | <sup>*</sup>2 267 | <sup>**</sup>7 147 (3.2x) |                 - |               - |
+| 8.2     | 8.4 |             4 900 |              6 648 (1.4x) |            15 876 |   20 365 (1.3x) |
+| 8.1     | 8.4 |             4 275 |              6 222 (1.5x) |            13 347 |   18 732 (1.4x) |
+| 8.0     | 8.4 |             4 718 |              6 707 (1.4x) |            15 304 |   19 992 (1.3x) |
+| 7.4     | 8.4 |             4 624 |              6 408 (1.4x) |            14 515 |   19 453 (1.3x) |
+| 6.4     | 8.1 |             5 422 |              7 417 (1.4x) |                 - |               - |
+| 5.4     | 8.0 |             5 081 |              6 049 (1.2x) |                 - |               - |
+| 4.4     | 7.2 |             3 723 |              4 832 (1.3x) |                 - |               - |
+| 3.4     | 7.1 | <sup>*</sup>2 134 | <sup>**</sup>6 823 (3.2x) |                 - |               - |
 
 > **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
 >
 > * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which Symfony's skeleton replaced in Symfony 4.0
 > * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), now deprecated in favour of Symfony's skeleton
-
-These applications were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
 
 ## Dependencies
 
@@ -202,7 +200,7 @@ With Symfony 3.4, they come from the Standard Edition and the Empty Edition inst
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
 * Standard Edition: v3.4.47. Its dependencies include the 51 packages that `symfony/symfony` replaces
 * Empty Edition: v2.1.0, with the Dotenv component added
-* MicroFrameworkBundle: 0.5.2, 0.6.1, 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
+* MicroFrameworkBundle: 0.5.2, 0.6.2, 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
 
 From Symfony 7.4, the applications were measured as above, with PHP 8.4.29.
 
