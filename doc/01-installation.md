@@ -9,14 +9,12 @@ composer create-project symfony/skeleton:"^8.2" my_project_directory
 cd my_project_directory
 ```
 
-> **Note**: For an existing application, commit everything first. When removing
-> `FrameworkBundle`, Symfony Flex also deletes the files that came with it
-> (e.g. `src/Kernel.php`, `public/index.php` and `config/services.yaml`),
-> even if they've been changed: get yours back with git.
-
 ## Dependencies
 
-First, replace `FrameworkBundle` by `MicroFrameworkBundle`:
+> **Note**: For an existing application, commit everything first. When removing `FrameworkBundle`,
+> Symfony Flex also deletes the files that came with it, even if they've been changed.
+
+Replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
@@ -29,14 +27,26 @@ If your application doesn't have it, then replace:
 * `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
 * with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
 
+Symfony Flex also deletes `config/services.yaml`, `src/Kernel.php` and `public/index.php`,
+and removes its lines from `.gitignore`. For an existing application, get yours back with git.
+In a new project, create them again with the next sections.
+
+## Git
+
+In a new project, `.gitignore` is now empty. Put these lines back, so that the dependencies, the cache
+and your local passwords aren't committed:
+
+```
+/.env.local
+/.env.local.php
+/.env.*.local
+/var/
+/vendor/
+```
+
 ## Configuration
 
-The `framework` configuration key isn't available anymore, so remove it from:
-
-* the files in `config/packages/` (in a new project, delete `config/packages/routing.yaml`)
-* `config/services.yaml`
-
-Then set up autowiring and autoconfiguration in `config/services.yaml`:
+Set up autowiring and autoconfiguration in `config/services.yaml`:
 
 ```yaml
 services:
@@ -47,6 +57,18 @@ services:
     App\:
         resource: '../src/'
 ```
+
+The `framework` configuration key isn't available anymore. For an existing application, remove it from
+`config/services.yaml` and from the files in `config/packages/`:
+[here's what can be configured](20-incompatibility.md#framework-configuration).
+
+Also delete `config/packages/routing.yaml`, if it only has `default_uri`: with this file, the `DEFAULT_URI`
+environment variable is read on each request. `MicroFrameworkBundle` only reads it in commands.
+
+When debugging, Symfony writes two files to help with the autocompletion of the configuration:
+`config/reference.php` (for PHP files) and `config/schema.json` (for YAML and JSON files).
+
+## Routes
 
 The routes are loaded from the `#[Route]` attribute of the controllers, which are automatically public
 (`config/routes.yaml` and `config/routes/` can be deleted).
@@ -62,9 +84,6 @@ controllers:
 
 > **Note**: To load the routes from somewhere else, set `resource` in the
 > [`router` configuration](20-incompatibility.md#framework-configuration).
-
-When debugging, Symfony writes two files to help with the autocompletion of the configuration:
-`config/reference.php` (for PHP files) and `config/schema.json` (for YAML and JSON files).
 
 ## Kernel
 
@@ -113,58 +132,65 @@ In the `bin/console` file, replace:
 * with `use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;`
 
 The commands that `FrameworkBundle` provides aren't available, apart from
-`cache:clear` and `cache:warmup`.
+`cache:clear`, `cache:warmup` and `debug:dotenv`.
 
-## Environment variables
+## First controller
 
-The values that depend on the machine or on the environment (e.g. passwords) can be read from
-environment variables, and from the `.env` files with
-[Dotenv](https://symfony.com/doc/current/configuration.html#configuring-environment-variables-in-env-files).
-
-Projects created with `symfony/skeleton` already have it: the Runtime component loads the `.env` files.
-For example, with this variable in `.env`:
-
-```
-DATABASE_HOST=127.0.0.1
-```
-
-It can be used in `config/services.yaml`:
-
-```yaml
-parameters:
-    database_host: '%env(DATABASE_HOST)%'
-```
-
-Or directly in a service, with `#[Autowire]`:
+Here's a controller to try it all, `src/Controller/HelloController.php`:
 
 ```php
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+<?php
 
-class MyService
+namespace App\Controller;
+
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class HelloController
 {
-    public function __construct(
-        #[Autowire(env: 'DATABASE_HOST')]
-        private string $databaseHost,
-    ) {
+    #[Route('/hello', name: 'hello', methods: ['GET'])]
+    public function hello(Request $request): Response
+    {
+        return new Response("Hello {$request->query->get('name', 'World')}");
     }
 }
 ```
 
-Its value is read when the service is created, so the cache doesn't need to be cleared when it changes.
-[Processors](https://symfony.com/doc/current/configuration/env_var_processors.html)
-(e.g. `%env(int:DATABASE_PORT)%`) can be used, and so can your own ones:
-classes implementing `EnvVarProcessorInterface` are automatically registered.
+## Try it
 
-In production, set `APP_ENV=prod` and the other values as real environment variables: they have
-priority over the `.env` files. When deploying, compile these files so they aren't parsed on each request:
+1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
+   (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
+2. list the commands: `bin/console`
+3. start a web server: `php -S localhost:8000 -t public`, then open `http://localhost:8000/hello`
+4. run your tests
+
+If any step fails, then check:
+
+* if there's any `framework` configuration left
+* if one of your bundles needs `FrameworkBundle` (see [Compatibility](02-compatibility.md))
+
+## Environment variables
+
+Projects created with `symfony/skeleton` can use environment variables and `.env` files, as described in
+[Symfony's documentation](https://symfony.com/doc/current/configuration.html#configuration-based-on-environment-variables).
+
+When deploying, compile the `.env` files so they aren't parsed on each request:
 
 ```console
 composer dump-env prod
 ```
 
-### Without Symfony Flex and Runtime
+The URLs generated in commands start with the `DEFAULT_URI` variable,
+which is `http://localhost` in the `.env` file of `symfony/skeleton`:
 
-First, install Dotenv:
+```
+DEFAULT_URI=https://example.com
+```
+
+## Without Symfony Flex and Runtime
+
+In older applications, install Dotenv to use `.env` files:
 
 ```console
 composer require symfony/dotenv
@@ -217,88 +243,11 @@ $application = new Application($kernel);
 $application->run($input);
 ```
 
-### Commands
-
-`bin/console debug:dotenv` lists the `.env` files, and their variables.
-
-The other command from Dotenv can be added in `config/services.yaml`:
+To compile the `.env` files, add this command in `config/services.yaml`, then run `bin/console dotenv:dump prod`:
 
 ```yaml
 services:
-    # `bin/console dotenv:dump prod`: same as `composer dump-env prod`, without Symfony Flex
     Symfony\Component\Dotenv\Command\DotenvDumpCommand:
         arguments: ['%kernel.project_dir%']
         autoconfigure: true
 ```
-
-### URLs in commands
-
-The URLs generated in commands start with `http://localhost`,
-unless the `DEFAULT_URI` variable is set:
-
-```
-DEFAULT_URI=https://example.com
-```
-
-> **Note**: `symfony/skeleton` already has this variable in `.env`. To use something else,
-> set `default_uri` in the [`router` configuration](20-incompatibility.md#framework-configuration).
-
-## First controller
-
-Here's a controller to try it all, `src/Controller/HelloController.php`:
-
-```php
-<?php
-
-namespace App\Controller;
-
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
-
-class HelloController
-{
-    #[Route('/hello', name: 'hello', methods: ['GET'])]
-    public function hello(Request $request): Response
-    {
-        return new Response("Hello {$request->query->get('name', 'World')}");
-    }
-}
-```
-
-## Event listeners
-
-Event listeners can be registered with `#[AsEventListener]`:
-
-```php
-<?php
-
-namespace App\EventListener;
-
-use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpKernel\Event\ResponseEvent;
-
-class MyListener
-{
-    #[AsEventListener]
-    public function onKernelResponse(ResponseEvent $event): void
-    {
-        $event->getResponse()->headers->set('X-My-Header', 'my value');
-    }
-}
-```
-
-## Debugging
-
-Make sure to try and debug your application after that:
-
-1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
-   (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
-2. try to run the console: `bin/console`
-3. try to browse pages: `php -S localhost:8000 -t public`, then open `http://localhost:8000/hello`
-4. run your tests
-
-If any step fails, then:
-
-* check if there's any configuration to remove
-* check if it's a [bundle issue](02-compatibility.md) and if so if we can remove it
