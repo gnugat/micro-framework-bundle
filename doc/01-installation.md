@@ -58,8 +58,8 @@ rm config/packages/routing.yaml
 
 ## Kernel
 
-`MicroKernelTrait` is provided by `FrameworkBundle`. `src/Kernel.php` doesn't need it, as Symfony's `Kernel`
-loads `config/bundles.php`, `config/packages/` and `config/services.yaml`:
+`src/Kernel.php` uses `MicroKernelTrait`, which was in `FrameworkBundle`. Edit this file to remove the trait,
+and `getAllowedEnvs()` which doesn't work without it:
 
 ```php
 <?php
@@ -77,7 +77,10 @@ class Kernel extends BaseKernel
 }
 ```
 
-> **Note**: `getProjectDir()` is optional: without it, Symfony looks for `composer.json` on each request.
+Symfony's `Kernel` already loads `config/bundles.php`, `config/packages/` and `config/services.yaml`.
+
+> **Note**: `getProjectDir()` is optional, it's an optimisation:
+> without it, Symfony looks for `composer.json` on each request.
 
 ## Console
 
