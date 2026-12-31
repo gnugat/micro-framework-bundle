@@ -29,22 +29,21 @@ services:
 
 That's it: the routes are loaded from the `#[Route]` attribute of your controllers.
 
-[More information](doc/01-installation.md)
+See [Installation](doc/01-installation.md) for the other steps (kernel, console, environment variables, etc).
 
 ## Features
 
-* compatible with most third party bundles, [more information](doc/02-compatibility.md)
+* compatible with most third party bundles (see [Compatibility](doc/02-compatibility.md))
 * micro framework spirit, including:
     * "add what you need" philosophy
     * few dependencies
     * small API
-    * small footprint for better performance
-    * [more information](doc/12-benchmark-2026.md)
+    * small footprint for better performance (see [Benchmark](doc/12-benchmark-2026.md))
 * supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
 * supports Routing Attributes
-* error pages, redirects, trusted proxies and locales, [more information](doc/03-http.md)
-* runs on FrankenPHP, [more information](doc/04-production.md)
-* there are however some intentional incompatibilities, [more information](doc/20-incompatibility.md)
+* error pages, redirects, trusted proxies and locales (see [HTTP](doc/03-http.md))
+* runs on FrankenPHP (see [Production](doc/04-production.md))
+* there are however some intentional incompatibilities (see [Incompatibility](doc/20-incompatibility.md))
 
 ## Want to know more?
 
