@@ -301,18 +301,23 @@ return new JsonResponse($this->posts->findLatest(20));
 
 ## Error handler
 
-In classic mode, the Runtime component registers Symfony's error handler on each request.
-It can be disabled, to save about 15 µs per request (10% of a "Hello World"):
+In classic mode, the Runtime component registers Symfony's error handler on each request, which takes about 20 µs.
+Without it, a page that lists 20 posts answered 7% more requests, and a "Hello World" 9% more.
+
+To disable it, start the production server with this environment variable:
 
 ```console
-composer config --json extra.runtime.error_handler false
-composer dump-autoload
+APP_RUNTIME_OPTIONS='{"error_handler": false}' frankenphp php-server --listen :8000 --root public
 ```
 
-Without it:
+Exceptions still have their error page, but:
 
 * fatal errors (e.g. no memory left) display a blank page
-* PHP warnings are written in the logs of PHP, instead of the ones of the application
-* in development, PHP warnings don't display an error page anymore
+* PHP warnings and fatal errors are only written in the logs of PHP, not in the ones of the application
 
 In worker mode, leave it on: it's only registered when Symfony starts, so there's nothing to gain.
+
+> **Note**: it also hides PHP's errors from visitors. Before disabling it, make sure that PHP uses
+> [`php.ini-production`](#php-settings), or they'd see the warnings with the paths of the files.
+>
+> The variable can't be set in `.env`, as the Runtime component reads its options before this file.
