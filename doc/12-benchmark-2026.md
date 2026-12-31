@@ -40,37 +40,50 @@ See [production](04-production.md) for how to enable preloading, and to disable 
 
 ## Evolution
 
-Requests per second with OPcache, for each version of Symfony. The last column is
-the difference between MicroFrameworkBundle and Symfony's skeleton:
+Requests per second with OPcache, for each version of Symfony, with the oldest version of PHP
+that can run the three applications. The last column is the difference between MicroFrameworkBundle
+and Symfony's skeleton:
 
-| Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
-|---------|--------|---------:|--------------:|---------------------:|-----------:|
-| 8.2     | 0.12   |    6 429 |         6 737 |                9 542 |       1.5x |
-| 8.1     | 0.11   |    5 379 |         5 291 |                8 787 |       1.6x |
-| 8.0     | 0.10   |    6 111 |         6 026 |                9 703 |       1.6x |
-| 7.4     | 0.9    |    5 833 |         6 072 |                9 030 |       1.5x |
-| 6.4     | 0.8    |    6 465 |         6 687 |                9 285 |       1.4x |
-| 5.4     | 0.7    |    7 984 |         8 216 |                9 791 |       1.2x |
-| 4.4     | 0.6    |    7 045 |         7 321 |                9 699 |       1.4x |
+| Symfony | PHP | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
+|---------|-----|--------|---------:|--------------:|---------------------:|-----------:|
+| 8.2     | 8.4 | 0.12   |    6 429 |         6 737 |                9 542 |       1.5x |
+| 8.1     | 8.4 | 0.11   |    5 379 |         5 291 |                8 787 |       1.6x |
+| 8.0     | 8.4 | 0.10   |    6 111 |         6 026 |                9 703 |       1.6x |
+| 7.4     | 8.2 | 0.9    |    5 523 |         5 752 |                8 994 |       1.6x |
+| 6.4     | 8.1 | 0.8    |    6 264 |         6 527 |                8 919 |       1.4x |
+| 5.4     | 8.0 | 0.7    |    5 822 |         5 993 |                7 354 |       1.3x |
+| 4.4     | 7.2 | 0.6    |    4 198 |         4 286 |                5 863 |       1.4x |
+| 3.4     | 7.1 | 0.5    |    4 874 |         5 693 |                6 926 |       1.4x |
 
-From Symfony 7.4 to 8.2, the skeleton gained 10% and the application with MicroFrameworkBundle 6%.
-From 8.1 to 8.2, they gained 20% and 9%, as 8.1 was slower than 8.0: 195 PHP files are loaded for this page
-with the skeleton in 8.1, 180 in 8.0 and 183 in 8.2.
+The changes from one row to the next come from both Symfony and PHP. With PHP 8.4,
+the applications with Symfony 4.4 answer 65% to 69% more requests per second than with PHP 7.2,
+and the ones with 5.4 answer 33% to 34% more than with PHP 8.0.
 
-With preloading, and without checking if the files have changed (`opcache.validate_timestamps=0`),
-the skeleton gained 18% from 7.4 to 8.2 (from 7 365 to 8 723 requests per second).
+With PHP 8.4 for both, the skeleton gained 10% from Symfony 7.4 to 8.2, and the application
+with MicroFrameworkBundle 6%. With preloading, and without checking if the files have changed
+(`opcache.validate_timestamps=0`), the skeleton gained 18%.
+
+8.1 is slower than 8.0 and 8.2: 195 PHP files are loaded for this page with the skeleton,
+instead of 180 in 8.0 and 183 in 8.2.
+
+The PHP versions are the ones required by Symfony, except for:
+
+* Symfony 5.4: it requires PHP 7.2, but the Empty Edition requires PHP 8.0
+* Symfony 4.4: it requires PHP 7.1, but the Empty Edition requires PHP 7.2
+* Symfony 3.4: it requires PHP 5.5 and its skeleton PHP 7.0, but Composer 2 can only install the skeleton from PHP 7.1
 
 The Runtime component wasn't used here, to compare the same thing for each version:
-the skeleton has it since Symfony 5.3, and the Empty Edition in all the versions used here, except for 8.0 and 8.1.
+the skeleton has it since Symfony 5.3, and the Empty Edition in all the versions used here, except for 3.4, 8.0 and 8.1.
 With it, the skeleton answers 13% to 15% fewer requests per second, depending on the version.
 
 The applications with MicroFrameworkBundle come from the Empty Edition. They load the compiled `.env` file,
-like the skeleton does. The Empty Edition doesn't have one in 8.0 and 8.1, so it was added for these measures,
+like the skeleton does. The Empty Edition doesn't have one in 3.4, 8.0 and 8.1, so it was added for these measures,
 with the Dotenv component. Without it, the application with MicroFrameworkBundle answers 4% to 5% more requests
-per second (measured with 4.4, 5.4, 6.4, 8.0 and 8.1).
+per second (measured with PHP 8.4).
 
 With Symfony 4.4, the Empty Edition also reads the `DEFAULT_URI` environment variable on each request.
-Without it, it answers 5% more requests per second. MicroFrameworkBundle only reads it in commands.
+Without it, it answers 5% more requests per second (measured with PHP 8.4).
+MicroFrameworkBundle only reads it in commands.
 
 And here's the number of dependencies:
 
@@ -83,20 +96,21 @@ And here's the number of dependencies:
 | 6.4     | 0.8    |       31 |            31 |                   28 |
 | 5.4     | 0.7    |       33 |            33 |                   29 |
 | 4.4     | 0.6    |       33 |            34 |                   30 |
+| 3.4     | 0.5    |       22 |            22 |                   18 |
 
-Except in 8.0 and 8.1, the dependencies of the Empty Edition, also used with MicroFrameworkBundle,
-include the Dotenv and Runtime components. The skeleton also has them, but only Dotenv in 4.4.
-The Dotenv component added in 8.0 and 8.1 to measure the requests per second isn't counted.
+Except in 3.4, 8.0 and 8.1, the dependencies of the Empty Edition, also used with MicroFrameworkBundle,
+include the Dotenv and Runtime components. The skeleton also has them, but only Dotenv in 3.4 and 4.4.
+The Dotenv component added in 3.4, 8.0 and 8.1 to measure the requests per second isn't counted.
 
-All the versions were measured in the same session, with PHP 8.4. Symfony 4.4, 5.4, 6.4 and 7.4 were then
-measured again for v4.4.0, v5.4.0, v6.4.0 and v7.4.0 of the Empty Edition, with 0.6.1, 0.7.1, 0.8.4 and 0.9.12
-of MicroFrameworkBundle, and 8.0 and 8.1 with a `.env` file, along with 8.2 to check that the numbers were still
-the same (they were within 2%).
+Symfony 8.0, 8.1 and 8.2 were measured first, and the other versions separately, along with 8.2
+to check that its numbers were still the same (they were within 2%). The versions of the Empty Edition are v2.1.0,
+v4.4.0, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2. The ones of MicroFrameworkBundle are 0.5.2,
+0.6.1, 0.7.1, 0.8.4, 0.9.12, 0.10.0, 0.11.2 and 0.12.3.
 
 Only the Symfony components of each version were installed, with Composer's `--with` option.
 There are some differences with the older versions:
 
-* Symfony 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
+* Symfony 3.4 and 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
 * Symfony 4.4: the Empty Edition uses the version 5.4 of the Dotenv and Runtime components
 
 To not use Runtime, `public/index.php` creates the kernel itself, as explained in
@@ -114,13 +128,14 @@ ab -t 2 http://127.0.0.1:8000/index.php/hello-world
 ```
 
 Flat PHP and the applications of each Symfony version were measured one after the other,
-three times in a row. The tables give the median.
+three times in a row (four times from Symfony 3.4 to 7.4, for 1 second). The tables give the median.
 It was then done again for Symfony 8.2, with the settings and with `opcache.enable=0`.
 
-The cache of the applications was already generated, and the `.env` files were compiled. Displaying and logging PHP errors was turned off
-(`-d display_errors=0 -d log_errors=0`): PHP 8.4 reports deprecations in the code of Symfony 4.4.
+The cache of the applications was already generated, and the `.env` files were compiled.
+Displaying and logging PHP errors was turned off (`-d display_errors=0 -d log_errors=0`).
 
-Everything ran in the same Docker container, on an Apple M4 Max, with PHP 8.4.29,
+Everything ran in Docker containers, on an Apple M4 Max, with PHP 8.4.29 (and 8.2.37, 8.1.34, 8.0.30, 7.2.34
+and 7.1.33 in the evolution table, from the official Docker images),
 and the latest version of each Symfony branch on 2026-12-30 (8.2.3 for Symfony 8.2).
 
 The dependencies are the directories in `vendor`:
