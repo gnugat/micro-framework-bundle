@@ -237,18 +237,28 @@ $createPost = CreatePost::fromRequest($request);
 
 ## Security
 
-With [SecurityBundle](04-compatibility.md#securitybundle), only use the firewall for the requests that need it.
+With [SecurityBundle](04-compatibility.md#securitybundle), Symfony creates the services of the firewall for each request in classic mode,
+even if the page is public. In the API measured above,
+[skipping it saved about 100 µs](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#experiments)
+on requests that took 1.5 ms.
+
 For example in an API where everybody can read posts, but only users can write them:
 
 ```yaml
 security:
     firewalls:
-        main:
+        public:
             pattern: ^/posts
-            methods: [POST]
+            methods: [GET]
+            security: false
+        main:
+            lazy: true
+            stateless: true
+            # ...
 ```
 
-> **Note**: `methods` is ignored without `pattern` or `host`.
+> **Note**: `access_control` isn't checked for the requests of the `public` firewall,
+> so only list there what everybody can see.
 
 ## JSON
 
