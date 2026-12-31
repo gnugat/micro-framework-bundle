@@ -54,8 +54,8 @@ The `framework` configuration key isn't available anymore. If your application u
 Also delete `config/packages/routing.yaml`, if it only has `default_uri`: with this file, the `DEFAULT_URI`
 environment variable is read on each request. `MicroFrameworkBundle` only reads it in commands.
 
-When debugging, Symfony writes two files to help with the autocompletion of the configuration:
-`config/reference.php` (for PHP files) and `config/schema.json` (for YAML and JSON files).
+> **Note**: Oh noes! Two new config files have appeared: `config/reference.php` and `config/schema.json`!
+> Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
 
 ## Routes
 
