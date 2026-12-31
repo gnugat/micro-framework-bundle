@@ -56,10 +56,9 @@ between MicroFrameworkBundle and Symfony's skeleton:
 
 > **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
 > Symfony's skeleton replaced it in Symfony 4.0.
+> The three applications also don't use the Runtime component, as it requires PHP 7.2.
 
-All the applications use the Runtime component, except for the ones with Symfony 3.4, as the component requires PHP 7.2.
-
-They were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
+These applications were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
 
 ## Dependencies
 
@@ -78,6 +77,7 @@ Number of dependencies, for each version of Symfony:
 
 > **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
 > Symfony's skeleton replaced it in Symfony 4.0.
+> The three applications also don't use the Runtime component, as it requires PHP 7.2.
 
 ## How to reproduce it
 
@@ -190,4 +190,4 @@ There are some differences between them:
 * Symfony 4.4: the version 5.4 of the Dotenv and Runtime components is used. They come with the Empty Edition,
   and were added to the skeleton
 * Symfony 8.0 and 8.1: the Dotenv and Runtime components were added to the Empty Edition, with `public/index.php` from v8.2.2
-* Symfony 3.4: the applications don't use the Runtime component, and the Dotenv one was added to the Empty Edition
+* Symfony 3.4: the Dotenv component was added to the Empty Edition
