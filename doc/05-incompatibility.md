@@ -44,6 +44,12 @@ class MyController
 This is in contrast with Symfony's official Framework Bundle,
 which allows you to either inject services, or route parameters.
 
+`#[MapRequestPayload]`, `#[MapQueryString]` and the other `#[Map…]` attributes aren't available either, and won't be:
+the Serializer and Validator components they rely on slow down applications.
+For example they took 71.5% of the time of a request with a single field in
+[this API](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html).
+Here's how to [read the request body by hand](02-performance.md#request-body).
+
 > **Note**: Symfony's official Framework Bundle also provides an `AbstractController`,
 > which provides shortcut methods. There are no such class in the Micro Framework Bundle.
 
