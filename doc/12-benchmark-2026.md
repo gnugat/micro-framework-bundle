@@ -59,6 +59,8 @@ between MicroFrameworkBundle and Symfony's skeleton:
 
 All the applications use the Runtime component, except for the ones with Symfony 3.4, as the component requires PHP 7.2.
 
+They were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
+
 ## Dependencies
 
 Number of dependencies, for each version of Symfony:
@@ -166,13 +168,10 @@ From Symfony's skeleton, follow the [Installation](01-installation.md) page.
 
 Then use the same controller without `AbstractController`, and the same commands as with the skeleton.
 
-### Previous versions of Symfony
+### Evolution and Dependencies tables
 
-The Evolution table was measured separately, so its numbers for Symfony 8.2 are slightly different
-from the ones in Settings.
-
-These applications were created in the same way, except for the ones with MicroFrameworkBundle:
-they come from the Empty Edition, instead of Symfony's skeleton.
+These tables compare the same applications with previous versions of Symfony.
+They were created as above, except for the ones with MicroFrameworkBundle, which come from the Empty Edition.
 
 * PHP: 8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33, from the official Docker images
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
