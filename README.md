@@ -38,9 +38,10 @@ See [Installation](doc/01-installation.md) for the other steps (kernel, console,
     * few dependencies
     * small API
     * small footprint for better performance (see [Benchmark](doc/12-benchmark-2026.md))
-* supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
-* supports routing attributes (including `#[Route]`, `#[AsRouteLoader]` and `#[AsRoutingConditionService]`)
-* runs on FrankenPHP, including its worker mode (see [Production](doc/04-production.md))
+* all mod cons, including:
+    * autowiring/autoconfiguration (e.g. `#[AsCommand]` and `#[AsEventListener]`)
+    * routing attributes (e.g. `#[Route]`, `#[AsRouteLoader]` and `#[AsRoutingConditionService]`)
+    * FrankenPHP and its worker mode (see [Production](doc/04-production.md))
 * compatible with most third party bundles (see [Compatibility](doc/02-compatibility.md))
 * there are however some intentional incompatibilities (see [Incompatibility](doc/20-incompatibility.md))
 
