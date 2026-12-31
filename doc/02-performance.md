@@ -22,9 +22,11 @@ where each step was measured on top of the previous ones:
 | [Writing with SQL, and removing the ORM](#database)       |         +30% |        +12% |
 | [No Serializer and Validator for requests](#request-body) |          +3% |         +6% |
 | [Reusing prepared statements](#database)                  |          -5% |        +11% |
-| [Writing JSON with the database](#json)                   |          +5% |         +4% |
+| [Writing JSON with the database][sqlite-json]             |          +5% |         +4% |
 | [Sending all requests to Symfony](#worker-mode)           |          +3% |         +6% |
 | [Using the firewall only where needed](#security)         |          +7% |         +3% |
+
+[sqlite-json]: https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#sqlite-writes-the-json
 
 </details>
 
@@ -130,7 +132,27 @@ services:
 ```
 
 To display data, select only what's needed in a single SQL query, and put it in a small class
-(a "read model", here [`PostView`](#json)):
+(a "read model"):
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\View;
+
+class PostView
+{
+    public function __construct(
+        public int $id,
+        public string $title,
+        public string $author,
+    ) {
+    }
+}
+```
+
+For example in a repository:
 
 ```php
 <?php
@@ -262,61 +284,20 @@ security:
 
 ## JSON
 
-With the JsonStreamer component, Symfony generates the PHP code that writes the JSON of each class
-when it creates the cache. To install it:
+With the Serializer component, Symfony looks up the metadata of each property of each object.
+In the API measured above, [this took 53% of the time](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#jsonstreamer)
+of the request that lists the posts.
 
-```console
-composer require symfony/json-streamer
-```
-
-Add `Symfony\Component\JsonStreamer\JsonStreamerBundle` to `config/bundles.php`, and `#[JsonStreamable]` to the read model:
+Read models don't need it: their properties are public, so PHP can write their JSON.
+In the controller, with `App\Repository\PostRepository` injected in its constructor:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\View;
-
-use Symfony\Component\JsonStreamer\Attribute\JsonStreamable;
-
-#[JsonStreamable]
-class PostView
-{
-    public function __construct(
-        public int $id,
-        public string $title,
-        public string $author,
-    ) {
-    }
-}
+return new JsonResponse($this->posts->findLatest(20));
 ```
 
-Then in the controller, with `Symfony\Component\JsonStreamer\StreamWriterInterface` injected in its constructor:
-
-```php
-$json = (string) $this->jsonStreamWriter->write($post, Type::object(PostView::class));
-
-return JsonResponse::fromJsonString($json);
-```
-
-> **Note**: `Type` is `Symfony\Component\TypeInfo\Type`.
-
-To go further, the database can write the JSON, without creating any read model. For example with SQLite:
-
-```sql
-SELECT json_group_array(json_object('id', id, 'title', title) ORDER BY id DESC)
-FROM posts
-```
-
-And with PostgreSQL:
-
-```sql
-SELECT COALESCE(json_agg(json_build_object('id', id, 'title', title) ORDER BY id DESC), '[]')
-FROM posts
-```
-
-Then in the controller, pass the result to `JsonResponse::fromJsonString()`.
+> **Note**: in the graph, the Serializer is first replaced by the JsonStreamer component, then by the database.
+> On a page that lists 20 posts, `JsonResponse` alone answered 11% more requests than JsonStreamer in classic mode,
+> and 12% in worker mode. It was as fast as the database.
 
 ## Error handler
 
