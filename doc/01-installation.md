@@ -118,7 +118,7 @@ class HelloController
 
 Then:
 
-1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
+1. clear and warm up the cache: `bin/console cache:clear`
    (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
 2. list the commands: `bin/console`
 3. start the web server of the Symfony CLI: `symfony server:start`, then open `http://localhost:8000/hello`
