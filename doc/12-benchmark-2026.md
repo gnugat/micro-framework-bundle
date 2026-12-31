@@ -43,14 +43,14 @@ between MicroFrameworkBundle and Symfony's skeleton:
 
 | Symfony | PHP | Bundle | Skeleton | MicroFrameworkBundle | Difference |
 |---------|-----|--------|---------:|---------------------:|-----------:|
-| 8.2     | 8.4 | 0.12   |    5 463 |                7 604 |       1.4x |
-| 8.1     | 8.4 | 0.11   |    4 630 |                7 134 |       1.5x |
-| 8.0     | 8.4 | 0.10   |    5 251 |                7 882 |       1.5x |
-| 7.4     | 8.2 | 0.9    |    4 860 |                7 536 |       1.6x |
-| 6.4     | 8.1 | 0.8    |    5 472 |                7 443 |       1.4x |
-| 5.4     | 8.0 | 0.7    |    5 194 |                6 203 |       1.2x |
-| 4.4     | 7.2 | 0.6    |    3 842 |                5 118 |       1.3x |
-| 3.4     | 7.1 | 0.5    | <sup>*</sup>2 270 | <sup>**</sup>7 139 |       3.1x |
+| 8.2     | 8.4 | 0.12   |    5 548 |                7 764 |       1.4x |
+| 8.1     | 8.4 | 0.11   |    4 714 |                7 176 |       1.5x |
+| 8.0     | 8.4 | 0.10   |    5 356 |                7 806 |       1.5x |
+| 7.4     | 8.2 | 0.9    |    4 935 |                7 468 |       1.5x |
+| 6.4     | 8.1 | 0.8    |    5 537 |                7 483 |       1.4x |
+| 5.4     | 8.0 | 0.7    |    5 265 |                6 245 |       1.2x |
+| 4.4     | 7.2 | 0.6    |    3 879 |                5 127 |       1.3x |
+| 3.4     | 7.1 | 0.5    | <sup>*</sup>2 267 | <sup>**</sup>7 147 |       3.2x |
 
 > **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
 >
@@ -159,21 +159,18 @@ Then use the same controller without `AbstractController`, and the same commands
 ### Evolution and Dependencies tables
 
 These tables compare the same applications with previous versions of Symfony.
-They were created as above, except for the ones with MicroFrameworkBundle, which come from
-the [Empty Edition](https://github.com/gnugat/symfony-empty-edition).
+They were created as above, by following the Installation page of each version of MicroFrameworkBundle.
+With Symfony 3.4, they come from the Standard Edition and the Empty Edition instead of Symfony's skeleton.
 
 * PHP: the oldest version that can run all the applications (8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33),
   from the official Docker images
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
 * Standard Edition: v3.4.47. Its dependencies include the 51 packages that `symfony/symfony` replaces
-* Empty Edition: v2.1.0, v4.4.1, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2
+* Empty Edition: v2.1.0, with the Dotenv component added
 * MicroFrameworkBundle: 0.5.2, 0.6.1, 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
 
 There are some differences between them:
 
-* Symfony 3.4 and 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
+* Symfony 4.4: the version 5.4 of the Dotenv and Runtime components was added, as Runtime didn't exist yet
+* Symfony 5.4 and lower: the route is in a YAML file, instead of the `#[Route]` attribute
   (or in a `@Route` annotation, with the Standard Edition)
-* Symfony 4.4: the version 5.4 of the Dotenv and Runtime components is used. They come with the Empty Edition,
-  and were added to the skeleton
-* Symfony 8.0 and 8.1: the Dotenv and Runtime components were added to the Empty Edition, with `public/index.php` from v8.2.2
-* Symfony 3.4: the Dotenv component was added to the Empty Edition
