@@ -50,15 +50,12 @@ between MicroFrameworkBundle and Symfony's skeleton:
 | 6.4     | 8.1 | 0.8    |    5 472 |                7 443 |       1.4x |
 | 5.4     | 8.0 | 0.7    |    5 194 |                6 203 |       1.2x |
 | 4.4     | 7.2 | 0.6    |    3 842 |                5 118 |       1.3x |
-| 3.4     | 7.1 | 0.5    | <sup>*</sup>2 270 |                7 139 |       3.1x |
-| 3.4     | 7.1 | 0.5    | <sup>**</sup>5 905 |                7 139 |       1.2x |
+| 3.4     | 7.1 | 0.5    | <sup>*</sup>2 270 | <sup>**</sup>7 139 |       3.1x |
 
-> **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
-> Symfony's skeleton replaced it in Symfony 4.0.
-> None of the applications with this version use the Runtime component, as it requires PHP 7.2.
+> **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
 >
-> <sup>**</sup>with the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition):
-> it was like Symfony's skeleton, before the skeleton existed. It's now deprecated.
+> * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which Symfony's skeleton replaced in Symfony 4.0
+> * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), now deprecated in favour of Symfony's skeleton
 
 These applications were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
 
@@ -75,11 +72,12 @@ Number of dependencies, for each version of Symfony:
 | 6.4     | 0.8    |       31 |                   28 |
 | 5.4     | 0.7    |       33 |                   29 |
 | 4.4     | 0.6    |       34 |                   30 |
-| 3.4     | 0.5    | <sup>*</sup>87 |                   19 |
+| 3.4     | 0.5    | <sup>*</sup>87 | <sup>**</sup>19 |
 
-> **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
-> Symfony's skeleton replaced it in Symfony 4.0.
-> None of the applications with this version use the Runtime component, as it requires PHP 7.2.
+> **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
+>
+> * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which Symfony's skeleton replaced in Symfony 4.0
+> * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), now deprecated in favour of Symfony's skeleton
 
 ## How to reproduce it
 
