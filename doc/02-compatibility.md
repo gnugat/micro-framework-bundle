@@ -55,22 +55,26 @@ as well as how to fix it.
 Services with the following interfaces, parent classes and attributes are
 automatically tagged, when `autoconfigure` is enabled:
 
-* console: `Command` and `#[AsCommand]` (including invokable commands, and methods)
+* console: `Command`, `#[AsCommand]` (including invokable commands, and methods),
+  `ValueResolverInterface` and `#[AsTargetedValueResolver]`
 * event dispatcher: `EventDispatcherInterface`, `EventSubscriberInterface` and `#[AsEventListener]`
 * HTTP kernel: `CacheClearerInterface`, `CacheWarmerInterface` and `DataCollectorInterface`
 * config: `ResourceCheckerInterface`
 * dependency injection: `EnvVarLoaderInterface`, `EnvVarProcessorInterface`, `ServiceLocator`,
   `ServiceSubscriberInterface` and `ResetInterface`
-* routing: `#[Route]` (it also makes the controller public) and `#[AsRouteLoader]`
+* logger: `LoggerAwareInterface`, when there's a logger
+* routing: `#[Route]` (it also makes the controller public), `#[AsRouteLoader]`
+  and `#[AsRoutingConditionService]`
 
-Bundles that rely on `FrameworkBundle` to tag anything else (e.g. message
-handlers, validators or normalizers) need these services to be tagged manually.
+Bundles that rely on `FrameworkBundle` to tag anything else (e.g. message handlers, validators or normalizers)
+need the [bundle of the component](#symfony-components), or these services to be tagged manually.
 
 ### Autowiring
 
 These services can be autowired, by using their type:
 
 * clock: `ClockInterface` (from the Clock component and PSR-20), when `symfony/clock` is installed
+  (and isn't a development dependency)
 * config: `FileLocator` (from the DependencyInjection component)
 * dependency injection: `ContainerBagInterface`, `ParameterBagInterface` and `ServicesResetterInterface`
 * event dispatcher: `EventDispatcherInterface` (from the Symfony Contracts and PSR-14),
@@ -104,34 +108,59 @@ Kernel to access its registered bundles.
 > **Note**: Commands with a direct dependency on `FrameworkBundle`'s console `Application`
 > are incompatible with `MicroFrameworkBundle`.
 
-### Missing Dependencies
+### Symfony components
 
 To follow the "add what you need" micro framework philosophy, `symfony/cache`
 isn't installed, although `FrameworkBundle` requires it.
 
-`FrameworkBundle` also has some configuration for many optional components.
-`MicroFrameworkBundle` doesn't have any for these ones, so their services have to
-be set up manually:
+Since Symfony 8.2, the components have their own bundle, with their configuration and services.
+To use one of them, for example the Lock component:
 
-* `symfony/asset` and `symfony/asset-mapper`
-* `symfony/form`
-* `symfony/html-sanitizer`
-* `symfony/http-client`
-* `symfony/lock` and `symfony/semaphore`
-* `symfony/mailer` and `symfony/mime`
-* `symfony/messenger`
-* `symfony/notifier`
-* `symfony/property-access` and `symfony/property-info`
-* `symfony/rate-limiter`
-* `symfony/scheduler`
-* `symfony/security-csrf`
-* `symfony/serializer`
-* `symfony/stopwatch`
-* `symfony/translation`
-* `symfony/uid`
-* `symfony/validator`
-* `symfony/web-link`
-* `symfony/workflow`
+1. install it: `composer require symfony/lock`
+2. add its bundle in `config/bundles.php`:
+
+```php
+<?php
+
+return [
+    Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
+    Symfony\Component\Lock\LockBundle::class => ['all' => true],
+];
+```
+
+3. if needed, configure it in `config/packages/lock.yaml`, without the `framework` key:
+
+```yaml
+lock: 'flock'
+```
+
+These bundles can be used with `MicroFrameworkBundle`:
+
+* `AssetBundle`, and `AssetMapperBundle` (it needs a logger, for example the one from `symfony/monolog-bundle`)
+* `CacheBundle`
+* `HtmlSanitizerBundle`
+* `HttpClientBundle`
+* `JsonPathBundle`, `JsonSchemaBundle` and `JsonStreamerBundle`
+* `KeyManagementBundle`
+* `LockBundle`, `SemaphoreBundle` and `RateLimiterBundle`
+* `MailerBundle`, `MimeBundle` and `NotifierBundle`
+* `MessengerBundle` and `SchedulerBundle`
+* `ObjectMapperBundle`
+* `ProcessBundle`
+* `PropertyAccessBundle`, `PropertyInfoBundle` and `TypeInfoBundle`
+* `SerializerBundle`
+* `TranslationBundle`
+* `UidBundle`
+* `ValidationBundle`
+* `WebLinkBundle`
+* `WebhookBundle` and `RemoteEventBundle`
+* `WorkflowBundle`
+
+> **Note**: `MicroFrameworkBundle` is built on `ServicesBundle`, `ConsoleBundle` and `RouterBundle`:
+> there's no need to add these ones.
+
+The components without a bundle have to be set up manually, for example `symfony/form`,
+`symfony/security-csrf` and `symfony/stopwatch`.
 
 ## Conclusion
 

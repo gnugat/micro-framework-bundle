@@ -59,7 +59,12 @@ controllers:
     resource: routing.controllers
 ```
 
-> **Note**: Another directory can be used by setting the `router.resource` parameter.
+> **Note**: To load the routes from somewhere else, set `resource` in the
+> [`router` configuration](20-incompatibility.md#framework-configuration).
+
+When debugging, Symfony writes two files to help with the autocompletion of the configuration:
+`config/reference.php` (for PHP files) and `config/schema.json` (for YAML and JSON files).
+They can be added to `.gitignore`.
 
 ## Kernel
 
@@ -214,16 +219,12 @@ $application->run($input);
 
 ### Commands
 
-The commands from Dotenv aren't registered by `MicroFrameworkBundle`,
-they can be added in `config/services.yaml`:
+`bin/console debug:dotenv` lists the `.env` files, and their variables.
+
+The other command from Dotenv can be added in `config/services.yaml`:
 
 ```yaml
 services:
-    # `bin/console debug:dotenv`: lists the `.env` files, and their variables
-    Symfony\Component\Dotenv\Command\DebugCommand:
-        arguments: ['%kernel.environment%', '%kernel.project_dir%']
-        autoconfigure: true
-
     # `bin/console dotenv:dump prod`: same as `composer dump-env prod`, without Symfony Flex
     Symfony\Component\Dotenv\Command\DotenvDumpCommand:
         arguments: ['%kernel.project_dir%']
@@ -240,7 +241,7 @@ DEFAULT_URI=https://example.com
 ```
 
 > **Note**: `symfony/skeleton` already has this variable in `.env`. To use something else,
-> set the `router.request_context.base_url` parameter.
+> set `default_uri` in the [`router` configuration](20-incompatibility.md#framework-configuration).
 
 ## First controller
 

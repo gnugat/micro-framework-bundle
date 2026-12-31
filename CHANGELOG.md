@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 0.12.4: Symfony's component bundles
+
+* built on the bundles from Symfony's components: `ServicesBundle`, `ConsoleBundle` and `RouterBundle`
+* fixed the compile error when using the other ones (e.g. `CacheBundle`, `HttpClientBundle`, `LockBundle`)
+* added the `router` configuration key (e.g. `default_uri`, `strict_requirements`, `utf8`).
+  The `router.resource` and `router.resource_type` parameters can still be used
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the exception when generating a URL with a parameter that doesn't match the requirements of the route:
+  it's now only thrown when debugging
+* fixed `#[AsRoutingConditionService]`: the services with this attribute can be used in the conditions of routes
+* changed the names of the routes without one, they're now the same as with FrameworkBundle
+  (e.g. `app_article_show` instead of `app_controller_articlecontroller_show`)
+* added support for services as method arguments of commands
+* added the `debug:dotenv` command, and autoconfiguration for `LoggerAwareInterface`
+* cache clearers and warmers now follow the priority of their tag
+* `ClockInterface` can only be autowired when `symfony/clock` isn't a development dependency
+
 ## 0.12.3: error pages
 
 * added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
