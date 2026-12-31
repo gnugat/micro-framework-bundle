@@ -40,9 +40,10 @@ git checkout .gitignore config/preload.php config/services.yaml public/index.php
 
 > **Note**: Older applications might not have Symfony Flex, here's [what to do without it](#without-symfony-flex).
 
-Next, delete `config/packages/routing.yaml` (or only remove `default_uri` from it, if you've added other options).
-It's an optimisation: with `default_uri`, the `DEFAULT_URI` environment variable is read on each request,
-but `MicroFrameworkBundle` only needs it in commands.
+Next, delete `config/packages/routing.yaml`. It's an optimisation: with this file, the `DEFAULT_URI`
+environment variable is read on each request, but `MicroFrameworkBundle` only needs it in commands.
+
+> **Note**: In existing applications, this file might have other options. If so, only remove `default_uri` from it.
 
 The `framework` configuration key isn't available anymore. If your application uses it, remove it from
 `config/services.yaml` and from the files in `config/packages/`:
