@@ -2,14 +2,16 @@
 
 ## Cache
 
-When deploying, set the `APP_ENV=prod` and `APP_DEBUG=0` environment variables, then create the cache:
+When deploying, set the `APP_ENV=prod` and `APP_DEBUG=0` environment variables. Then compile
+the `.env` files, so they aren't parsed on each request, and create the cache:
 
 ```console
+composer dump-env prod
 bin/console cache:clear
 bin/console cache:warmup
 ```
 
-To run them with each `composer install`, add them to `composer.json`
+To create the cache with each `composer install`, add its commands to `composer.json`
 (Symfony Flex removes `cache:clear` from it along with `FrameworkBundle`):
 
 ```json

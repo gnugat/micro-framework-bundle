@@ -126,24 +126,6 @@ If any step fails, then check:
 * if there's any `framework` configuration left
 * if one of your bundles needs `FrameworkBundle` (see [Compatibility](02-compatibility.md))
 
-## Environment variables
-
-Projects created with `symfony/skeleton` can use environment variables and `.env` files, as described in
-[Symfony's documentation](https://symfony.com/doc/current/configuration.html#configuration-based-on-environment-variables).
-
-When deploying, compile the `.env` files so they aren't parsed on each request:
-
-```console
-composer dump-env prod
-```
-
-The URLs generated in commands start with the `DEFAULT_URI` variable,
-which is `http://localhost` in the `.env` file of `symfony/skeleton`:
-
-```
-DEFAULT_URI=https://example.com
-```
-
 ## Without Symfony Flex
 
 In `config/bundles.php`, replace:

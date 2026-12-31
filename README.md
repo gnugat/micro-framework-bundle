@@ -29,7 +29,7 @@ services:
 
 That's it: the routes are loaded from the `#[Route]` attribute of your controllers.
 
-See [Installation](doc/01-installation.md) for the other steps (kernel, console, environment variables, etc).
+See [Installation](doc/01-installation.md) for the other steps (kernel, console, etc).
 
 ## Features
 
