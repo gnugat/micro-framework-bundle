@@ -6,3 +6,66 @@ services:
         tags:
             - { name: kernel.event_listener, event: console.error, method: onConsoleError, priority: -128 }
             - { name: monolog.logger, channel: console }
+
+    console.argument_resolver:
+        class: 'Symfony\Component\Console\ArgumentResolver\ArgumentResolver'
+        public: true
+        arguments: # Replaced by ConsoleArgumentValueResolverPass
+            - []
+            - ~
+
+    console.argument_resolver.backed_enum:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\BackedEnumValueResolver'
+        tags:
+            - console.argument_value_resolver: { priority: 100, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\BackedEnumValueResolver' }
+
+    console.argument_resolver.uid:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\UidValueResolver'
+        tags:
+            - console.argument_value_resolver: { priority: 100, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\UidValueResolver' }
+
+    console.argument_resolver.input_file:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\InputFileValueResolver'
+        tags:
+            - console.argument_value_resolver: { priority: 100, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\InputFileValueResolver' }
+
+    console.argument_resolver.builtin_type:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\BuiltinTypeValueResolver'
+        tags:
+            - console.argument_value_resolver: { priority: 100, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\BuiltinTypeValueResolver' }
+
+    console.argument_resolver.datetime:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\DateTimeValueResolver'
+        arguments:
+            - '@?clock'
+        tags:
+            - console.argument_value_resolver: { priority: 100, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\DateTimeValueResolver' }
+
+    console.argument_resolver.map_input:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\MapInputValueResolver'
+        arguments:
+            - '@console.argument_resolver.builtin_type'
+            - '@console.argument_resolver.backed_enum'
+            - '@console.argument_resolver.datetime'
+            - '@?validator'
+            - '@console.argument_resolver.input_file'
+            - '@console.argument_resolver.uid'
+        tags:
+            - console.argument_value_resolver: { priority: 100, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\MapInputValueResolver' }
+
+    console.argument_resolver.service:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\ServiceValueResolver'
+        arguments:
+            - ~ # Replaced by RegisterCommandArgumentLocatorsPass
+        tags:
+            - console.argument_value_resolver: { priority: -50, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\ServiceValueResolver' }
+
+    console.argument_resolver.default:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\DefaultValueResolver'
+        tags:
+            - console.argument_value_resolver: { priority: -100, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\DefaultValueResolver' }
+
+    console.argument_resolver.variadic:
+        class: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\VariadicValueResolver'
+        tags:
+            - console.argument_value_resolver: { priority: -150, name: 'Symfony\Component\Console\ArgumentResolver\ValueResolver\VariadicValueResolver' }

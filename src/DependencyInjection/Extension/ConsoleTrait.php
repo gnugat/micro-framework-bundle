@@ -21,7 +21,8 @@ trait ConsoleTrait
     private function loadConsole(array $configs, ContainerBuilder $container): void
     {
         $container->registerForAutoconfiguration(Command::class)
-            ->addTag('console.command');
+            ->addTag('console.command')
+            ->addTag('console.command.service_arguments');
 
         // Commands that don't extend `Command`: invokable ones and methods
         $container->registerAttributeForAutoconfiguration(AsCommand::class, static function (ChildDefinition $definition, AsCommand $attribute, \ReflectionClass|\ReflectionMethod $reflector): void {
@@ -38,6 +39,7 @@ trait ConsoleTrait
                 $tagAttributes['method'] = $reflector->getName();
             }
             $definition->addTag('console.command', $tagAttributes);
+            $definition->addTag('console.command.service_arguments');
         });
     }
 }

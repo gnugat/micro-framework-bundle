@@ -18,6 +18,9 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControlle
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RoutingResolverCompilerPass;
 use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\DependencyInjection\AddConsoleCommandPass;
+use Symfony\Component\Console\DependencyInjection\ConsoleArgumentValueResolverPass;
+use Symfony\Component\Console\DependencyInjection\RegisterCommandArgumentLocatorsPass;
+use Symfony\Component\Console\DependencyInjection\RemoveEmptyCommandArgumentLocatorsPass;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\Compiler\ResettableServicePass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -50,6 +53,10 @@ class GnugatMicroFrameworkBundle extends Bundle
             new RegisterListenersPass(),
             PassConfig::TYPE_BEFORE_REMOVING,
         );
+        // Allows commands to have services as method arguments
+        $container->addCompilerPass(new RegisterCommandArgumentLocatorsPass());
+        $container->addCompilerPass(new RemoveEmptyCommandArgumentLocatorsPass(), PassConfig::TYPE_BEFORE_REMOVING);
+        $container->addCompilerPass(new ConsoleArgumentValueResolverPass());
         $container->addCompilerPass(
             new AddConsoleCommandPass(),
             PassConfig::TYPE_BEFORE_REMOVING,
