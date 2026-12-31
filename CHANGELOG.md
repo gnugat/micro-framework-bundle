@@ -13,6 +13,8 @@ These come from 0.12, for the applications that use Symfony 8.1:
   Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
 * added logs for the errors from commands
 * added support for services as method arguments of commands
+* fixed `#[IsGranted]` and `#[IsCsrfTokenValid]` from SecurityBundle, which were ignored when PHP had already loaded the class
+  of FrameworkBundle's listener of controller attributes: these controllers could then be accessed by everyone
 
 ## 0.11.2: benchmark evolution
 

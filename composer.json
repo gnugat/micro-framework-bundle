@@ -37,6 +37,7 @@
         "phpunit/phpunit": "^13.0",
         "symfony/monolog-bridge": "^8.1",
         "symfony/monolog-bundle": "^4.0",
+        "symfony/security-bundle": "~8.1.0",
         "symfony/yaml": "^8.1"
     }
 }

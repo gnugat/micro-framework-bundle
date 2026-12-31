@@ -16,6 +16,7 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheWarmerComp
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControllersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RoutingResolverCompilerPass;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\SecurityListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\Service\LazyLogger;
 use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\DependencyInjection\AddConsoleCommandPass;
@@ -63,6 +64,8 @@ class GnugatMicroFrameworkBundle extends Bundle
         // After the passes that can still add `kernel.reset` tags
         $container->addCompilerPass(new ResettableServicePass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -32);
         $container->addCompilerPass(new RoutingResolverCompilerPass());
+        // After SecurityBundle's `RegisterCsrfFeaturesPass`
+        $container->addCompilerPass(new SecurityListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -16);
         // Before MonologBundle's `LoggerChannelPass`
         $container->addCompilerPass(new ErrorListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 16);
         // Allows listeners to use the class of the event (e.g. `ResponseEvent`) as well as its name (e.g. `kernel.response`)
