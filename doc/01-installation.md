@@ -9,8 +9,20 @@ symfony new my_project_directory --version="8.2.*"
 cd my_project_directory
 ```
 
-> **Note**: Without the Symfony CLI, use `composer create-project symfony/skeleton:"8.2.*" my_project_directory`,
-> then commit the files with git (`symfony new` already does it).
+<details markdown="1">
+<summary>Without the Symfony CLI</summary>
+
+Use Composer, then commit the files (`symfony new` already does it):
+
+```console
+composer create-project symfony/skeleton:"8.2.*" my_project_directory
+cd my_project_directory
+git init
+git add .
+git commit -m "Created project"
+```
+
+</details>
 
 ## Dependencies
 
