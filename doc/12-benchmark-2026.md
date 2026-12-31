@@ -54,11 +54,8 @@ between MicroFrameworkBundle and Symfony's skeleton:
 | 4.4     | 7.2 | 0.6    |    3 842 |         4 082 |                5 118 |       1.3x |
 | 3.4     | 7.1 | 0.5    | 2 270 \* |         5 905 |                7 139 |       3.1x |
 
-\* With Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard):
-Symfony's skeleton replaced it in Symfony 4.0.
-
-> **Note**: the version of PHP changes too, it's the oldest one that can run the three applications.
-> For example with PHP 8.4, the skeleton with Symfony 4.4 answers 64% more requests per second than with PHP 7.2.
+> **Note**: \* with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
+> Symfony's skeleton replaced it in Symfony 4.0.
 
 All the applications use the Runtime component, except for the ones with Symfony 3.4, as the component requires PHP 7.2.
 
@@ -79,7 +76,7 @@ Number of dependencies, for each version of Symfony:
 | 4.4     | 0.6    |       34 |            34 |                   30 |
 | 3.4     | 0.5    |    87 \* |            23 |                   19 |
 
-\* The Standard Edition, with the 51 packages that `symfony/symfony` replaces.
+> **Note**: \* with Symfony 3.4, it's the Standard Edition, with the 51 packages that `symfony/symfony` replaces.
 
 ## How to reproduce it
 
@@ -178,7 +175,8 @@ Then use the same controller without `AbstractController`, and the same commands
 These tables compare the same applications with previous versions of Symfony.
 They were created as above, except for the ones with MicroFrameworkBundle, which come from the Empty Edition.
 
-* PHP: 8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33, from the official Docker images
+* PHP: the oldest version that can run the three applications (8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33),
+  from the official Docker images
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
 * Standard Edition: v3.4.47
 * Empty Edition: v2.1.0, v4.4.1, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2
