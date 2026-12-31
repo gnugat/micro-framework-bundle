@@ -13,7 +13,7 @@ composer require --no-scripts gnugat/micro-framework-bundle:^0.12
 ```
 
 Symfony Flex updates `config/bundles.php`
-([here's what to do without it](doc/01-installation.md#dependencies)).
+([here's what to do without it](doc/01-installation.md#without-symfony-flex)).
 
 Then set up autowiring / autoconfigure in `config/services.yaml`:
 

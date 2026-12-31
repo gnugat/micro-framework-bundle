@@ -35,18 +35,15 @@ composer remove --no-scripts symfony/framework-bundle
 composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
-When removing `FrameworkBundle`, Symfony Flex also deletes the files that came with it, even if they've been changed.
+With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) updates `config/bundles.php`,
+and deletes the files that came with `FrameworkBundle`, even if they've been changed.
 Get back the ones that are still needed:
 
 ```console
 git checkout .gitignore config/preload.php config/services.yaml public/index.php src/Kernel.php
 ```
 
-Symfony Flex, which is in `symfony/skeleton`, updates `config/bundles.php`.
-If your application doesn't have it, then replace:
-
-* `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
-* with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
+> **Note**: Older applications might not have Symfony Flex, here's [what to do without it](#without-symfony-flex).
 
 ## Configuration
 
@@ -165,60 +162,26 @@ which is `http://localhost` in the `.env` file of `symfony/skeleton`:
 DEFAULT_URI=https://example.com
 ```
 
-## Without Symfony Flex and Runtime
+## Without Symfony Flex
 
-In older applications, install Dotenv to use `.env` files:
+In `config/bundles.php`, replace:
+
+* `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
+* with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
+
+To use `.env` files, install the Dotenv component, and the Runtime one which loads them:
 
 ```console
-composer require symfony/dotenv
+composer require symfony/dotenv symfony/runtime
 ```
 
-Then load the `.env` file in the front controller, before creating the kernel:
+Then create `.env`, and copy these files from the Symfony Empty Edition, which doesn't use Symfony Flex either:
 
-```php
-<?php
+* [`public/index.php`](https://github.com/gnugat/symfony-empty-edition/blob/main/public/index.php)
+* [`bin/console`](https://github.com/gnugat/symfony-empty-edition/blob/main/bin/console)
+  (with the [change for `MicroFrameworkBundle`](#console))
 
-use App\Kernel;
-use Symfony\Component\Dotenv\Dotenv;
-use Symfony\Component\HttpFoundation\Request;
-
-require_once __DIR__.'/../vendor/autoload.php';
-
-(new Dotenv())->bootEnv(__DIR__.'/../.env');
-
-$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
-$request = Request::createFromGlobals();
-$response = $kernel->handle($request);
-$response->send();
-$kernel->terminate($request, $response);
-```
-
-And in `bin/console`, after applying the `--env` and `--no-debug` options:
-
-```php
-#!/usr/bin/env php
-<?php
-
-use App\Kernel;
-use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;
-use Symfony\Component\Console\Input\ArgvInput;
-use Symfony\Component\Dotenv\Dotenv;
-
-require_once __DIR__.'/../vendor/autoload.php';
-
-$input = new ArgvInput();
-if (null !== $env = $input->getParameterOption(['--env', '-e'], null, true)) {
-    $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = $env;
-}
-if ($input->hasParameterOption('--no-debug', true)) {
-    $_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = '0';
-}
-(new Dotenv())->bootEnv(__DIR__.'/../.env');
-
-$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
-$application = new Application($kernel);
-$application->run($input);
-```
+In both, replace `App\AppKernel` with the class of your kernel.
 
 To compile the `.env` files, add this command in `config/services.yaml`, then run `bin/console dotenv:dump prod`:
 

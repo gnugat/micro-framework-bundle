@@ -109,8 +109,25 @@ There are some differences with the older versions:
 * Symfony 3.4 and 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
 * Symfony 4.4: the Empty Edition uses the version 5.4 of the Dotenv and Runtime components
 
-To not use Runtime, `public/index.php` creates the kernel itself, as explained in
-[installation](01-installation.md#without-symfony-flex-and-runtime).
+To not use Runtime, `public/index.php` loads the `.env` files and creates the kernel itself:
+
+```php
+<?php
+
+use App\Kernel;
+use Symfony\Component\Dotenv\Dotenv;
+use Symfony\Component\HttpFoundation\Request;
+
+require_once __DIR__.'/../vendor/autoload.php';
+
+(new Dotenv())->bootEnv(__DIR__.'/../.env');
+
+$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
+$request = Request::createFromGlobals();
+$response = $kernel->handle($request);
+$response->send();
+$kernel->terminate($request, $response);
+```
 
 ## Measuring
 
