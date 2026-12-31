@@ -8,6 +8,9 @@
       (or set `resource: '%kernel.project_dir%/config/routings/'` and `type: directory` in the `router` configuration)
     * if there's no `config/routes.yaml`, the routes of the controllers are loaded too
     * delete `config/routes/framework.yaml` if there's one, as it needs `FrameworkBundle`
+* **BREAKING**: built `KernelApplication` on the `Application` from the Console component:
+    * commands from `Bundle::registerCommands()` (deprecated in Symfony 8.1) aren't loaded anymore, use `#[AsCommand]`
+    * when a command can't be created, the console stops with its error, instead of displaying it as a warning
 * built on the bundles from Symfony's components: `ServicesBundle`, `ConsoleBundle` and `RouterBundle`
 * fixed the compile error when using the other ones (e.g. `CacheBundle`, `HttpClientBundle`, `LockBundle`)
 * added the `router` configuration key (e.g. `default_uri`, `strict_requirements`, `utf8`).

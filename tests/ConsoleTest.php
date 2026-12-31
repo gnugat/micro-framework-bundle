@@ -19,7 +19,6 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use Symfony\Component\Filesystem\Filesystem;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
-use tests\Gnugat\MicroFrameworkBundle\App\BrokenAppKernel;
 use tests\Gnugat\MicroFrameworkBundle\App\CacheWarmer\RecordDirectoriesCacheWarmer;
 use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
@@ -169,19 +168,32 @@ class ConsoleTest extends TestCase
     }
 
     #[Test]
-    public function it_displays_the_errors_of_commands_that_could_not_be_registered(): void
+    public function it_displays_the_environment(): void
     {
-        $application = new KernelApplication(new BrokenAppKernel('broken', false));
-        $application->setAutoExit(false);
-        $app = new ApplicationTester($application);
+        $statusCode = $this->app->run(['list']);
 
-        $statusCode = $app->run(['list'], ['capture_stderr_separately' => true]);
+        self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
+        self::assertStringContainsString('(env: test, debug: false)', $this->app->getDisplay());
+    }
 
-        self::assertSame(Command::SUCCESS, $statusCode, $app->getErrorOutput());
-        self::assertStringContainsString('cache:warmup', $app->getDisplay());
-        self::assertStringContainsString('Some commands could not be registered', $app->getErrorOutput());
-        self::assertStringContainsString('Broken bundle commands', $app->getErrorOutput());
-        self::assertStringContainsString('Broken command service', $app->getErrorOutput());
+    #[Test]
+    public function it_displays_the_errors_from_the_configuration(): void
+    {
+        $filesystem = new Filesystem();
+        $projectDir = sys_get_temp_dir().'/'.uniqid('micro-framework-bundle-', true);
+        $filesystem->dumpFile("{$projectDir}/config/services.yaml", "services: [\n");
+
+        try {
+            $application = new KernelApplication(new TemporaryAppKernel($projectDir, false));
+            $application->setAutoExit(false);
+            $app = new ApplicationTester($application);
+            $statusCode = $app->run(['list']);
+        } finally {
+            $filesystem->remove($projectDir);
+        }
+
+        self::assertSame(Command::FAILURE, $statusCode, $app->getDisplay());
+        self::assertStringContainsString('services.yaml', $app->getDisplay());
     }
 
     #[Test]
