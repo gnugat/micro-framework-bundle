@@ -89,9 +89,9 @@ Out of the commands that `FrameworkBundle` provides, only these ones are availab
 * `cache:warmup`
 * `debug:dotenv`
 
-## First controller
+## Try it
 
-Here's a controller to try it all, `src/Controller/HelloController.php`:
+Create a first controller, `src/Controller/HelloController.php`:
 
 ```php
 <?php
@@ -112,7 +112,7 @@ class HelloController
 }
 ```
 
-## Try it
+Then:
 
 1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
    (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
