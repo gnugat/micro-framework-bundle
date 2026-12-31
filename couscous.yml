@@ -42,10 +42,6 @@ menu:
             text: Installation
             relativeUrl: doc/01-installation.html
 
-        compatibility:
-            text: Compatibility
-            relativeUrl: doc/02-compatibility.html
-
         production:
             text: Production
             relativeUrl: doc/04-production.html
@@ -53,6 +49,10 @@ menu:
         benchmark:
             text: Benchmark
             relativeUrl: doc/12-benchmark-2026.html
+
+        compatibility:
+            text: Compatibility
+            relativeUrl: doc/02-compatibility.html
 
         incompatibility:
             text: Incompatibility

@@ -33,7 +33,6 @@ See [Installation](doc/01-installation.md) for the other steps (kernel, console,
 
 ## Features
 
-* compatible with most third party bundles (see [Compatibility](doc/02-compatibility.md))
 * micro framework spirit, including:
     * "add what you need" philosophy
     * few dependencies
@@ -42,6 +41,7 @@ See [Installation](doc/01-installation.md) for the other steps (kernel, console,
 * supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
 * supports routing attributes (including `#[Route]`, `#[AsRouteLoader]` and `#[AsRoutingConditionService]`)
 * runs on FrankenPHP, including its worker mode (see [Production](doc/04-production.md))
+* compatible with most third party bundles (see [Compatibility](doc/02-compatibility.md))
 * there are however some intentional incompatibilities (see [Incompatibility](doc/20-incompatibility.md))
 
 ## Want to know more?
