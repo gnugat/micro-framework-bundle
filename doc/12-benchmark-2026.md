@@ -1,10 +1,9 @@
 # Benchmark
 
-This page compares four "Hello World" applications:
+This page compares three "Hello World" applications:
 
 * flat PHP, as a point of reference
 * [Symfony's skeleton](https://github.com/symfony/skeleton), with FrameworkBundle
-* the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), also with FrameworkBundle
 * Symfony's skeleton, with MicroFrameworkBundle
 
 Requests per second with Symfony 8.2:
@@ -13,7 +12,6 @@ Requests per second with Symfony 8.2:
 |----------------------|-------------:|-------------:|----------------:|
 | Flat PHP             |            0 |       55 069 |          50 524 |
 | Symfony's skeleton   |           32 |        5 645 |             113 |
-| Empty Edition        |           32 |        5 807 |             117 |
 | MicroFrameworkBundle |           29 |        7 826 |             157 |
 
 With MicroFrameworkBundle, the application answers 1.4 times more requests per second
@@ -28,12 +26,12 @@ than Symfony's skeleton, with and without OPcache.
 
 Requests per second with OPcache and Symfony 8.2, after changing some settings:
 
-| Settings                     | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
-|------------------------------|---------:|--------------:|---------------------:|-----------:|
-| As installed                 |    5 645 |         5 807 |                7 826 |       1.4x |
-| No error handler             |    6 223 |         6 512 |                8 758 |       1.4x |
-| Preloading                   |    7 360 |         7 741 |                9 776 |       1.3x |
-| Preloading, no error handler |    8 406 |         8 734 |               11 237 |       1.3x |
+| Settings                     | Skeleton | MicroFrameworkBundle | Difference |
+|------------------------------|---------:|---------------------:|-----------:|
+| As installed                 |    5 645 |                7 826 |       1.4x |
+| No error handler             |    6 223 |                8 758 |       1.4x |
+| Preloading                   |    7 360 |                9 776 |       1.3x |
+| Preloading, no error handler |    8 406 |               11 237 |       1.3x |
 
 See Symfony's documentation for how to enable [preloading](https://symfony.com/doc/current/performance.html#use-the-opcache-class-preloading),
 and [Production](04-production.md#error-handler) for how to disable the error handler.
@@ -43,20 +41,24 @@ and [Production](04-production.md#error-handler) for how to disable the error ha
 Requests per second with OPcache, for each version of Symfony. The last column is the difference
 between MicroFrameworkBundle and Symfony's skeleton:
 
-| Symfony | PHP | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle | Difference |
-|---------|-----|--------|---------:|--------------:|---------------------:|-----------:|
-| 8.2     | 8.4 | 0.12   |    5 463 |         5 723 |                7 604 |       1.4x |
-| 8.1     | 8.4 | 0.11   |    4 630 |         4 836 |                7 134 |       1.5x |
-| 8.0     | 8.4 | 0.10   |    5 251 |         5 482 |                7 882 |       1.5x |
-| 7.4     | 8.2 | 0.9    |    4 860 |         5 032 |                7 536 |       1.6x |
-| 6.4     | 8.1 | 0.8    |    5 472 |         5 527 |                7 443 |       1.4x |
-| 5.4     | 8.0 | 0.7    |    5 194 |         5 294 |                6 203 |       1.2x |
-| 4.4     | 7.2 | 0.6    |    3 842 |         4 082 |                5 118 |       1.3x |
-| 3.4     | 7.1 | 0.5    | <sup>*</sup>2 270 |         5 905 |                7 139 |       3.1x |
+| Symfony | PHP | Bundle | Skeleton | MicroFrameworkBundle | Difference |
+|---------|-----|--------|---------:|---------------------:|-----------:|
+| 8.2     | 8.4 | 0.12   |    5 463 |                7 604 |       1.4x |
+| 8.1     | 8.4 | 0.11   |    4 630 |                7 134 |       1.5x |
+| 8.0     | 8.4 | 0.10   |    5 251 |                7 882 |       1.5x |
+| 7.4     | 8.2 | 0.9    |    4 860 |                7 536 |       1.6x |
+| 6.4     | 8.1 | 0.8    |    5 472 |                7 443 |       1.4x |
+| 5.4     | 8.0 | 0.7    |    5 194 |                6 203 |       1.2x |
+| 4.4     | 7.2 | 0.6    |    3 842 |                5 118 |       1.3x |
+| 3.4     | 7.1 | 0.5    | <sup>*</sup>2 270 |                7 139 |       3.1x |
+| 3.4     | 7.1 | 0.5    | <sup>**</sup>5 905 |                7 139 |       1.2x |
 
 > **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
 > Symfony's skeleton replaced it in Symfony 4.0.
-> None of the applications in this row use the Runtime component, as it requires PHP 7.2.
+> None of the applications with this version use the Runtime component, as it requires PHP 7.2.
+>
+> <sup>**</sup>with the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition):
+> it was like Symfony's skeleton, before the skeleton existed. It's now deprecated.
 
 These applications were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
 
@@ -64,20 +66,20 @@ These applications were measured separately, so the numbers for Symfony 8.2 are 
 
 Number of dependencies, for each version of Symfony:
 
-| Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle |
-|---------|--------|---------:|--------------:|---------------------:|
-| 8.2     | 0.12   |       32 |            32 |                   29 |
-| 8.1     | 0.11   |       32 |            32 |                   29 |
-| 8.0     | 0.10   |       31 |            31 |                   28 |
-| 7.4     | 0.9    |       32 |            32 |                   29 |
-| 6.4     | 0.8    |       31 |            31 |                   28 |
-| 5.4     | 0.7    |       33 |            33 |                   29 |
-| 4.4     | 0.6    |       34 |            34 |                   30 |
-| 3.4     | 0.5    | <sup>*</sup>87 |            23 |                   19 |
+| Symfony | Bundle | Skeleton | MicroFrameworkBundle |
+|---------|--------|---------:|---------------------:|
+| 8.2     | 0.12   |       32 |                   29 |
+| 8.1     | 0.11   |       32 |                   29 |
+| 8.0     | 0.10   |       31 |                   28 |
+| 7.4     | 0.9    |       32 |                   29 |
+| 6.4     | 0.8    |       31 |                   28 |
+| 5.4     | 0.7    |       33 |                   29 |
+| 4.4     | 0.6    |       34 |                   30 |
+| 3.4     | 0.5    | <sup>*</sup>87 |                   19 |
 
 > **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
 > Symfony's skeleton replaced it in Symfony 4.0.
-> None of the applications in this row use the Runtime component, as it requires PHP 7.2.
+> None of the applications with this version use the Runtime component, as it requires PHP 7.2.
 
 ## How to reproduce it
 
@@ -150,21 +152,6 @@ composer dump-env prod
 bin/console cache:clear
 ```
 
-### Empty Edition
-
-```console
-composer create-project --no-install gnugat/symfony-empty-edition:8.2.2 empty
-cd empty
-```
-
-With the same controller, but without `AbstractController`. Then:
-
-```console
-composer update -o --no-dev
-bin/console dotenv:dump prod
-bin/console cache:clear -e prod --no-debug
-```
-
 ### MicroFrameworkBundle
 
 From Symfony's skeleton, follow the [Installation](01-installation.md) page.
@@ -174,9 +161,10 @@ Then use the same controller without `AbstractController`, and the same commands
 ### Evolution and Dependencies tables
 
 These tables compare the same applications with previous versions of Symfony.
-They were created as above, except for the ones with MicroFrameworkBundle, which come from the Empty Edition.
+They were created as above, except for the ones with MicroFrameworkBundle, which come from
+the [Empty Edition](https://github.com/gnugat/symfony-empty-edition).
 
-* PHP: the oldest version that can run the three applications (8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33),
+* PHP: the oldest version that can run all the applications (8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33),
   from the official Docker images
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
 * Standard Edition: v3.4.47. Its dependencies include the 51 packages that `symfony/symfony` replaces
