@@ -50,7 +50,8 @@ rm config/packages/routing.yaml
 * The `framework` configuration key isn't available anymore: remove it from `config/services.yaml`
   and from the files in `config/packages/` ([here's what can be configured](20-incompatibility.md#framework-configuration))
 * If `config/packages/routing.yaml` has other options, only remove `default_uri` from it
-* Older applications might not have Symfony Flex, here's [what to do without it](#without-symfony-flex)
+* Older applications might not have the Runtime component: [add it](#without-the-runtime-component)
+* They might not have Symfony Flex either, here's [what to do without it](#without-symfony-flex)
 
 </details>
 
@@ -132,6 +133,49 @@ If any step fails, then check:
 * if there's any `framework` configuration left
 * if one of your bundles needs `FrameworkBundle` (see [Compatibility](02-compatibility.md))
 
+## Without the Runtime component
+
+Symfony's skeleton comes with the Runtime component, which loads the `.env` files and handles the request.
+To add it to an older application:
+
+```console
+composer require symfony/dotenv symfony/runtime
+```
+
+Then create `.env` if there isn't one, with `APP_ENV=dev`.
+
+Next, replace `public/index.php` with:
+
+```php
+<?php
+
+use App\Kernel;
+
+require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
+
+return static function (array $context) {
+    return new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
+};
+```
+
+And `bin/console` with:
+
+```php
+#!/usr/bin/env php
+<?php
+
+use App\Kernel;
+use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;
+
+require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
+
+return static function (array $context) {
+    $kernel = new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
+
+    return new Application($kernel);
+};
+```
+
 ## Without Symfony Flex
 
 In `config/bundles.php`, replace:
@@ -140,20 +184,6 @@ In `config/bundles.php`, replace:
 * with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
 
 Delete `config/routes/framework.yaml` if there's one, as it needs `FrameworkBundle`.
-
-To use `.env` files, install the Dotenv component, and the Runtime one which loads them:
-
-```console
-composer require symfony/dotenv symfony/runtime
-```
-
-Then create `.env`, and copy these files from the Symfony Empty Edition, which doesn't use Symfony Flex either:
-
-* [`public/index.php`](https://github.com/gnugat/symfony-empty-edition/blob/main/public/index.php)
-* [`bin/console`](https://github.com/gnugat/symfony-empty-edition/blob/main/bin/console)
-  (with the same change of the `Application` class as above)
-
-In both, replace `App\AppKernel` with the class of your kernel.
 
 To compile the `.env` files, add this command in `config/services.yaml`, then run `bin/console dotenv:dump prod`:
 
