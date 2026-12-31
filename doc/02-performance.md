@@ -322,8 +322,8 @@ return new JsonResponse($this->posts->findLatest(20));
 
 ## Error handler
 
-In classic mode, the Runtime component registers Symfony's error handler on each request, which takes about 20 µs.
-Without it, a page that lists 20 posts answered 7% more requests, and a "Hello World" 9% more.
+In classic mode, the Runtime component registers Symfony's error handler on each request, which takes about 16 µs.
+Without it, a page that lists 20 posts answered 9% more requests, and a "Hello World" 12% more.
 
 To disable it, start the production server with this environment variable:
 
