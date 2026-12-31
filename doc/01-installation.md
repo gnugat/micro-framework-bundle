@@ -40,9 +40,7 @@ git checkout .gitignore config/preload.php config/services.yaml public/index.php
 
 > **Note**: Older applications might not have Symfony Flex, here's [what to do without it](#without-symfony-flex).
 
-## Configuration
-
-Delete `config/packages/routing.yaml` (or only remove `default_uri` from it, if you've added other options).
+Next, delete `config/packages/routing.yaml` (or only remove `default_uri` from it, if you've added other options).
 It's an optimisation: with `default_uri`, the `DEFAULT_URI` environment variable is read on each request,
 but `MicroFrameworkBundle` only needs it in commands.
 
@@ -52,16 +50,6 @@ The `framework` configuration key isn't available anymore. If your application u
 
 > **Note**: Oh noes, two new config files have appeared: `config/reference.php` and `config/schema.json`!
 > Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
-
-## Routes
-
-The routes are loaded from the same files as with `FrameworkBundle`: `config/routes.yaml` and `config/routes/`.
-
-In a new project, `config/routes.yaml` loads them from the `#[Route]` attribute of the controllers,
-which are automatically public. Without this file, they're also loaded from there.
-
-> **Note**: To load the routes from somewhere else, set `resource` in the
-> [`router` configuration](20-incompatibility.md#framework-configuration).
 
 ## Kernel
 
