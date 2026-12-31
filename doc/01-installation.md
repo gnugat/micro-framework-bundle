@@ -75,8 +75,6 @@ class Kernel extends BaseKernel
 }
 ```
 
-Symfony's `Kernel` already loads `config/bundles.php`, `config/packages/` and `config/services.yaml`.
-
 > **Note**: `getProjectDir()` is optional, it's an optimisation:
 > without it, Symfony looks for `composer.json` on each request.
 
