@@ -28,6 +28,8 @@ scripts:
         - cat doc/website.css >> .couscous/generated/css/main.css
         # The template's highlight.js displays PHP attributes as comments
         - find .couscous/generated -name '*.html' -exec perl -pi -e 's#//yastatic.net/highlightjs/8.2/#https://gnugat.github.io/js/#' {} +
+        # Profile picture in the header, linked to the same page as on the author's blog
+        - find .couscous/generated -name '*.html' -exec perl -pi -e 's#(<a class="navbar-brand" href="([^"]*)">)#<a class="avatar" href="https://gnugat.github.io/about"><img src="$2doc/website-profile.jpg" alt="About the author" width="58" height="58"></a>$1#' {} +
 
 baseUrl: https://gnugat.github.io/micro-framework-bundle
 

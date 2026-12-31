@@ -72,7 +72,55 @@ header.navbar {
     color: var(--mauve);
 }
 .navbar .navbar-brand small {
-    color: var(--sapphire);
+    color: var(--lavender);
+}
+
+/* Profile picture, with a rainbow ring */
+header.navbar {
+    display: flex;
+    align-items: center;
+}
+header.navbar::before,
+header.navbar::after {
+    /* Bootstrap's clearfix would be displayed as empty columns */
+    display: none;
+}
+.avatar {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    margin: 8px 0 8px 30px;
+    padding: 3px;
+    border-radius: 50%;
+    background-image: conic-gradient(
+        var(--red),
+        var(--peach),
+        var(--yellow),
+        var(--green),
+        var(--sapphire),
+        var(--mauve),
+        var(--red)
+    );
+}
+.avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.navbar .avatar + .navbar-brand {
+    margin-left: 0;
+}
+@media (max-width: 767px) {
+    /* On two lines, the name would make the header hide the top of the menu */
+    .avatar {
+        margin-left: 15px;
+    }
+    .navbar .navbar-brand {
+        font-size: 18px;
+        line-height: 24px;
+    }
 }
 
 /* Menu */
