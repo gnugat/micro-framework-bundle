@@ -55,7 +55,7 @@ The `framework` configuration key isn't available anymore. If your application u
 `config/services.yaml` and from the files in `config/packages/`:
 [here's what can be configured](20-incompatibility.md#framework-configuration).
 
-> **Note**: Oh noes! Two new config files have appeared: `config/reference.php` and `config/schema.json`!
+> **Note**: Oh noes, two new config files have appeared: `config/reference.php` and `config/schema.json`!
 > Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
 
 ## Routes
