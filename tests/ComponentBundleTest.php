@@ -1,0 +1,38 @@
+<?php
+
+/*
+ * This file is part of the gnugat/micro-framework-bundle package.
+ *
+ * (c) Loïc Faugeron <faugeron.loic@gmail.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace tests\Gnugat\MicroFrameworkBundle;
+
+use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\Lock\LockFactory;
+use tests\Gnugat\MicroFrameworkBundle\App\ComponentBundleAppKernel;
+
+class ComponentBundleTest extends TemporaryAppTestCase
+{
+    #[Test]
+    public function it_can_be_used_with_the_bundles_of_symfony_components(): void
+    {
+        $this->write('config/services.yaml', <<<'YAML'
+            services:
+                test.lock_factory:
+                    alias: Symfony\Component\Lock\LockFactory
+                    public: true
+
+            YAML);
+        $kernel = new ComponentBundleAppKernel($this->projectDir, false);
+        $kernel->boot();
+
+        $lockFactory = $kernel->getContainer()->get('test.lock_factory');
+
+        self::assertInstanceOf(LockFactory::class, $lockFactory);
+        self::assertTrue($lockFactory->createLock('test')->acquire());
+    }
+}

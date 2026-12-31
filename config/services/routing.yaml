@@ -67,7 +67,3 @@ services:
         tags:
             # Before the other listeners, so they can generate URLs too
             - { name: kernel.event_listener, event: console.command, method: onConsoleCommand, priority: 1024 }
-
-    config_cache_factory:
-        class: 'Symfony\Component\Config\ResourceCheckerConfigCacheFactory'
-        public: false

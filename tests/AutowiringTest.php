@@ -30,6 +30,10 @@ class AutowiringTest extends TestCase
                 autoconfigure: true
                 public: true
 
+            # Only autowired by Symfony when it isn't a development dependency, as it is in this bundle
+            Psr\Clock\ClockInterface: '@clock'
+            Symfony\Component\Clock\ClockInterface: '@clock'
+
             tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
                 public: false
             tests\Gnugat\MicroFrameworkBundle\App\Service\ArrayEnvVarLoader: ~

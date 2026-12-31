@@ -12,6 +12,7 @@ services:
             - '../config/'
             - '../AppKernel.php'
             - '../BrokenAppKernel.php'
+            - '../ComponentBundleAppKernel.php'
             - '../Extra/'
             - '../Service/'
             - '../MinimalAppKernel.php'

@@ -15,10 +15,6 @@ services:
     'Symfony\Component\HttpKernel\HttpKernelInterface':
         alias: http_kernel
 
-    kernel:
-        public: true
-        synthetic: true
-
     'Symfony\Component\HttpKernel\KernelInterface':
         alias: kernel
 
@@ -29,14 +25,6 @@ services:
 
     controller_resolver:
         class: 'Symfony\Component\HttpKernel\Controller\ControllerResolver'
-
-    file_locator:
-        class: 'Symfony\Component\DependencyInjection\Kernel\FileLocator'
-        arguments:
-            - '@kernel'
-
-    'Symfony\Component\DependencyInjection\Kernel\FileLocator':
-        alias: file_locator
 
     'Symfony\Component\HttpKernel\Config\FileLocator':
         alias: file_locator

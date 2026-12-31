@@ -149,14 +149,16 @@ class ConsoleTest extends TestCase
     }
 
     #[Test]
-    #[DataProvider('methodCommands')]
-    public function it_runs_commands_from_methods(string $commandName, string $expectedDisplay): void
+    #[DataProvider('extraCommands')]
+    public function it_runs_extra_commands(array $input, string $expectedDisplay): void
     {
         $filesystem = new Filesystem();
         $projectDir = sys_get_temp_dir().'/'.uniqid('micro-framework-bundle-', true);
         $filesystem->dumpFile("{$projectDir}/config/services.yaml", <<<'YAML'
             services:
                 tests\Gnugat\MicroFrameworkBundle\App\Extra\CountCommands:
+                    autoconfigure: true
+                tests\Gnugat\MicroFrameworkBundle\App\Extra\PathCommand:
                     autoconfigure: true
 
             YAML);
@@ -165,7 +167,7 @@ class ConsoleTest extends TestCase
             $application = new KernelApplication(new TemporaryAppKernel($projectDir, false));
             $application->setAutoExit(false);
             $app = new ApplicationTester($application);
-            $statusCode = $app->run([$commandName, 'number' => '41']);
+            $statusCode = $app->run($input);
         } finally {
             $filesystem->remove($projectDir);
         }
@@ -175,11 +177,12 @@ class ConsoleTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{string, string}>
+     * @return iterable<string, array{array<string>, string}>
      */
-    public static function methodCommands(): iterable
+    public static function extraCommands(): iterable
     {
-        yield 'first method' => ['count:up', "42\n"];
-        yield 'second method' => ['count:down', "40\n"];
+        yield 'first method' => [['count:up', 'number' => '41'], "42\n"];
+        yield 'second method' => [['count:down', 'number' => '41'], "40\n"];
+        yield 'SymfonyStyle and service arguments' => [['path', 'path' => '/tmp'], "absolute\n"];
     }
 }

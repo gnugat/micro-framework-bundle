@@ -17,17 +17,18 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersC
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\IgnoredControllerAttributesCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControllersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RoutingResolverCompilerPass;
-use Symfony\Component\Console\ConsoleEvents;
-use Symfony\Component\Console\DependencyInjection\AddConsoleCommandPass;
+use Symfony\Component\Console\ConsoleBundle;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
-use Symfony\Component\DependencyInjection\Compiler\ResettableServicePass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
+use Symfony\Component\DependencyInjection\Kernel\ServicesBundle;
 use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
-use Symfony\Component\EventDispatcher\DependencyInjection\RegisterListenersPass;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Routing\DependencyInjection\RoutingControllerPass;
 
+#[RequiredBundle(ServicesBundle::class)]
+#[RequiredBundle(ConsoleBundle::class)]
 class GnugatMicroFrameworkBundle extends Bundle
 {
     #[\Override]
@@ -37,24 +38,11 @@ class GnugatMicroFrameworkBundle extends Bundle
         $container->addCompilerPass(new CacheWarmerCompilerPass());
         $container->addCompilerPass(new RoutingControllerPass());
         $container->addCompilerPass(new PublicControllersCompilerPass());
-        // After the passes that can still add `kernel.reset` tags
-        $container->addCompilerPass(new ResettableServicePass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -32);
         $container->addCompilerPass(new RoutingResolverCompilerPass());
         $container->addCompilerPass(new IgnoredControllerAttributesCompilerPass());
         // Before MonologBundle's `LoggerChannelPass`
         $container->addCompilerPass(new ErrorListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 16);
         // Allows listeners to use the class of the event (e.g. `ResponseEvent`) as well as its name (e.g. `kernel.response`)
-        $container->addCompilerPass(new AddEventAliasesPass(array_merge(
-            ConsoleEvents::ALIASES,
-            KernelEvents::ALIASES,
-        )));
-        $container->addCompilerPass(
-            new RegisterListenersPass(),
-            PassConfig::TYPE_BEFORE_REMOVING,
-        );
-        $container->addCompilerPass(
-            new AddConsoleCommandPass(),
-            PassConfig::TYPE_BEFORE_REMOVING,
-        );
+        $container->addCompilerPass(new AddEventAliasesPass(KernelEvents::ALIASES));
     }
 }

@@ -139,6 +139,10 @@ class KernelApplication extends Application
             }
         }
 
+        if ($container->has('console.argument_resolver')) {
+            $this->setArgumentResolver($container->get('console.argument_resolver'));
+        }
+
         if ($container->has('console.command_loader')) {
             $this->setCommandLoader($container->get('console.command_loader'));
         }
