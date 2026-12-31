@@ -13,5 +13,6 @@ services:
             - '@cache_warmer'
             - '%kernel.cache_dir%'
             - '%kernel.build_dir%'
+            - '%kernel.container_class%'
         tags:
             - { name: console.command, command: 'cache:warmup' }

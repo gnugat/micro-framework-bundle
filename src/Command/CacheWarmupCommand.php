@@ -17,6 +17,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\DependencyInjection\Dumper\Preloader;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 
 class CacheWarmupCommand extends Command
@@ -24,7 +25,8 @@ class CacheWarmupCommand extends Command
     public function __construct(
         private CacheWarmerInterface $cacheWarmer,
         private string $cacheDir,
-        private ?string $buildDir = null,
+        private string $buildDir,
+        private string $containerClass,
     ) {
         parent::__construct();
     }
@@ -38,11 +40,7 @@ class CacheWarmupCommand extends Command
             Executes all <info>CacheWarmerInterface</info> implementations registered with the <info>kernel.cache_warmer</info> tag.
             It will for example create an optimized <info>UrlMatcherInterface</info> and <info>UrlGeneratorInterface</info>.
 
-            To run it, make sure the cache is empty first:
-
-                php bin/console cache:clear
-                php bin/console cache:warmup
-
+            To warm up a cache that isn't empty, use <info>cache:clear</info> which removes it first.
             HELP
         );
     }
@@ -53,7 +51,12 @@ class CacheWarmupCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $io->comment("Warming up the cache (<info>{$this->cacheDir}</info>)");
 
-        $this->cacheWarmer->warmUp($this->cacheDir, $this->buildDir);
+        $classes = $this->cacheWarmer->warmUp($this->cacheDir, $this->buildDir);
+        $preloadFile = "{$this->buildDir}/{$this->containerClass}.preload.php";
+        // The build directory can be read-only
+        if ($classes && is_writable($preloadFile)) {
+            Preloader::append($preloadFile, $classes);
+        }
 
         $io->success('Cache warmed up');
 

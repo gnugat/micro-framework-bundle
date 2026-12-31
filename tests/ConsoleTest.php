@@ -136,7 +136,7 @@ class ConsoleTest extends TestCase
             $application = new KernelApplication(new TemporaryAppKernel($projectDir, false));
             $application->setAutoExit(false);
             $app = new ApplicationTester($application);
-            $statusCode = $app->run(['cache:clear']);
+            $statusCode = $app->run(['cache:clear', '--no-warmup' => true]);
 
             self::assertSame(Command::SUCCESS, $statusCode, $app->getDisplay());
             self::assertFileDoesNotExist("{$projectDir}/cached-file");

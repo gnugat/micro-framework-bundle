@@ -8,15 +8,14 @@ services:
         class: 'Gnugat\MicroFrameworkBundle\Service\KernelCacheClearer'
         arguments:
             - '%kernel.build_dir%'
-        tags:
-            # Last, as the other clearers are created from the files it removes
-            - { name: kernel.cache_clearer, priority: -1024 }
 
     cache_clear_command:
         class: 'Gnugat\MicroFrameworkBundle\Command\CacheClearCommand'
         public: true
         arguments:
             - '@cache_clearer'
+            - '@kernel_cache_clearer'
             - '%kernel.cache_dir%'
+            - '@kernel'
         tags:
             - { name: console.command, command: 'cache:clear' }
