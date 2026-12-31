@@ -4,18 +4,23 @@ This file explains the versioning and branching models of this project.
 
 ## Versioning
 
-The versioning is inspired by [Semantic Versioning](http://semver.org/):
+The version numbers look like `0.MINOR.PATCH`:
 
-> Given a version number MAJOR.MINOR.PATCH, increment the:
->
-> 1. MAJOR version when you make incompatible API changes
-> 2. MINOR version when you add functionality in a backwards-compatible manner
-> 3. PATCH version when you make backwards-compatible bug fixes
+* there's a new `MINOR` version for each version of Symfony
+* all the other changes are in `PATCH` versions: fixes, but also new features and changes of behaviour
 
-### Public API
+As Composer installs new `PATCH` versions with `composer update`, read the [changelog](CHANGELOG.md) before updating.
 
-Classes and methods marked with the `@api` tag are considered to be the public
-API of this project.
+| MicroFrameworkBundle | Symfony |
+|----------------------|---------|
+| 0.12                 | 8.2     |
+| 0.11                 | 8.1     |
+| 0.10                 | 8.0     |
+| 0.9                  | 7.x     |
+| 0.8                  | 6.4     |
+| 0.7                  | 5.4     |
+| 0.6                  | 4.4     |
+| 0.5                  | 3.x     |
 
 ## Branching Model
 
