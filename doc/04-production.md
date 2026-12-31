@@ -90,6 +90,8 @@ as they're used for many requests. Their `reset()` method is then called between
 ```php
 <?php
 
+declare(strict_types=1);
+
 namespace App\Service;
 
 use Symfony\Contracts\Service\ResetInterface;

@@ -62,6 +62,8 @@ which only work with `FrameworkBundle`:
 ```php
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
@@ -95,6 +97,8 @@ Create a first controller, `src/Controller/HelloController.php`:
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 namespace App\Controller;
 

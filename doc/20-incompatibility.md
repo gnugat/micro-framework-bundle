@@ -10,6 +10,8 @@ With the Micro Framework Bundle, your controller actions should only have a `Req
 ```php
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controller;
 
 use Symfony\Component\HttpFoundation\Request;
@@ -122,6 +124,8 @@ To have your own page (or JSON), create a controller. The exception is in the at
 ```php
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controller;
 
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -211,6 +215,8 @@ Commands can have `SymfonyStyle` as a method argument, it replaces the input and
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 namespace App\Command;
 
