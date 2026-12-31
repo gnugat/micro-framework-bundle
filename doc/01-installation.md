@@ -1,8 +1,7 @@
 # Installation
 
-`MicroFrameworkBundle` can be installed in new and existing applications.
-
-Here's how to create a new Symfony 8 project, with the [Symfony CLI](https://symfony.com/download):
+`MicroFrameworkBundle` can be installed in new and existing applications,
+here's how to create a new Symfony 8 project with the [Symfony CLI](https://symfony.com/download):
 
 ```console
 symfony new my_project_directory --version="8.2.*"
@@ -24,11 +23,7 @@ git commit -m "Created project"
 
 </details>
 
-## Dependencies
-
-> **Note**: For an existing application, commit everything first.
-
-Replace `FrameworkBundle` by `MicroFrameworkBundle`:
+Then replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
