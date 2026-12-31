@@ -52,9 +52,9 @@ between MicroFrameworkBundle and Symfony's skeleton:
 | 6.4     | 8.1 | 0.8    |    5 472 |         5 527 |                7 443 |       1.4x |
 | 5.4     | 8.0 | 0.7    |    5 194 |         5 294 |                6 203 |       1.2x |
 | 4.4     | 7.2 | 0.6    |    3 842 |         4 082 |                5 118 |       1.3x |
-| 3.4     | 7.1 | 0.5    | 2 270 \* |         5 905 |                7 139 |       3.1x |
+| 3.4     | 7.1 | 0.5    | <sup>*</sup>2 270 |         5 905 |                7 139 |       3.1x |
 
-> **Note**: \* with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
+> **Note**: <sup>*</sup>with Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard).
 > Symfony's skeleton replaced it in Symfony 4.0.
 
 All the applications use the Runtime component, except for the ones with Symfony 3.4, as the component requires PHP 7.2.
@@ -74,9 +74,9 @@ Number of dependencies, for each version of Symfony:
 | 6.4     | 0.8    |       31 |            31 |                   28 |
 | 5.4     | 0.7    |       33 |            33 |                   29 |
 | 4.4     | 0.6    |       34 |            34 |                   30 |
-| 3.4     | 0.5    |    87 \* |            23 |                   19 |
+| 3.4     | 0.5    | <sup>*</sup>87 |            23 |                   19 |
 
-> **Note**: \* with Symfony 3.4, it's the Standard Edition, with the 51 packages that `symfony/symfony` replaces.
+> **Note**: <sup>*</sup>with Symfony 3.4, it's the Standard Edition, with the 51 packages that `symfony/symfony` replaces.
 
 ## How to reproduce it
 
