@@ -29,65 +29,44 @@ in classic mode, and 1.3 times more in worker mode.
 
 Requests per second with Symfony 8.2, after changing some settings
 (see [Performance](02-performance.md) for how to change them).
+In parentheses, the difference between MicroFrameworkBundle (Bundle) and Symfony's skeleton:
 
-### Classic mode
-
-| Settings         | Skeleton | MicroFrameworkBundle | Difference |
-|------------------|---------:|---------------------:|-----------:|
-| As installed     |    4 946 |                6 734 |       1.4x |
-| JIT              |    5 014 |                6 920 |       1.4x |
-| No error handler |    5 546 |                7 455 |       1.3x |
-| Preloading       |    6 410 |                8 533 |       1.3x |
-| All of them      |    7 118 |                9 481 |       1.3x |
-
-### Worker mode
-
-| Settings         | Skeleton | MicroFrameworkBundle | Difference |
-|------------------|---------:|---------------------:|-----------:|
-| As installed     |   15 993 |               20 449 |       1.3x |
-| JIT              |   19 669 |               22 034 |       1.1x |
-| No error handler |   16 168 |               19 981 |       1.2x |
-| Preloading       |   16 124 |               20 352 |       1.3x |
-| All of them      |   19 558 |               22 645 |       1.2x |
+| Settings         | Skeleton |       Bundle | Skeleton (worker) | Bundle (worker) |
+|------------------|---------:|-------------:|------------------:|----------------:|
+| As installed     |    4 946 | 6 734 (1.4x) |            15 993 |   20 449 (1.3x) |
+| JIT              |    5 014 | 6 920 (1.4x) |            19 669 |   22 034 (1.1x) |
+| No error handler |    5 546 | 7 455 (1.3x) |            16 168 |   19 981 (1.2x) |
+| Preloading       |    6 410 | 8 533 (1.3x) |            16 124 |   20 352 (1.3x) |
+| All of them      |    7 118 | 9 481 (1.3x) |            19 558 |   22 645 (1.2x) |
 
 In worker mode, Symfony only loads its classes and registers its error handler when it starts,
 so preloading and disabling the error handler have no measurable effect.
 
 ## Evolution
 
-Requests per second for each version of Symfony. The last column is the difference
-between MicroFrameworkBundle and Symfony's skeleton.
+Requests per second with FrankenPHP, for each version of Symfony since the Runtime component includes its worker mode:
 
-FrankenPHP is used from Symfony 7.4, as its worker mode is included in the Runtime component since then.
-The older versions are served by PHP's built-in web server:
+![Requests per second with FrankenPHP, from Symfony 7.4 to 8.2](03-benchmark-evolution.svg)
+
+Here are the same numbers, with the ones of older versions. In parentheses, the difference between MicroFrameworkBundle (Bundle)
+and Symfony's skeleton. Symfony 6.4 and lower are served by PHP's built-in web server:
 compare their differences with the ones of FrankenPHP, but not their requests per second.
 
-### Classic mode
-
-| Symfony | PHP | Server     | Bundle | Skeleton | MicroFrameworkBundle | Difference |
-|---------|-----|------------|--------|---------:|---------------------:|-----------:|
-| 8.2     | 8.4 | FrankenPHP | 0.12   |    4 816 |                6 592 |       1.4x |
-| 8.1     | 8.4 | FrankenPHP | 0.11   |    4 201 |                6 130 |       1.5x |
-| 8.0     | 8.4 | FrankenPHP | 0.10   |    4 662 |                6 562 |       1.4x |
-| 7.4     | 8.4 | FrankenPHP | 0.9    |    4 548 |                6 276 |       1.4x |
-| 6.4     | 8.1 | Built-in   | 0.8    |    5 537 |                7 483 |       1.4x |
-| 5.4     | 8.0 | Built-in   | 0.7    |    5 265 |                6 245 |       1.2x |
-| 4.4     | 7.2 | Built-in   | 0.6    |    3 879 |                5 127 |       1.3x |
-| 3.4     | 7.1 | Built-in   | 0.5    | <sup>*</sup>2 267 | <sup>**</sup>7 147 |       3.2x |
+| Symfony | PHP |          Skeleton |                    Bundle | Skeleton (worker) | Bundle (worker) |
+|---------|-----|------------------:|--------------------------:|------------------:|----------------:|
+| 8.2     | 8.4 |             4 816 |              6 592 (1.4x) |            15 500 |   19 695 (1.3x) |
+| 8.1     | 8.4 |             4 201 |              6 130 (1.5x) |            13 001 |   18 271 (1.4x) |
+| 8.0     | 8.4 |             4 662 |              6 562 (1.4x) |            14 750 |   20 059 (1.4x) |
+| 7.4     | 8.4 |             4 548 |              6 276 (1.4x) |            14 066 |   19 535 (1.4x) |
+| 6.4     | 8.1 |             5 537 |              7 483 (1.4x) |                 - |               - |
+| 5.4     | 8.0 |             5 265 |              6 245 (1.2x) |                 - |               - |
+| 4.4     | 7.2 |             3 879 |              5 127 (1.3x) |                 - |               - |
+| 3.4     | 7.1 | <sup>*</sup>2 267 | <sup>**</sup>7 147 (3.2x) |                 - |               - |
 
 > **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
 >
 > * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which Symfony's skeleton replaced in Symfony 4.0
 > * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), now deprecated in favour of Symfony's skeleton
-
-### Worker mode
-
-| Symfony | PHP | Server     | Bundle | Skeleton | MicroFrameworkBundle | Difference |
-|---------|-----|------------|--------|---------:|---------------------:|-----------:|
-| 8.2     | 8.4 | FrankenPHP | 0.12   |   15 500 |               19 695 |       1.3x |
-| 8.1     | 8.4 | FrankenPHP | 0.11   |   13 001 |               18 271 |       1.4x |
-| 8.0     | 8.4 | FrankenPHP | 0.10   |   14 750 |               20 059 |       1.4x |
-| 7.4     | 8.4 | FrankenPHP | 0.9    |   14 066 |               19 535 |       1.4x |
 
 These applications were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
 

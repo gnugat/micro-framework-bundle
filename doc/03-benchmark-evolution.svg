@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">
+  <title>Requests per second with FrankenPHP, from Symfony 7.4 to 8.2</title>
+  <rect width="900" height="440" fill="#ffffff"/>
+  <line x1="70" y1="395.5" x2="650" y2="395.5" stroke="#e4e4e4"/>
+  <text x="60" y="400" text-anchor="end" fill="#666666">0</text>
+  <line x1="70" y1="312.5" x2="650" y2="312.5" stroke="#e4e4e4"/>
+  <text x="60" y="317" text-anchor="end" fill="#666666">5 000</text>
+  <line x1="70" y1="229.5" x2="650" y2="229.5" stroke="#e4e4e4"/>
+  <text x="60" y="234" text-anchor="end" fill="#666666">10 000</text>
+  <line x1="70" y1="146.5" x2="650" y2="146.5" stroke="#e4e4e4"/>
+  <text x="60" y="151" text-anchor="end" fill="#666666">15 000</text>
+  <line x1="70" y1="63.5" x2="650" y2="63.5" stroke="#e4e4e4"/>
+  <text x="60" y="68" text-anchor="end" fill="#666666">20 000</text>
+  <text x="100" y="421" text-anchor="middle" fill="#666666">Symfony 7.4</text>
+  <text x="273" y="421" text-anchor="middle" fill="#666666">Symfony 8.0</text>
+  <text x="447" y="421" text-anchor="middle" fill="#666666">Symfony 8.1</text>
+  <text x="620" y="421" text-anchor="middle" fill="#666666">Symfony 8.2</text>
+  <text x="78" y="47" fill="#191919" font-weight="600">Worker mode</text>
+  <text x="78" y="269" fill="#191919" font-weight="600">Classic mode</text>
+  <polyline points="100,70.9 273,62.2 447,91.9 620,68.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="100" cy="70.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="273" cy="62.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="447" cy="91.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="620" cy="68.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <text x="636" y="73" fill="#191919">MicroFrameworkBundle: 19 695</text>
+  <polyline points="100,161.6 273,150.3 447,179.3 620,137.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="100" cy="161.6" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="273" cy="150.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="447" cy="179.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="620" cy="137.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <text x="636" y="143" fill="#191919">Skeleton: 15 500</text>
+  <polyline points="100,290.9 273,286.1 447,293.3 620,285.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="100" cy="290.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="273" cy="286.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="447" cy="293.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="620" cy="285.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <text x="636" y="291" fill="#191919">MicroFrameworkBundle: 6 592</text>
+  <polyline points="100,319.5 273,317.7 447,325.3 620,315.1" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="100" cy="319.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="273" cy="317.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="447" cy="325.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="620" cy="315.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <text x="636" y="320" fill="#191919">Skeleton: 4 816</text>
+</svg>
