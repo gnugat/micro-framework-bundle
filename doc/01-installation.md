@@ -53,6 +53,7 @@ rm config/packages/routing.yaml
 </details>
 
 > **Note**: Oh noes, two new config files have appeared: `config/reference.php` and `config/schema.json`!
+>
 > Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
 
 ## Kernel
