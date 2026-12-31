@@ -32,7 +32,6 @@ Requests per second with OPcache and Symfony 8.2, after changing some settings:
 |------------------------------|---------:|--------------:|---------------------:|-----------:|
 | As installed                 |    5 645 |         5 807 |                7 826 |       1.4x |
 | No error handler             |    6 223 |         6 512 |                8 758 |       1.4x |
-| No Runtime component         |    6 615 |         6 889 |                9 553 |       1.4x |
 | Preloading                   |    7 360 |         7 741 |                9 776 |       1.3x |
 | Preloading, no error handler |    8 406 |         8 734 |               11 237 |       1.3x |
 
@@ -59,7 +58,6 @@ between MicroFrameworkBundle and Symfony's skeleton:
 > For example with PHP 8.4, the skeleton with Symfony 4.4 answers 64% more requests per second than with PHP 7.2.
 
 All the applications use the Runtime component, except for the ones with Symfony 3.4, as the component requires PHP 7.2.
-Without it, the numbers are higher (see [Settings](#settings)).
 
 ## Dependencies
 
@@ -168,29 +166,6 @@ From Symfony's skeleton, follow the [Installation](01-installation.md) page.
 
 Then use the same controller without `AbstractController`, and the same commands as with the skeleton.
 
-### Without the Runtime component
-
-For the Settings table, `public/index.php` loads the `.env` files and creates the kernel itself
-(`App\AppKernel` in the Empty Edition):
-
-```php
-<?php
-
-use App\Kernel;
-use Symfony\Component\Dotenv\Dotenv;
-use Symfony\Component\HttpFoundation\Request;
-
-require_once __DIR__.'/../vendor/autoload.php';
-
-(new Dotenv())->bootEnv(__DIR__.'/../.env');
-
-$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
-$request = Request::createFromGlobals();
-$response = $kernel->handle($request);
-$response->send();
-$kernel->terminate($request, $response);
-```
-
 ### Previous versions of Symfony
 
 The Evolution table was measured separately, so its numbers for Symfony 8.2 are slightly different
@@ -210,7 +185,7 @@ There are some differences between them:
 * Symfony 4.4: the version 5.4 of the Dotenv and Runtime components is used. They come with the Empty Edition,
   and were added to the skeleton
 * Symfony 8.0 and 8.1: the Dotenv and Runtime components were added to the Empty Edition, with `public/index.php` from v8.2.2
-* Symfony 3.4: only the Dotenv component was added to the Empty Edition
+* Symfony 3.4: the applications don't use the Runtime component, and the Dotenv one was added to the Empty Edition
 
 ## Previous benchmarks
 

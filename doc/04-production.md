@@ -17,7 +17,7 @@ composer dump-env prod
 ## Error handler
 
 On each request, the Runtime component registers Symfony's error handler.
-It can be disabled, to handle about 10% more requests on a "Hello World":
+It can be disabled, to save about 15 µs per request (10% of a "Hello World"):
 
 ```console
 composer config --json extra.runtime.error_handler false
