@@ -12,9 +12,9 @@
 namespace tests\Gnugat\MicroFrameworkBundle\App;
 
 /**
- * There's no `config/routings` directory in its project directory.
+ * There's no `config/routes.yaml` nor `config/routes/` in its project directory.
  */
-class NoRoutingsAppKernel extends AppKernel
+class NoRoutesAppKernel extends AppKernel
 {
     #[\Override]
     public function getProjectDir(): string

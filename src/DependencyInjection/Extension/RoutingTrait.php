@@ -12,6 +12,7 @@
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection\Extension;
 
 use Gnugat\MicroFrameworkBundle\Routing\ControllerServicesLoader;
+use Gnugat\MicroFrameworkBundle\Routing\ProjectRoutesLoader;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Routing\Attribute\Route;
@@ -28,6 +29,12 @@ trait RoutingTrait
                 '%kernel.build_dir%/%kernel.container_class%.php',
             ])
             ->addTag('routing.loader', ['priority' => -10]);
+
+        // Used by default: the files where Symfony applications have their routes
+        $container->register('routing.loader.project', ProjectRoutesLoader::class)
+            ->setArguments(['%kernel.project_dir%', '%kernel.environment%'])
+            ->addTag('routing.loader', ['priority' => -10]);
+
         $container->registerAttributeForAutoconfiguration(Route::class, static function (ChildDefinition $definition, Route $attribute, \ReflectionClass|\ReflectionMethod $reflector): void {
             $definition->addTag('routing.controller');
         });
@@ -44,11 +51,8 @@ trait RoutingTrait
             }
         }
 
-        $directory = $container->getParameter('kernel.project_dir').'/config/routings';
-        // Hidden files (e.g. `.gitkeep`) are ignored, they aren't loaded either
-        $hasRoutings = $container->fileExists($directory) && [] !== glob("{$directory}/*");
-        $resource = $hasRoutings ? '%kernel.project_dir%/config/routings' : 'routing.controllers';
-        $type = $hasRoutings ? 'directory' : null;
+        $resource = 'routing.project';
+        $type = null;
 
         if ($container->hasParameter('router.resource')) {
             $resource = $container->getParameter('router.resource');

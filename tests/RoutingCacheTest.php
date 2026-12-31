@@ -35,11 +35,11 @@ class RoutingCacheTest extends TemporaryAppTestCase
     public function it_refreshes_routes_from_the_configuration_when_debugging(): void
     {
         $this->write('config/services.yaml', self::EXTRA_SERVICE);
-        $this->write('config/routings/extra.yaml', self::NO_EXTRA_ROUTE);
+        $this->write('config/routes.yaml', self::NO_EXTRA_ROUTE);
         self::assertSame(404, $this->getExtra(debug: true));
 
         $this->waitForNewModificationTime();
-        $this->write('config/routings/extra.yaml', self::EXTRA_ROUTE);
+        $this->write('config/routes.yaml', self::EXTRA_ROUTE);
 
         self::assertSame(200, $this->getExtra(debug: true));
     }
@@ -48,11 +48,11 @@ class RoutingCacheTest extends TemporaryAppTestCase
     public function it_keeps_cached_routes_when_not_debugging(): void
     {
         $this->write('config/services.yaml', self::EXTRA_SERVICE);
-        $this->write('config/routings/extra.yaml', self::NO_EXTRA_ROUTE);
+        $this->write('config/routes.yaml', self::NO_EXTRA_ROUTE);
         self::assertSame(404, $this->getExtra(debug: false));
 
         $this->waitForNewModificationTime();
-        $this->write('config/routings/extra.yaml', self::EXTRA_ROUTE);
+        $this->write('config/routes.yaml', self::EXTRA_ROUTE);
 
         self::assertSame(404, $this->getExtra(debug: false));
     }
@@ -73,18 +73,6 @@ class RoutingCacheTest extends TemporaryAppTestCase
     }
 
     #[Test]
-    public function it_loads_routes_from_controllers_when_the_routings_directory_is_empty(): void
-    {
-        $this->write('config/services.yaml', self::EXTRA_SERVICE);
-        $this->write('config/routings/.gitkeep', '');
-        self::assertSame(200, $this->getExtra(debug: true));
-
-        $this->waitForNewModificationTime();
-        $this->write('config/routings/extra.yaml', self::NO_EXTRA_ROUTE);
-        self::assertSame(404, $this->getExtra(debug: true));
-    }
-
-    #[Test]
     public function it_only_creates_the_route_loaders_when_routes_are_not_cached(): void
     {
         $this->write('config/services.yaml', self::EXTRA_SERVICE.<<<'YAML'
@@ -92,7 +80,7 @@ class RoutingCacheTest extends TemporaryAppTestCase
                     tags: [routing.loader]
 
             YAML);
-        $this->write('config/routings/extra.yaml', self::EXTRA_ROUTE);
+        $this->write('config/routes.yaml', self::EXTRA_ROUTE);
 
         CountingLoader::$instances = 0;
         self::assertSame(200, $this->getExtra(debug: false));
@@ -106,7 +94,7 @@ class RoutingCacheTest extends TemporaryAppTestCase
     public function it_replaces_the_parameters_in_routes(): void
     {
         $this->write('config/services.yaml', "parameters:\n    extra_path: extra\n\n".self::EXTRA_SERVICE);
-        $this->write('config/routings/extra.yaml', str_replace('path: /extra', "path: '/%extra_path%'", self::EXTRA_ROUTE));
+        $this->write('config/routes.yaml', str_replace('path: /extra', "path: '/%extra_path%'", self::EXTRA_ROUTE));
 
         self::assertSame(200, $this->getExtra(debug: false));
     }
@@ -119,7 +107,7 @@ class RoutingCacheTest extends TemporaryAppTestCase
                     autoconfigure: true
 
             YAML);
-        $this->write('config/routings/loader.yaml', <<<'YAML'
+        $this->write('config/routes/loader.yaml', <<<'YAML'
             loader:
                 resource: tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraRouteLoader
                 type: service
@@ -133,7 +121,7 @@ class RoutingCacheTest extends TemporaryAppTestCase
     public function it_loads_routes_without_deprecations(): void
     {
         $this->write('config/services.yaml', self::EXTRA_SERVICE);
-        $this->write('config/routings/extra.yaml', self::EXTRA_ROUTE);
+        $this->write('config/routes.yaml', self::EXTRA_ROUTE);
 
         $deprecations = [];
         set_error_handler(static function (int $type, string $message) use (&$deprecations): bool {

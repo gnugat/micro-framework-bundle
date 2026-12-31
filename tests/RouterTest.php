@@ -93,7 +93,7 @@ class RouterTest extends TemporaryAppTestCase
                     autoconfigure: true
 
             YAML.$configuration);
-        $this->write('config/routings/ignored.yaml', "{}\n");
+        $this->write('config/routes/ignored.yaml', "{}\n");
         $this->write('config/other/other.yaml', <<<'YAML'
             other:
                 path: /other

@@ -25,7 +25,7 @@ class RedirectTest extends TemporaryAppTestCase
                     autoconfigure: true
 
             YAML);
-        $this->write('config/routings/redirects.yaml', <<<'YAML'
+        $this->write('config/routes/redirects.yaml', <<<'YAML'
             without_slash:
                 path: /without-slash
                 controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController

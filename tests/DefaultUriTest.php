@@ -51,7 +51,7 @@ class DefaultUriTest extends TestCase
         $this->filesystem = new Filesystem();
         $this->projectDir = sys_get_temp_dir().'/'.uniqid('micro-framework-bundle-', true);
         $this->filesystem->dumpFile("{$this->projectDir}/config/services.yaml", self::SERVICES);
-        $this->filesystem->dumpFile("{$this->projectDir}/config/routings/extra.yaml", self::ROUTE);
+        $this->filesystem->dumpFile("{$this->projectDir}/config/routes/extra.yaml", self::ROUTE);
     }
 
     protected function tearDown(): void

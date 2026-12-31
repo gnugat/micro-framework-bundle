@@ -1,6 +1,6 @@
 controllers:
     resource:
-        path: ../../Controller/
+        path: ../Controller/
         namespace: tests\Gnugat\MicroFrameworkBundle\App\Controller       
     type: attribute
 

@@ -2,6 +2,12 @@
 
 ## 0.12.4: Symfony's component bundles
 
+* **BREAKING**: loaded the routes from the same files as Symfony, `config/routes.yaml` and `config/routes/`,
+  instead of `config/routings/`:
+    * move the files from `config/routings/` to `config/routes/`
+      (or set `resource: '%kernel.project_dir%/config/routings/'` and `type: directory` in the `router` configuration)
+    * if there's no `config/routes.yaml`, the routes of the controllers are loaded too
+    * delete `config/routes/framework.yaml` if there's one, as it needs `FrameworkBundle`
 * built on the bundles from Symfony's components: `ServicesBundle`, `ConsoleBundle` and `RouterBundle`
 * fixed the compile error when using the other ones (e.g. `CacheBundle`, `HttpClientBundle`, `LockBundle`)
 * added the `router` configuration key (e.g. `default_uri`, `strict_requirements`, `utf8`).

@@ -60,19 +60,10 @@ The `framework` configuration key isn't available anymore. If your application u
 
 ## Routes
 
-The routes are loaded from the `#[Route]` attribute of the controllers, which are automatically public.
+The routes are loaded from the same files as with `FrameworkBundle`: `config/routes.yaml` and `config/routes/`.
 
-Delete `config/routes.yaml`, as `MicroFrameworkBundle` doesn't read it.
-
-For an existing application, `config/routes.yaml` and `config/routes/` might have other routes
-(e.g. the ones of a third party bundle): move these files to `config/routings/`.
-Once this directory has any file, the routes are only loaded from there, so make sure that
-one of them also loads the controllers:
-
-```yaml
-controllers:
-    resource: routing.controllers
-```
+In a new project, `config/routes.yaml` loads them from the `#[Route]` attribute of the controllers,
+which are automatically public. Without this file, they're also loaded from there.
 
 > **Note**: To load the routes from somewhere else, set `resource` in the
 > [`router` configuration](20-incompatibility.md#framework-configuration).
@@ -171,6 +162,8 @@ In `config/bundles.php`, replace:
 
 * `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
 * with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
+
+Delete `config/routes/framework.yaml` if there's one, as it needs `FrameworkBundle`.
 
 To use `.env` files, install the Dotenv component, and the Runtime one which loads them:
 

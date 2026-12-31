@@ -16,7 +16,7 @@ services:
             - '../Extra/'
             - '../Service/'
             - '../MinimalAppKernel.php'
-            - '../NoRoutingsAppKernel.php'
+            - '../NoRoutesAppKernel.php'
             - '../TemporaryAppKernel.php'
 
     tests\Gnugat\MicroFrameworkBundle\App\Game\Public\:

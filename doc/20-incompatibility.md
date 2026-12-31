@@ -78,9 +78,10 @@ The router has its own key, which has the same options as `framework.router`. Al
 ```yaml
 # config/packages/router.yaml
 router:
-    # Where the routes are: the `config/routings` directory if it has any files,
-    # the controllers with a `#[Route]` attribute otherwise
-    resource: '%kernel.project_dir%/config/routes.yaml'
+    # Where the routes are: `config/routes.yaml` and `config/routes/` by default
+    resource: '%kernel.project_dir%/config/routings/'
+    # Needed when `resource` is a directory
+    type: directory
     # Start of the URLs generated in commands: the `DEFAULT_URI` environment variable by default
     default_uri: 'https://example.com'
     # Whether a URL can be generated with a parameter that doesn't match the requirements of the route:

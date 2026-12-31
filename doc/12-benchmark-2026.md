@@ -212,7 +212,7 @@ php bin/console cache:clear --no-debug
 ## Empty Edition
 
 ```console
-composer create-project --no-install gnugat/symfony-empty-edition:"~8.2.2" empty
+composer create-project --no-install gnugat/symfony-empty-edition:8.2.2 empty
 cd empty
 ```
 
