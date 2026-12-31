@@ -25,7 +25,7 @@ and to update the kernel and the console.
 * all mod cons, including:
     * autowiring/autoconfiguration (e.g. `#[AsCommand]` and `#[AsEventListener]`)
     * routing attributes (e.g. `#[Route]`, `#[AsRouteLoader]` and `#[AsRoutingConditionService]`)
-    * FrankenPHP and its worker mode (see [Production](doc/04-production.md))
+    * FrankenPHP and its worker mode (see [Performance](doc/04-performance.md#worker-mode))
 * compatible with most third party bundles (see [Compatibility](doc/02-compatibility.md))
 * there are however some intentional incompatibilities (see [Incompatibility](doc/20-incompatibility.md))
 

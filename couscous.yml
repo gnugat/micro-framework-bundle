@@ -42,9 +42,9 @@ menu:
             text: Installation
             relativeUrl: doc/01-installation.html
 
-        production:
-            text: Production
-            relativeUrl: doc/04-production.html
+        performance:
+            text: Performance
+            relativeUrl: doc/04-performance.html
 
         benchmark:
             text: Benchmark

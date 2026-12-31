@@ -32,7 +32,7 @@
 * cache clearers and warmers now follow the priority of their tag
 * `ClockInterface` can only be autowired when `symfony/clock` isn't a development dependency
 * updated the benchmark: a "Hello World" answers about 5% fewer requests per second than with 0.12.3, mostly because
-  the bundle now configures the error handler from the Runtime component (it can be disabled, see the Production page)
+  the bundle now configures the error handler from the Runtime component (it can be disabled, see the Performance page)
 
 ## 0.12.3: error pages
 

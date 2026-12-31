@@ -33,8 +33,7 @@ Requests per second with OPcache and Symfony 8.2, after changing some settings:
 | Preloading                   |    7 360 |                9 776 |       1.3x |
 | Preloading, no error handler |    8 406 |               11 237 |       1.3x |
 
-See Symfony's documentation for how to enable [preloading](https://symfony.com/doc/current/performance.html#use-the-opcache-class-preloading),
-and [Production](04-production.md#error-handler) for how to disable the error handler.
+See [Performance](04-performance.md) for how to enable preloading and disable the error handler.
 
 ## Evolution
 
