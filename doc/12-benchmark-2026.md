@@ -52,7 +52,10 @@ between MicroFrameworkBundle and Symfony's skeleton:
 | 6.4     | 8.1 | 0.8    |    5 472 |         5 527 |                7 443 |       1.4x |
 | 5.4     | 8.0 | 0.7    |    5 194 |         5 294 |                6 203 |       1.2x |
 | 4.4     | 7.2 | 0.6    |    3 842 |         4 082 |                5 118 |       1.3x |
-| 3.4     | 7.1 | 0.5    |    4 956 |         5 770 |                7 067 |       1.4x |
+| 3.4     | 7.1 | 0.5    | 2 270 \* |         5 905 |                7 139 |       3.1x |
+
+\* With Symfony 3.4, it's the [Standard Edition](https://github.com/symfony/symfony-standard):
+Symfony's skeleton replaced it in Symfony 4.0.
 
 > **Note**: the version of PHP changes too, it's the oldest one that can run the three applications.
 > For example with PHP 8.4, the skeleton with Symfony 4.4 answers 64% more requests per second than with PHP 7.2.
@@ -74,7 +77,9 @@ Number of dependencies, for each version of Symfony:
 | 6.4     | 0.8    |       31 |            31 |                   28 |
 | 5.4     | 0.7    |       33 |            33 |                   29 |
 | 4.4     | 0.6    |       34 |            34 |                   30 |
-| 3.4     | 0.5    |       22 |            23 |                   19 |
+| 3.4     | 0.5    |    87 \* |            23 |                   19 |
+
+\* The Standard Edition, with the 51 packages that `symfony/symfony` replaces.
 
 ## How to reproduce it
 
@@ -175,12 +180,14 @@ They were created as above, except for the ones with MicroFrameworkBundle, which
 
 * PHP: 8.4.29, 8.2.37, 8.1.34, 8.0.30, 7.2.34 and 7.1.33, from the official Docker images
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
+* Standard Edition: v3.4.47
 * Empty Edition: v2.1.0, v4.4.1, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2
 * MicroFrameworkBundle: 0.5.2, 0.6.1, 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
 
 There are some differences between them:
 
 * Symfony 3.4 and 4.4, and the skeleton with 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
+  (or in a `@Route` annotation, with the Standard Edition)
 * Symfony 4.4: the version 5.4 of the Dotenv and Runtime components is used. They come with the Empty Edition,
   and were added to the skeleton
 * Symfony 8.0 and 8.1: the Dotenv and Runtime components were added to the Empty Edition, with `public/index.php` from v8.2.2
