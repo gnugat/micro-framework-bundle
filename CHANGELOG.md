@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.9.13: UTF-8 routes
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+
 ## 0.9.12: error pages
 
 These come from 0.12, for the applications that use Symfony 7:
