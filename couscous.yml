@@ -46,10 +46,6 @@ menu:
             text: Compatibility
             relativeUrl: doc/02-compatibility.html
 
-        http:
-            text: HTTP
-            relativeUrl: doc/03-http.html
-
         production:
             text: Production
             relativeUrl: doc/04-production.html

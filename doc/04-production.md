@@ -37,7 +37,7 @@ PHP has to be restarted after each deployment.
 ## Error handler
 
 The Runtime component registers Symfony's error handler on each request, to log PHP warnings and to display
-fatal errors. The [error pages](03-http.md) don't need it, so it can be disabled in `composer.json`,
+fatal errors. The [error pages](20-incompatibility.md#error-pages) don't need it, so it can be disabled in `composer.json`,
 to handle about 10% more requests on a "Hello World":
 
 ```json
