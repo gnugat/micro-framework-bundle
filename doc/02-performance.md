@@ -3,28 +3,30 @@
 Here are some bits and bobs on how to soup up your Symfony app.
 
 They come from [a micro blogging API, made for a public performance challenge](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html),
-where each step was measured on top of the previous ones:
+where each step was measured on top of the previous ones.
 
-![Requests per second after each step: from 114 to 648 in worker mode, and from 38 to 178 in classic mode](02-performance-steps.png)
+These are the requests per second after each step, measured again on one CPU core, as for the [Benchmark](03-benchmark.md) page:
+
+![Requests per second after each step: from 2 160 to 13 964 in worker mode, and from 959 to 3 937 in classic mode](02-performance-steps.png)
 
 <details markdown="1">
 <summary>Gains of each step</summary>
 
 | Step                                                      | Classic mode | Worker mode |
 |-----------------------------------------------------------|-------------:|------------:|
-| [OPcache settings](#php-settings)                         |          +3% |         +2% |
-| [Preloading](#php-settings)                               |         +21% |         +3% |
-| [JIT](#php-settings)                                      |          +7% |        +30% |
-| [Read models instead of entities](#database)              |         +25% |        +58% |
-| [JsonStreamer instead of Serializer](#json)               |         +18% |        +40% |
-| [Reading with SQL instead of DQL](#database)              |         +15% |        +23% |
-| [Persistent connections](#database)                       |         +41% |         +2% |
-| [Writing with SQL, and removing the ORM](#database)       |         +30% |        +12% |
-| [No Serializer and Validator for requests](#request-body) |          +3% |         +6% |
-| [Reusing prepared statements](#database)                  |          -5% |        +11% |
-| [Writing JSON with the database][sqlite-json]             |          +5% |         +4% |
-| [Sending all requests to Symfony](#worker-mode)           |          +3% |         +6% |
-| [Using the firewall only where needed](#security)         |          +7% |         +3% |
+| [OPcache settings](#php-settings)                         |          +1% |         +1% |
+| [Preloading](#php-settings)                               |         +14% |         +3% |
+| [JIT](#php-settings)                                      |         +14% |        +48% |
+| [Read models instead of entities](#database)              |         +24% |        +65% |
+| [JsonStreamer instead of Serializer](#json)               |         +22% |        +40% |
+| [Reading with SQL instead of DQL](#database)              |          +9% |        +22% |
+| [Persistent connections](#database)                       |         +38% |          0% |
+| [Writing with SQL, and removing the ORM](#database)       |         +21% |        +12% |
+| [No Serializer and Validator for requests](#request-body) |          +4% |         +9% |
+| [Reusing prepared statements](#database)                  |          -1% |         +6% |
+| [Writing JSON with the database][sqlite-json]             |          +1% |         +3% |
+| [Sending all requests to Symfony](#worker-mode)           |          +3% |         +9% |
+| [Using the firewall only where needed](#security)         |          +5% |         +2% |
 
 [sqlite-json]: https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#sqlite-writes-the-json
 
@@ -33,7 +35,7 @@ where each step was measured on top of the previous ones:
 In classic mode, Symfony starts for each request (as with PHP-FPM).
 In [worker mode](#worker-mode), it stays in memory between requests.
 
-> **Note**: the same measure can vary by up to 5%.
+> **Note**: the same measure can vary by up to 8%.
 
 ## Deployment
 
@@ -80,7 +82,7 @@ Or in worker mode, to stay in memory between requests:
 frankenphp php-server --listen :8000 --root public --worker public/index.php
 ```
 
-Before any other optimisation, the API answers 3 times more requests in worker mode (114 per second instead of 38).
+Before any other optimisation, the API answers 2.3 times more requests in worker mode (2 160 per second instead of 959).
 
 [Symfony Docker](https://github.com/dunglas/symfony-docker) has development and production images with FrankenPHP.
 
@@ -201,7 +203,7 @@ With the ORM, there's more to do on each request:
 In worker mode, prepared statements can also be kept for the next requests, with
 [a DBAL middleware](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#reused-prepared-statements).
 
-> **Note**: persistent connections gained 41% with SQLite, which opens and locks files for each connection.
+> **Note**: persistent connections gained 38% with SQLite, which opens and locks files for each connection.
 > They haven't been measured with other databases.
 
 ## Request body
@@ -210,7 +212,7 @@ With `#[MapRequestPayload]`, Symfony reads the body with the Serializer componen
 In the API measured above, [this took 71.5% of the time](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#no-serializer-no-validator)
 of the request that creates a post, which only has one field.
 
-After reading this field by hand and removing both components, the API answered 3% more requests in classic mode, and 6% in worker mode,
+After reading this field by hand and removing both components, the API answered 4% more requests in classic mode, and 9% in worker mode,
 even though only 1% of the requests create a post. Part of this gain comes from a listener that was only there for the Validator,
 and that Symfony called on each request.
 
@@ -260,9 +262,7 @@ $createPost = CreatePost::fromRequest($request);
 ## Security
 
 With [SecurityBundle](04-compatibility.md#securitybundle), Symfony creates the services of the firewall for each request in classic mode,
-even if the page is public. In the API measured above,
-[skipping it saved about 100 µs](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html#experiments)
-on requests that took 1.5 ms.
+even if the page is public. After skipping it for the public pages, the API measured above answered 5% more requests.
 
 For example in an API where everybody can read posts, but only users can write them:
 
