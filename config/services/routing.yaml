@@ -24,7 +24,7 @@ services:
         alias: router
 
     routing.loader:
-        class: 'Symfony\Component\Config\Loader\DelegatingLoader'
+        class: 'Gnugat\MicroFrameworkBundle\Routing\DelegatingLoader'
         public: false
         arguments:
             - '@routing.resolver'
