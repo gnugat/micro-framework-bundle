@@ -52,12 +52,12 @@ and Symfony's skeleton:
 | 7.4     | 8.2 | 0.9    |    5 523 |         5 752 |                8 994 |       1.6x |
 | 6.4     | 8.1 | 0.8    |    6 264 |         6 527 |                8 919 |       1.4x |
 | 5.4     | 8.0 | 0.7    |    5 822 |         5 993 |                7 354 |       1.3x |
-| 4.4     | 7.2 | 0.6    |    4 198 |         4 286 |                5 863 |       1.4x |
+| 4.4     | 7.2 | 0.6    |    4 251 |         4 562 |                5 946 |       1.4x |
 | 3.4     | 7.1 | 0.5    |    4 874 |         5 693 |                6 926 |       1.4x |
 
 The changes from one row to the next come from both Symfony and PHP. With PHP 8.4,
-the applications with Symfony 4.4 answer 65% to 69% more requests per second than with PHP 7.2,
-and the ones with 5.4 answer 33% to 34% more than with PHP 8.0.
+the skeleton with Symfony 4.4 answers 65% more requests per second than with PHP 7.2,
+and the one with 5.4 answers 34% more than with PHP 8.0.
 
 With PHP 8.4 for both, the skeleton gained 10% from Symfony 7.4 to 8.2, and the application
 with MicroFrameworkBundle 6%. With preloading, and without checking if the files have changed
@@ -81,10 +81,6 @@ like the skeleton does. The Empty Edition doesn't have one in 3.4, 8.0 and 8.1, 
 with the Dotenv component. Without it, the application with MicroFrameworkBundle answers 4% to 5% more requests
 per second (measured with PHP 8.4).
 
-With Symfony 4.4, the Empty Edition also reads the `DEFAULT_URI` environment variable on each request.
-Without it, it answers 5% more requests per second (measured with PHP 8.4).
-MicroFrameworkBundle only reads it in commands.
-
 And here's the number of dependencies:
 
 | Symfony | Bundle | Skeleton | Empty Edition | MicroFrameworkBundle |
@@ -104,7 +100,7 @@ The Dotenv component added in 3.4, 8.0 and 8.1 to measure the requests per secon
 
 Symfony 8.0, 8.1 and 8.2 were measured first, and the other versions separately, along with 8.2
 to check that its numbers were still the same (they were within 2%). The versions of the Empty Edition are v2.1.0,
-v4.4.0, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2. The ones of MicroFrameworkBundle are 0.5.2,
+v4.4.1, v5.4.1, v6.4.1, v7.4.0, v8.0.0 (also used for 8.1) and v8.2.2. The ones of MicroFrameworkBundle are 0.5.2,
 0.6.1, 0.7.1, 0.8.4, 0.9.12, 0.10.0, 0.11.2 and 0.12.3.
 
 Only the Symfony components of each version were installed, with Composer's `--with` option.
