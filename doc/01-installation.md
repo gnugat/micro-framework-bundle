@@ -30,8 +30,9 @@ composer remove --no-scripts symfony/framework-bundle
 composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
-With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) updates `config/bundles.php`,
-and deletes the files that came with `FrameworkBundle`, even if they've been changed.
+With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) updates `config/bundles.php`.
+
+But it also deletes the files that came with `FrameworkBundle`, even if they've been changed!
 
 Get back the ones that are still needed, and delete `config/packages/routing.yaml`
 so that the `DEFAULT_URI` environment variable isn't read on each request:
