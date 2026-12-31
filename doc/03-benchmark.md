@@ -55,33 +55,39 @@ so preloading and disabling the error handler have no measurable effect.
 
 ## Evolution
 
-Requests per second for each version of Symfony, since the first long-term support one with the Runtime component.
-The last column is the difference between MicroFrameworkBundle and Symfony's skeleton.
+Requests per second for each version of Symfony. The last column is the difference
+between MicroFrameworkBundle and Symfony's skeleton.
+
+FrankenPHP is used from Symfony 7.4, as its worker mode is included in the Runtime component since then.
+The older versions are served by PHP's built-in web server:
+compare their differences with the ones of FrankenPHP, but not their requests per second.
 
 ### Classic mode
 
-| Symfony | Bundle | Skeleton | MicroFrameworkBundle | Difference |
-|---------|--------|---------:|---------------------:|-----------:|
-| 8.2     | 0.12   |    4 816 |                6 592 |       1.4x |
-| 8.1     | 0.11   |    4 201 |                6 130 |       1.5x |
-| 8.0     | 0.10   |    4 662 |                6 562 |       1.4x |
-| 7.4     | 0.9    |    4 548 |                6 276 |       1.4x |
-| 6.4     | 0.8    |    4 941 |                6 510 |       1.3x |
-| 5.4     | 0.7    |    5 937 |                6 823 |       1.1x |
+| Symfony | PHP | Server     | Bundle | Skeleton | MicroFrameworkBundle | Difference |
+|---------|-----|------------|--------|---------:|---------------------:|-----------:|
+| 8.2     | 8.4 | FrankenPHP | 0.12   |    4 816 |                6 592 |       1.4x |
+| 8.1     | 8.4 | FrankenPHP | 0.11   |    4 201 |                6 130 |       1.5x |
+| 8.0     | 8.4 | FrankenPHP | 0.10   |    4 662 |                6 562 |       1.4x |
+| 7.4     | 8.4 | FrankenPHP | 0.9    |    4 548 |                6 276 |       1.4x |
+| 6.4     | 8.1 | Built-in   | 0.8    |    5 537 |                7 483 |       1.4x |
+| 5.4     | 8.0 | Built-in   | 0.7    |    5 265 |                6 245 |       1.2x |
+| 4.4     | 7.2 | Built-in   | 0.6    |    3 879 |                5 127 |       1.3x |
+| 3.4     | 7.1 | Built-in   | 0.5    | <sup>*</sup>2 267 | <sup>**</sup>7 147 |       3.2x |
+
+> **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
+>
+> * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which Symfony's skeleton replaced in Symfony 4.0
+> * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), now deprecated in favour of Symfony's skeleton
 
 ### Worker mode
 
-| Symfony | Bundle | Skeleton | MicroFrameworkBundle | Difference |
-|---------|--------|---------:|---------------------:|-----------:|
-| 8.2     | 0.12   |   15 500 |               19 695 |       1.3x |
-| 8.1     | 0.11   |   13 001 |               18 271 |       1.4x |
-| 8.0     | 0.10   |   14 750 |               20 059 |       1.4x |
-| 7.4     | 0.9    |   14 066 |               19 535 |       1.4x |
-| 6.4     | 0.8    |   14 546 |               19 320 |       1.3x |
-| 5.4     | 0.7    |   16 505 |               20 227 |       1.2x |
-
-> **Note**: worker mode is included in the Runtime component since Symfony 7.4.
-> Before, it needs the [runtime/frankenphp-symfony](https://github.com/php-runtime/frankenphp-symfony) package.
+| Symfony | PHP | Server     | Bundle | Skeleton | MicroFrameworkBundle | Difference |
+|---------|-----|------------|--------|---------:|---------------------:|-----------:|
+| 8.2     | 8.4 | FrankenPHP | 0.12   |   15 500 |               19 695 |       1.3x |
+| 8.1     | 8.4 | FrankenPHP | 0.11   |   13 001 |               18 271 |       1.4x |
+| 8.0     | 8.4 | FrankenPHP | 0.10   |   14 750 |               20 059 |       1.4x |
+| 7.4     | 8.4 | FrankenPHP | 0.9    |   14 066 |               19 535 |       1.4x |
 
 These applications were measured separately, so the numbers for Symfony 8.2 are slightly different from the ones in the first table.
 
@@ -97,6 +103,13 @@ Number of dependencies, for each version of Symfony:
 | 7.4     | 0.9    |       32 |                   29 |
 | 6.4     | 0.8    |       31 |                   28 |
 | 5.4     | 0.7    |       33 |                   29 |
+| 4.4     | 0.6    |       34 |                   30 |
+| 3.4     | 0.5    | <sup>*</sup>87 | <sup>**</sup>19 |
+
+> **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
+>
+> * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which Symfony's skeleton replaced in Symfony 4.0
+> * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), now deprecated in favour of Symfony's skeleton
 
 ## How to reproduce it
 
@@ -205,14 +218,31 @@ Then use the same controller without `AbstractController`, and the same commands
 
 These tables compare the same applications with previous versions of Symfony.
 They were created as above, by following the Installation page of each version of MicroFrameworkBundle.
+With Symfony 3.4, they come from the Standard Edition and the Empty Edition instead of Symfony's skeleton.
 
-* PHP: 8.4.29 for all of them, as FrankenPHP needs PHP 8.2 and Symfony 8 needs PHP 8.4
 * Symfony: the latest version of each branch on 2026-12-31, installed with Composer's `--with` option
-* MicroFrameworkBundle: 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
+* Standard Edition: v3.4.47. Its dependencies include the 51 packages that `symfony/symfony` replaces
+* Empty Edition: v2.1.0, with the Dotenv component added
+* MicroFrameworkBundle: 0.5.2, 0.6.1, 0.7.2, 0.8.5, 0.9.13, 0.10.1, 0.11.3 and 0.12.4
 
-There are some differences between them:
+From Symfony 7.4, the applications were measured as above, with PHP 8.4.29.
 
-* Symfony 6.4 and lower, in worker mode: `runtime/frankenphp-symfony` 1.0.0 was added,
-  with the environment variable `APP_RUNTIME=Runtime\FrankenPhpSymfony\Runtime`.
-  It isn't counted in the dependencies
-* Symfony 5.4: the route is in a YAML file, instead of the `#[Route]` attribute
+With Symfony 6.4 and lower, they were served by PHP's built-in web server, with the oldest version of PHP
+that can run all the applications (8.1.34, 8.0.30, 7.2.34 and 7.1.33), and without displaying and logging PHP errors:
+
+```console
+APP_ENV=prod php -d opcache.enable=1 -d display_errors=0 -d log_errors=0 -S 127.0.0.1:8000 -t public
+```
+
+They were called by [ab](https://httpd.apache.org/docs/current/programs/ab.html), one request at a time,
+three times for 2 seconds or 50 000 requests (the limit of `ab -t`):
+
+```console
+ab -t 2 http://127.0.0.1:8000/index.php/hello-world
+```
+
+There are some differences between these applications:
+
+* Symfony 4.4: the version 5.4 of the Dotenv and Runtime components was added, as Runtime didn't exist yet
+* Symfony 5.4 and lower: the route is in a YAML file, instead of the `#[Route]` attribute
+  (or in a `@Route` annotation, with the Standard Edition)
