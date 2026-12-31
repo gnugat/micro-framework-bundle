@@ -12,6 +12,7 @@
 namespace tests\Gnugat\MicroFrameworkBundle;
 
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\Config\Resource\SelfCheckingResourceChecker;
 
 class ProjectRoutesTest extends TemporaryAppTestCase
 {
@@ -81,6 +82,8 @@ class ProjectRoutesTest extends TemporaryAppTestCase
     {
         $actual = [];
         foreach (array_keys($expected) as $path) {
+            // Symfony only checks once per process if the files have changed, and requests usually don't share theirs
+            (new \ReflectionProperty(SelfCheckingResourceChecker::class, 'cache'))->setValue(null, []);
             $actual[$path] = $this->get($path, $debug)->getStatusCode();
         }
 
