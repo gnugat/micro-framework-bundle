@@ -6,13 +6,6 @@ services:
         calls:
             - [ enableOptionalWarmers, [] ]
 
-    router_cache_warmer:
-        class: 'Gnugat\MicroFrameworkBundle\Service\RouterCacheWarmer'
-        arguments:
-            - '@router'
-        tags:
-            - {name: kernel.cache_warmer }
-
     cache_warmup_command:
         class: 'Gnugat\MicroFrameworkBundle\Command\CacheWarmupCommand'
         public: true

@@ -16,7 +16,7 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\CacheWarmerComp
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\IgnoredControllerAttributesCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControllersCompilerPass;
-use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RoutingResolverCompilerPass;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RouterMatchCommandCompilerPass;
 use Symfony\Component\Console\ConsoleBundle;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -25,10 +25,14 @@ use Symfony\Component\DependencyInjection\Kernel\ServicesBundle;
 use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Symfony\Component\HttpKernel\KernelEvents;
+use Symfony\Component\Routing\DependencyInjection\AddExpressionLanguageProvidersPass;
 use Symfony\Component\Routing\DependencyInjection\RoutingControllerPass;
+use Symfony\Component\Routing\DependencyInjection\RoutingResolverPass;
+use Symfony\Component\Routing\RouterBundle;
 
 #[RequiredBundle(ServicesBundle::class)]
 #[RequiredBundle(ConsoleBundle::class)]
+#[RequiredBundle(RouterBundle::class)]
 class GnugatMicroFrameworkBundle extends Bundle
 {
     #[\Override]
@@ -38,7 +42,10 @@ class GnugatMicroFrameworkBundle extends Bundle
         $container->addCompilerPass(new CacheWarmerCompilerPass());
         $container->addCompilerPass(new RoutingControllerPass());
         $container->addCompilerPass(new PublicControllersCompilerPass());
-        $container->addCompilerPass(new RoutingResolverCompilerPass());
+        $container->addCompilerPass(new RoutingResolverPass());
+        // Allows the conditions of routes to use the services that have the `AsRoutingConditionService` attribute
+        $container->addCompilerPass(new AddExpressionLanguageProvidersPass());
+        $container->addCompilerPass(new RouterMatchCommandCompilerPass());
         $container->addCompilerPass(new IgnoredControllerAttributesCompilerPass());
         // Before MonologBundle's `LoggerChannelPass`
         $container->addCompilerPass(new ErrorListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 16);

@@ -28,15 +28,18 @@ class DefaultUriTest extends TestCase
             tests\Gnugat\MicroFrameworkBundle\App\Extra\GenerateUrlCommand:
                 autowire: true
                 autoconfigure: true
-            test.request_stack:
-                alias: Symfony\Component\HttpFoundation\RequestStack
-                public: true
+            tests\Gnugat\MicroFrameworkBundle\App\Extra\RunCommandController:
+                autowire: true
+                autoconfigure: true
 
         YAML;
     private const ROUTE = <<<'YAML'
         extra:
             path: /extra
             controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController
+        run_command:
+            path: /run-command
+            controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\RunCommandController
 
         YAML;
 
@@ -94,10 +97,10 @@ class DefaultUriTest extends TestCase
     {
         $_ENV['DEFAULT_URI'] = 'https://example.com:8443/shop';
 
-        self::assertSame(
-            'http://request.example.com/extra',
-            $this->generateUrl(Request::create('http://request.example.com/extra')),
-        );
+        $kernel = new TemporaryAppKernel($this->projectDir, false);
+        $response = $kernel->handle(Request::create('http://request.example.com/run-command'));
+
+        self::assertSame('http://request.example.com/extra', $response->getContent());
     }
 
     #[Test]
@@ -112,16 +115,9 @@ class DefaultUriTest extends TestCase
         self::assertSame('https://parameter.example.com/extra', $this->generateUrl());
     }
 
-    private function generateUrl(?Request $request = null): string
+    private function generateUrl(): string
     {
-        $kernel = new TemporaryAppKernel($this->projectDir, false);
-        $kernel->boot();
-        if (null !== $request) {
-            self::assertSame(200, $kernel->handle($request)->getStatusCode());
-            $kernel->getContainer()->get('test.request_stack')->push($request);
-        }
-
-        $application = new KernelApplication($kernel);
+        $application = new KernelApplication(new TemporaryAppKernel($this->projectDir, false));
         $application->setAutoExit(false);
         $applicationTester = new ApplicationTester($application);
         self::assertSame(0, $applicationTester->run(['command' => 'generate-url']), $applicationTester->getDisplay());

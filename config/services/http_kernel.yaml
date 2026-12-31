@@ -1,4 +1,6 @@
 parameters:
+    kernel.default_locale: en
+    kernel.enabled_locales: []
     http_kernel.handle_all_throwables: true
 
 services:

@@ -129,6 +129,8 @@ class ConsoleTest extends TestCase
 
         self::assertSame(Command::SUCCESS, $statusCode, $this->app->getDisplay());
         self::assertStringContainsString('cache:warmup', $this->app->getDisplay());
+        // It needs `debug:router`
+        self::assertStringNotContainsString('router:match', $this->app->getDisplay());
         self::assertSame([], $deprecations);
     }
 

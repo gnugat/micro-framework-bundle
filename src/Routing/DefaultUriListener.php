@@ -25,14 +25,20 @@ class DefaultUriListener
     public function __construct(
         private RequestContext $requestContext,
         private RequestStack $requestStack,
+        private string $baseUrl,
         private string $defaultUri,
     ) {
     }
 
     public function onConsoleCommand(): void
     {
+        // The request context already uses the parameter
+        if ('' !== $this->baseUrl || '' === $this->defaultUri) {
+            return;
+        }
+
         // A command can also be run while handling a request
-        if ('' === $this->defaultUri || null !== $this->requestStack->getCurrentRequest()) {
+        if (null !== $this->requestStack->getCurrentRequest()) {
             return;
         }
 

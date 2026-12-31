@@ -14,7 +14,6 @@ namespace Gnugat\MicroFrameworkBundle\DependencyInjection\Extension;
 use Gnugat\MicroFrameworkBundle\Routing\ControllerServicesLoader;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\Routing\Attribute\AsRouteLoader;
 use Symfony\Component\Routing\Attribute\Route;
 
 trait RoutingTrait
@@ -32,35 +31,34 @@ trait RoutingTrait
         $container->registerAttributeForAutoconfiguration(Route::class, static function (ChildDefinition $definition, Route $attribute, \ReflectionClass|\ReflectionMethod $reflector): void {
             $definition->addTag('routing.controller');
         });
+    }
 
-        $container->registerAttributeForAutoconfiguration(AsRouteLoader::class, static function (ChildDefinition $definition): void {
-            $definition->addTag('routing.route_loader');
-        });
-
-        if (false === $container->hasParameter('router.resource')) {
-            $directory = $container->getParameter('kernel.project_dir').'/config/routings';
-            // Hidden files (e.g. `.gitkeep`) are ignored, they aren't loaded either
-            $hasRoutings = $container->fileExists($directory) && [] !== glob("{$directory}/*");
-            if (!$hasRoutings) {
-                $container->setParameter('router.resource', 'routing.controllers');
-                $container->setParameter('router.resource_type', null);
-            } else {
-                $container->setParameter(
-                    'router.resource',
-                    '%kernel.project_dir%/config/routings',
-                );
+    /**
+     * RouterBundle needs to know where the routes are.
+     */
+    private function prependRouting(ContainerBuilder $container): void
+    {
+        foreach ($container->getExtensionConfig('router') as $config) {
+            if (isset($config['resource'])) {
+                return;
             }
         }
-        if (false === $container->hasParameter('router.resource_type')) {
-            $container->setParameter('router.resource_type', 'directory');
+
+        $directory = $container->getParameter('kernel.project_dir').'/config/routings';
+        // Hidden files (e.g. `.gitkeep`) are ignored, they aren't loaded either
+        $hasRoutings = $container->fileExists($directory) && [] !== glob("{$directory}/*");
+        $resource = $hasRoutings ? '%kernel.project_dir%/config/routings' : 'routing.controllers';
+        $type = $hasRoutings ? 'directory' : null;
+
+        if ($container->hasParameter('router.resource')) {
+            $resource = $container->getParameter('router.resource');
+            $type = 'directory';
         }
-        $kernelEnvironment = $container->getParameter('kernel.environment');
-        $kernelContainerClass = $container->getParameter(
-            'kernel.container_class',
-        );
-        $container->setParameter(
-            'router.cache_class_prefix',
-            $kernelContainerClass.ucfirst($kernelEnvironment),
-        );
+
+        if ($container->hasParameter('router.resource_type')) {
+            $type = $container->getParameter('router.resource_type');
+        }
+
+        $container->prependExtensionConfig('router', ['resource' => $resource, 'type' => $type]);
     }
 }

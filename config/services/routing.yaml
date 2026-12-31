@@ -1,69 +1,11 @@
-parameters:
-    # Start of the URLs generated in commands (`http://localhost` if it's empty)
-    router.request_context.base_url: '%env(string:default::DEFAULT_URI)%'
-    router.options:
-        cache_dir: '%kernel.build_dir%'
-        debug: '%kernel.debug%'
-        resource_type: '%router.resource_type%'
-        generator_class: 'Symfony\Component\Routing\Generator\CompiledUrlGenerator'
-        generator_dumper_class: 'Symfony\Component\Routing\Generator\Dumper\CompiledUrlGeneratorDumper'
-        matcher_class: 'Symfony\Component\Routing\Matcher\RedirectableCompiledUrlMatcher'
-        matcher_dumper_class: 'Symfony\Component\Routing\Matcher\Dumper\CompiledUrlMatcherDumper'
-
 services:
-    # Only creates `routing.loader` when the routes aren't cached
-    router:
-        class: 'Symfony\Component\Routing\DependencyInjection\Router'
-        public: false
-        arguments:
-            - '@Psr\Container\ContainerInterface' # Replaced with a locator for `routing.loader`
-            - '%router.resource%'
-            - '%router.options%'
-            - '@router.request_context'
-            - '@parameter_bag'
-        calls:
-            - [ setConfigCacheFactory, ['@config_cache_factory'] ]
-        tags:
-            - { name: container.service_subscriber, id: routing.loader }
-
-    'Symfony\Component\Routing\RouterInterface':
-        alias: router
-
-    'Symfony\Component\Routing\Generator\UrlGeneratorInterface':
-        alias: router
-
-    routing.loader:
-        class: 'Symfony\Component\Config\Loader\DelegatingLoader'
-        public: false
-        arguments:
-            - '@routing.resolver'
-
-    routing.resolver:
-        class: 'Symfony\Component\Config\Loader\LoaderResolver'
-        public: false
-
-    # Used by the matcher (trailing slash, https), and by the routes with `redirect_to_route` or `redirect_to`
-    'Symfony\Component\Routing\Controller\RedirectController':
-        public: true
-        shared: false
-        arguments:
-            - '@router'
-            - !service { class: int, factory: ['@router.request_context', getHttpPort] }
-            - !service { class: int, factory: ['@router.request_context', getHttpsPort] }
-
-    router.request_context:
-        class: 'Symfony\Component\Routing\RequestContext'
-        public: false
-
-    'Symfony\Component\Routing\RequestContext':
-        alias: router.request_context
-
     'Gnugat\MicroFrameworkBundle\Routing\DefaultUriListener':
         public: false
         arguments:
             - '@router.request_context'
             - '@request_stack'
             - '%router.request_context.base_url%'
+            - '%env(string:default::DEFAULT_URI)%'
         tags:
             # Before the other listeners, so they can generate URLs too
             - { name: kernel.event_listener, event: console.command, method: onConsoleCommand, priority: 1024 }

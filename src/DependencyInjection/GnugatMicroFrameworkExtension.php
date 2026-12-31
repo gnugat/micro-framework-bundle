@@ -17,10 +17,11 @@ use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Loader\LoaderResolver;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
+use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\DirectoryLoader;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
-class GnugatMicroFrameworkExtension extends Extension
+class GnugatMicroFrameworkExtension extends Extension implements PrependExtensionInterface
 {
     use HttpKernelTrait;
     use RoutingTrait;
@@ -37,5 +38,11 @@ class GnugatMicroFrameworkExtension extends Extension
 
         $this->loadHttpKernel($configs, $container);
         $this->loadRouting($configs, $container);
+    }
+
+    #[\Override]
+    public function prepend(ContainerBuilder $container): void
+    {
+        $this->prependRouting($container);
     }
 }
