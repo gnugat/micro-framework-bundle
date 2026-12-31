@@ -185,10 +185,3 @@ There are some differences between them:
   and were added to the skeleton
 * Symfony 8.0 and 8.1: the Dotenv and Runtime components were added to the Empty Edition, with `public/index.php` from v8.2.2
 * Symfony 3.4: the applications don't use the Runtime component, and the Dotenv one was added to the Empty Edition
-
-## Previous benchmarks
-
-These come from other setups, so their numbers can't be compared with the ones above:
-
-* [2024](11-benchmark-2024.md), with Symfony 7.1
-* [2016](10-benchmark-2016.md), with the Symfony Standard Edition
