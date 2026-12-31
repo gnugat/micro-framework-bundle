@@ -92,7 +92,7 @@ dependency on frontend tools (which we might not need if we're only creating API
 It is still possible to install it by registering `DataCollectors` as well as the
 `Profiler`.
 
-> **Note**: The `ErrorHandler` component is used for the [error pages](20-incompatibility.md#error-pages).
+> **Note**: The `ErrorHandler` component is used for the [error pages](05-incompatibility.md#error-pages).
 
 ### HttpCache
 

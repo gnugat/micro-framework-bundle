@@ -44,19 +44,19 @@ menu:
 
         performance:
             text: Performance
-            relativeUrl: doc/04-performance.html
+            relativeUrl: doc/02-performance.html
 
         benchmark:
             text: Benchmark
-            relativeUrl: doc/12-benchmark-2026.html
+            relativeUrl: doc/03-benchmark.html
 
         compatibility:
             text: Compatibility
-            relativeUrl: doc/02-compatibility.html
+            relativeUrl: doc/04-compatibility.html
 
         incompatibility:
             text: Incompatibility
-            relativeUrl: doc/20-incompatibility.html
+            relativeUrl: doc/05-incompatibility.html
 
         github:
             text: GitHub

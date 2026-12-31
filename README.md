@@ -21,13 +21,13 @@ and to update the kernel and the console.
     * "add what you need" philosophy
     * few dependencies
     * small API
-    * small footprint for better performance (see [Benchmark](doc/12-benchmark-2026.md))
+    * small footprint for better performance (see [Benchmark](doc/03-benchmark.md))
 * all mod cons, including:
     * autowiring/autoconfiguration (e.g. `#[AsCommand]` and `#[AsEventListener]`)
     * routing attributes (e.g. `#[Route]`, `#[AsRouteLoader]` and `#[AsRoutingConditionService]`)
-    * FrankenPHP and its worker mode (see [Performance](doc/04-performance.md#worker-mode))
-* compatible with most third party bundles (see [Compatibility](doc/02-compatibility.md))
-* there are however some intentional incompatibilities (see [Incompatibility](doc/20-incompatibility.md))
+    * FrankenPHP and its worker mode (see [Performance](doc/02-performance.md#worker-mode))
+* compatible with most third party bundles (see [Compatibility](doc/04-compatibility.md))
+* there are however some intentional incompatibilities (see [Incompatibility](doc/05-incompatibility.md))
 
 ## Want to know more?
 

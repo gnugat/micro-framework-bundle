@@ -48,7 +48,7 @@ rm config/packages/routing.yaml
 <summary>For existing applications</summary>
 
 * The `framework` configuration key isn't available anymore: remove it from `config/services.yaml`
-  and from the files in `config/packages/` ([here's what can be configured](20-incompatibility.md#framework-configuration))
+  and from the files in `config/packages/` ([here's what can be configured](05-incompatibility.md#framework-configuration))
 * If `config/packages/routing.yaml` has other options, only remove `default_uri` from it
 * Older applications might not have the Runtime component: [add it](#without-the-runtime-component)
 * They might not have Symfony Flex either, here's [what to do without it](#without-symfony-flex)
@@ -131,7 +131,7 @@ Then:
 If any step fails, then check:
 
 * if there's any `framework` configuration left
-* if one of your bundles needs `FrameworkBundle` (see [Compatibility](02-compatibility.md))
+* if one of your bundles needs `FrameworkBundle` (see [Compatibility](04-compatibility.md))
 
 ## Without the Runtime component
 
