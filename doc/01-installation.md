@@ -2,17 +2,19 @@
 
 `MicroFrameworkBundle` can be installed in new and existing applications.
 
-Here's how to create a new Symfony 8 project:
+Here's how to create a new Symfony 8 project, with the [Symfony CLI](https://symfony.com/download):
 
 ```console
-composer create-project symfony/skeleton:"^8.2" my_project_directory
+symfony new my_project_directory --version="8.2.*"
 cd my_project_directory
 ```
 
+> **Note**: Without the Symfony CLI, use `composer create-project symfony/skeleton:"8.2.*" my_project_directory`,
+> then commit the files with git (`symfony new` already does it).
+
 ## Dependencies
 
-> **Note**: For an existing application, commit everything first. When removing `FrameworkBundle`,
-> Symfony Flex also deletes the files that came with it, even if they've been changed.
+> **Note**: For an existing application, commit everything first.
 
 Replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
@@ -21,44 +23,22 @@ composer remove --no-scripts symfony/framework-bundle
 composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
+When removing `FrameworkBundle`, Symfony Flex also deletes the files that came with it, even if they've been changed.
+Get back the ones that are still needed:
+
+```console
+git checkout .gitignore config/services.yaml public/index.php src/Kernel.php
+```
+
 Symfony Flex, which is in `symfony/skeleton`, updates `config/bundles.php`.
 If your application doesn't have it, then replace:
 
 * `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
 * with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
 
-Symfony Flex also deletes `config/services.yaml`, `src/Kernel.php` and `public/index.php`,
-and removes its lines from `.gitignore`. For an existing application, get yours back with git.
-In a new project, create them again with the next sections.
-
-## Git
-
-In a new project, `.gitignore` is now empty. Put these lines back, so that the dependencies, the cache
-and your local passwords aren't committed:
-
-```
-/.env.local
-/.env.local.php
-/.env.*.local
-/var/
-/vendor/
-```
-
 ## Configuration
 
-Set up autowiring and autoconfiguration in `config/services.yaml`:
-
-```yaml
-services:
-    _defaults:
-        autowire: true
-        autoconfigure: true
-
-    App\:
-        resource: '../src/'
-```
-
-The `framework` configuration key isn't available anymore. For an existing application, remove it from
+The `framework` configuration key isn't available anymore. If your application uses it, remove it from
 `config/services.yaml` and from the files in `config/packages/`:
 [here's what can be configured](20-incompatibility.md#framework-configuration).
 
@@ -108,22 +88,6 @@ class Kernel extends BaseKernel
 
 > **Note**: `getProjectDir()` is optional: without it, Symfony looks for `composer.json` on each request.
 
-## Front controller
-
-Create `public/index.php` if it was deleted:
-
-```php
-<?php
-
-use App\Kernel;
-
-require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
-
-return static function (array $context) {
-    return new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
-};
-```
-
 ## Console
 
 In the `bin/console` file, replace:
@@ -162,7 +126,8 @@ class HelloController
 1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
    (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
 2. list the commands: `bin/console`
-3. start a web server: `php -S localhost:8000 -t public`, then open `http://localhost:8000/hello`
+3. start the web server of the Symfony CLI: `symfony server:start`, then open `http://localhost:8000/hello`
+   (or use the one of PHP: `php -S localhost:8000 -t public`)
 4. run your tests
 
 If any step fails, then check:
