@@ -1,22 +1,20 @@
 # Compatibility
 
-`MicroFrameworkBundle` can be used with most third party bundles. The compatible ones of this list are tested with Symfony 8.2:
+`MicroFrameworkBundle` can be used with most third party bundles. These ones are tested with Symfony 8.2:
 
-| Bundle                                | Compatible                                             |
-|---------------------------------------|--------------------------------------------------------|
-| `symfony/monolog-bundle`              | yes                                                    |
-| `symfony/debug-bundle`                | yes                                                    |
-| `symfony/twig-bundle`                 | yes                                                    |
-| `twig/extra-bundle`                   | yes                                                    |
-| `league/flysystem-bundle`             | yes                                                    |
-| `sentry/sentry-symfony`               | yes                                                    |
-| `nelmio/cors-bundle`                  | yes                                                    |
-| `symfony/maker-bundle`                | yes, but its controllers use `AbstractController`      |
-| `symfony/security-bundle`             | [with stateless firewalls](#securitybundle)            |
-| `doctrine/doctrine-bundle`            | [with CacheBundle](#doctrinebundle)                    |
-| `doctrine/doctrine-migrations-bundle` | [with CacheBundle](#doctrinebundle)                    |
-| `symfony/web-profiler-bundle`         | no, it needs the profiler from `FrameworkBundle`       |
-| `lexik/jwt-authentication-bundle`     | no, its commands extend a class from `FrameworkBundle` |
+| Bundle                                | Compatible                                        |
+|---------------------------------------|---------------------------------------------------|
+| `symfony/monolog-bundle`              | yes                                               |
+| `symfony/debug-bundle`                | yes                                               |
+| `symfony/twig-bundle`                 | yes                                               |
+| `twig/extra-bundle`                   | yes                                               |
+| `league/flysystem-bundle`             | yes                                               |
+| `sentry/sentry-symfony`               | yes                                               |
+| `nelmio/cors-bundle`                  | yes                                               |
+| `symfony/maker-bundle`                | yes, but its controllers use `AbstractController` |
+| `symfony/security-bundle`             | [with stateless firewalls](#securitybundle)       |
+| `doctrine/doctrine-bundle`            | [with CacheBundle](#doctrinebundle)               |
+| `doctrine/doctrine-migrations-bundle` | [with CacheBundle](#doctrinebundle)               |
 
 ## Bundles that require FrameworkBundle
 
