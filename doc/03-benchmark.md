@@ -32,11 +32,11 @@ with the code of the [Performance](02-performance.md#database) page:
 
 We recommend enabling both [preloading and JIT](02-performance.md#php-settings):
 
-| Settings                   | Skeleton |         Bundle | Skeleton (worker) | Bundle (worker) |
-|----------------------------|---------:|---------------:|------------------:|----------------:|
-| Default                    |    4 900 | _(1.4x)_ 6 648 |            15 876 | _(1.3x)_ 20 365 |
-| Preloading                 |    6 393 | _(1.3x)_ 8 356 |            15 640 | _(1.3x)_ 19 947 |
-| JIT (on top of preloading) |    6 286 | _(1.3x)_ 8 329 |            19 115 | _(1.2x)_ 22 422 |
+| Settings         | Skeleton (classic) | Bundle (classic) | Skeleton (worker) | Bundle (worker) |
+|------------------|-------------------:|-----------------:|------------------:|----------------:|
+| Default          |              4 900 |   _(1.4x)_ 6 648 |            15 876 | _(1.3x)_ 20 365 |
+| Preloading       |              6 393 |   _(1.3x)_ 8 356 |            15 640 | _(1.3x)_ 19 947 |
+| Preloading + JIT |              6 286 |   _(1.3x)_ 8 329 |            19 115 | _(1.2x)_ 22 422 |
 
 With MicroFrameworkBundle, the application then answers:
 
@@ -58,16 +58,16 @@ Here are the same numbers, with the ones of older versions. In parentheses, the 
 and Symfony's skeleton. Symfony 6.4 and lower are served by PHP's built-in web server:
 compare their differences with the ones of FrankenPHP, but not their requests per second.
 
-| Symfony | PHP |          Skeleton |                      Bundle | Skeleton (worker) | Bundle (worker) |
-|---------|-----|------------------:|----------------------------:|------------------:|----------------:|
-| 8.2     | 8.4 |             4 900 |              _(1.4x)_ 6 648 |            15 876 | _(1.3x)_ 20 365 |
-| 8.1     | 8.4 |             4 275 |              _(1.5x)_ 6 222 |            13 347 | _(1.4x)_ 18 732 |
-| 8.0     | 8.4 |             4 718 |              _(1.4x)_ 6 707 |            15 304 | _(1.3x)_ 19 992 |
-| 7.4     | 8.4 |             4 624 |              _(1.4x)_ 6 408 |            14 515 | _(1.3x)_ 19 453 |
-| 6.4     | 8.1 |             5 422 |              _(1.4x)_ 7 417 |                 - |               - |
-| 5.4     | 8.0 |             5 081 |              _(1.2x)_ 6 049 |                 - |               - |
-| 4.4     | 7.2 |             3 723 |              _(1.3x)_ 4 832 |                 - |               - |
-| 3.4     | 7.1 | <sup>*</sup>2 134 | _(3.2x)_ <sup>**</sup>6 823 |                 - |               - |
+| Symfony | PHP | Skeleton (classic) |            Bundle (classic) | Skeleton (worker) | Bundle (worker) |
+|---------|-----|-------------------:|----------------------------:|------------------:|----------------:|
+| 8.2     | 8.4 |              4 900 |              _(1.4x)_ 6 648 |            15 876 | _(1.3x)_ 20 365 |
+| 8.1     | 8.4 |              4 275 |              _(1.5x)_ 6 222 |            13 347 | _(1.4x)_ 18 732 |
+| 8.0     | 8.4 |              4 718 |              _(1.4x)_ 6 707 |            15 304 | _(1.3x)_ 19 992 |
+| 7.4     | 8.4 |              4 624 |              _(1.4x)_ 6 408 |            14 515 | _(1.3x)_ 19 453 |
+| 6.4     | 8.1 |              5 422 |              _(1.4x)_ 7 417 |                 - |               - |
+| 5.4     | 8.0 |              5 081 |              _(1.2x)_ 6 049 |                 - |               - |
+| 4.4     | 7.2 |              3 723 |              _(1.3x)_ 4 832 |                 - |               - |
+| 3.4     | 7.1 |  <sup>*</sup>2 134 | _(3.2x)_ <sup>**</sup>6 823 |                 - |               - |
 
 > **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
 >
