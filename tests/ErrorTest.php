@@ -25,7 +25,7 @@ use tests\Gnugat\MicroFrameworkBundle\App\MinimalAppKernel;
 
 class ErrorTest extends TemporaryAppTestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         services:
             _defaults:
                 autowire: true

@@ -24,7 +24,7 @@ class BundlesAppKernel extends MinimalAppKernel
     public function __construct(
         string $projectDir,
         bool $debug,
-        private array $otherBundles,
+        private readonly array $otherBundles,
     ) {
         parent::__construct($projectDir, $debug);
     }

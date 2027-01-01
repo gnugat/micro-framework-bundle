@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Exception\LogicException;
 
 class ControllerAttributeTest extends TemporaryAppTestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\SignedController:
                 autoconfigure: true

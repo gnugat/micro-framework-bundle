@@ -24,7 +24,7 @@ use Symfony\Component\Routing\RouteCollection;
 class ProjectRoutesLoader extends Loader
 {
     public function __construct(
-        private string $projectDir,
+        private readonly string $projectDir,
         string $env,
     ) {
         parent::__construct($env);

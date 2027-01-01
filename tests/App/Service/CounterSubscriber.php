@@ -19,7 +19,7 @@ use Symfony\Contracts\Service\ServiceSubscriberInterface;
 class CounterSubscriber implements ServiceSubscriberInterface
 {
     public function __construct(
-        private ContainerInterface $services,
+        private readonly ContainerInterface $services,
     ) {
     }
 

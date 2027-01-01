@@ -26,10 +26,10 @@ use Symfony\Component\HttpKernel\KernelInterface;
 class CacheClearCommand extends Command
 {
     public function __construct(
-        private CacheClearerInterface $cacheClearer,
-        private CacheClearerInterface $kernelCacheClearer,
-        private string $cacheDir,
-        private KernelInterface $kernel,
+        private readonly CacheClearerInterface $cacheClearer,
+        private readonly CacheClearerInterface $kernelCacheClearer,
+        private readonly string $cacheDir,
+        private readonly KernelInterface $kernel,
     ) {
         parent::__construct();
     }

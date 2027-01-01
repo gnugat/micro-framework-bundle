@@ -21,7 +21,7 @@ use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\CommandBus\SayHelloHandle
 class MyController
 {
     public function __construct(
-        private SayHelloHandler $sayHelloHandler,
+        private readonly SayHelloHandler $sayHelloHandler,
     ) {
     }
 

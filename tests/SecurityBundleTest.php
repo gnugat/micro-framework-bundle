@@ -22,7 +22,7 @@ use tests\Gnugat\MicroFrameworkBundle\App\SecurityBundleAppKernel;
 
 class SecurityBundleTest extends TemporaryAppTestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         security:
             password_hashers:
                 Symfony\Component\Security\Core\User\InMemoryUser: plaintext
@@ -46,7 +46,7 @@ class SecurityBundleTest extends TemporaryAppTestCase
 
         YAML;
 
-    private const CSRF_CONTROLLER = <<<'YAML'
+    private const string CSRF_CONTROLLER = <<<'YAML'
             tests\Gnugat\MicroFrameworkBundle\App\Extra\CsrfController:
                 autoconfigure: true
 

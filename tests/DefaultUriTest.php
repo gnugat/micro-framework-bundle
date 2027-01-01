@@ -23,7 +23,7 @@ use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class DefaultUriTest extends TestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
                 autoconfigure: true
@@ -35,7 +35,7 @@ class DefaultUriTest extends TestCase
                 autoconfigure: true
 
         YAML;
-    private const ROUTE = <<<'YAML'
+    private const string ROUTE = <<<'YAML'
         extra:
             path: /extra
             controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController

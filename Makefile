@@ -11,6 +11,7 @@ PHP_CS_FIXER = docker exec $(LIB_SERVICE) php vendor/bin/php-cs-fixer
 PHPSTAN = docker exec $(LIB_SERVICE) php vendor/bin/phpstan --memory-limit=256M
 PHPUNIT = docker exec $(LIB_SERVICE) php vendor/bin/phpunit
 PHPUNIT_COMPATIBILITY = docker exec $(LIB_SERVICE) php compatibility/vendor/bin/phpunit --configuration=compatibility
+RECTOR = docker exec $(LIB_SERVICE) php vendor/bin/rector
 
 # Misc
 .DEFAULT_GOAL = help
@@ -70,6 +71,12 @@ phpunit: ## Runs the tests with PHPUnit (arg, eg `arg='--filter=testFoo'`)
 phpunit-compatibility: ## Tests the bundles that require FrameworkBundle, as the other tests run without it (arg, eg `arg='--filter=testFoo'`)
 	@$(PHPUNIT_COMPATIBILITY) $(arg)
 
+rector-fix: ## Automated refactorings with Rector (arg, eg `arg='--clear-cache'`)
+	@$(RECTOR) $(arg)
+
+rector-check: ## Refactoring checks with Rector
+	@$(RECTOR) process --dry-run
+
 ## —— Lib 📚 ———————————————————————————————————————————————————————————————————
 lib-init: ## First install / resetting (Docker build, up, etc)
 	@echo ''
@@ -87,7 +94,7 @@ lib-init: ## First install / resetting (Docker build, up, etc)
 	@echo ''
 	@echo '  [OK] Lib initialized'
 
-lib-qa: ## Runs full QA pipeline (composer-dump, cs-check, phpstan, phpunit, phpunit-compatibility)
+lib-qa: ## Runs full QA pipeline (composer-dump, cs-check, phpstan, rector-check, phpunit, phpunit-compatibility)
 	@echo ''
 	@echo '  // Running composer dump...'
 	@$(MAKE) composer-dump
@@ -97,6 +104,9 @@ lib-qa: ## Runs full QA pipeline (composer-dump, cs-check, phpstan, phpunit, php
 	@echo ''
 	@echo '  // Running PHPStan...'
 	@$(MAKE) phpstan
+	@echo ''
+	@echo '  // Running Rector...'
+	@$(MAKE) rector-check
 	@echo ''
 	@echo '  // Running PHPUnit...'
 	@$(MAKE) phpunit

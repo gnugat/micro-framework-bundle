@@ -22,7 +22,7 @@ use tests\Gnugat\MicroFrameworkBundle\App\BundlesAppKernel;
 
 class TwigBundleTest extends TemporaryAppTestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\TwigController:
                 autoconfigure: true
@@ -30,8 +30,8 @@ class TwigBundleTest extends TemporaryAppTestCase
 
         YAML;
 
-    private const TEMPLATE = "{{ name }} {{ path('twig') }} {{ url('twig') }} {{ absolute_url('/a.css') }}";
-    private const PAGE = 'Twig /twig http://localhost/twig http://localhost/a.css';
+    private const string TEMPLATE = "{{ name }} {{ path('twig') }} {{ url('twig') }} {{ absolute_url('/a.css') }}";
+    private const string PAGE = 'Twig /twig http://localhost/twig http://localhost/a.css';
 
     #[Test]
     #[TestWith([false])]

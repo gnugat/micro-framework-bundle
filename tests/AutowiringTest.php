@@ -25,7 +25,7 @@ use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class AutowiringTest extends TestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         services:
             _defaults:
                 autowire: true

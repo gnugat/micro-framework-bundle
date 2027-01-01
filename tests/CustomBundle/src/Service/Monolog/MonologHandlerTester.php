@@ -18,7 +18,7 @@ use Monolog\LogRecord;
 
 class MonologHandlerTester extends Handler
 {
-    private const NO_LOG = '';
+    private const string NO_LOG = '';
 
     private $log = self::NO_LOG;
 

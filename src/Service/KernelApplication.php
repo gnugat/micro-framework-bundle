@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\KernelInterface;
 class KernelApplication extends Application
 {
     public function __construct(
-        private KernelInterface $kernel,
+        private readonly KernelInterface $kernel,
     ) {
         parent::__construct('Micro Symfony', Kernel::VERSION, new KernelContainer($kernel));
 

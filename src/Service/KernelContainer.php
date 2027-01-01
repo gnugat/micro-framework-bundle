@@ -23,7 +23,7 @@ use Symfony\Component\HttpKernel\KernelInterface;
 class KernelContainer implements ContainerInterface
 {
     public function __construct(
-        private KernelInterface $kernel,
+        private readonly KernelInterface $kernel,
     ) {
     }
 

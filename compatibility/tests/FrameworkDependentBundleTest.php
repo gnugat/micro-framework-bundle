@@ -36,7 +36,7 @@ use Twig\Extra\TwigExtraBundle\TwigExtraBundle;
  */
 class FrameworkDependentBundleTest extends TemporaryAppTestCase
 {
-    private const DOCTRINE = <<<'YAML'
+    private const string DOCTRINE = <<<'YAML'
         doctrine:
             dbal:
                 url: 'sqlite:///%kernel.project_dir%/posts.db'

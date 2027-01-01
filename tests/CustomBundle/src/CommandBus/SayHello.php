@@ -18,9 +18,7 @@ class SayHello
     public function __construct(
         public mixed $name,
     ) {
-        if (null === $name) {
-            $name = 'world';
-        }
+        $name ??= 'world';
         $this->name = $name;
     }
 }

@@ -25,7 +25,7 @@ class LazyLogger extends AbstractLogger
      * @param \Closure(): LoggerInterface $createLogger
      */
     public function __construct(
-        private \Closure $createLogger,
+        private readonly \Closure $createLogger,
     ) {
     }
 

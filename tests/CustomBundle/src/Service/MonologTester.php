@@ -19,8 +19,8 @@ use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Service\Monolog\MonologHa
 class MonologTester
 {
     public function __construct(
-        private Logger $logger,
-        private MonologHandlerTester $monologHandlerTester,
+        private readonly Logger $logger,
+        private readonly MonologHandlerTester $monologHandlerTester,
     ) {
     }
 

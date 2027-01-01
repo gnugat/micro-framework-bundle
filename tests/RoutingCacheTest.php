@@ -18,15 +18,15 @@ use tests\Gnugat\MicroFrameworkBundle\App\Extra\CountingLoader;
 
 class RoutingCacheTest extends TemporaryAppTestCase
 {
-    private const NO_EXTRA_SERVICE = "services: {}\n";
-    private const EXTRA_SERVICE = <<<'YAML'
+    private const string NO_EXTRA_SERVICE = "services: {}\n";
+    private const string EXTRA_SERVICE = <<<'YAML'
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
                 autoconfigure: true
 
         YAML;
-    private const NO_EXTRA_ROUTE = "{}\n";
-    private const EXTRA_ROUTE = <<<'YAML'
+    private const string NO_EXTRA_ROUTE = "{}\n";
+    private const string EXTRA_ROUTE = <<<'YAML'
         extra:
             path: /extra
             controller: tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController

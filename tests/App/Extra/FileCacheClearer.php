@@ -19,8 +19,8 @@ use Symfony\Component\HttpKernel\CacheClearer\CacheClearerInterface;
 class FileCacheClearer implements CacheClearerInterface
 {
     public function __construct(
-        private Filesystem $filesystem,
-        private string $path,
+        private readonly Filesystem $filesystem,
+        private readonly string $path,
     ) {
     }
 

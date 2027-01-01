@@ -18,7 +18,7 @@ use Psr\Log\LoggerInterface;
 class SayHelloHandler
 {
     public function __construct(
-        private LoggerInterface $logger,
+        private readonly LoggerInterface $logger,
     ) {
     }
 

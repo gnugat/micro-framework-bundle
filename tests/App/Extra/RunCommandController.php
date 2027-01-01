@@ -24,7 +24,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class RunCommandController
 {
     public function __construct(
-        private KernelInterface $kernel,
+        private readonly KernelInterface $kernel,
     ) {
     }
 

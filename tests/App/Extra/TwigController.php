@@ -21,7 +21,7 @@ use Twig\Environment;
 class TwigController
 {
     public function __construct(
-        private Environment $twig,
+        private readonly Environment $twig,
     ) {
     }
 

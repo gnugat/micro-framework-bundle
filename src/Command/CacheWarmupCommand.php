@@ -23,10 +23,10 @@ use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 class CacheWarmupCommand extends Command
 {
     public function __construct(
-        private CacheWarmerInterface $cacheWarmer,
-        private string $cacheDir,
-        private string $buildDir,
-        private string $containerClass,
+        private readonly CacheWarmerInterface $cacheWarmer,
+        private readonly string $cacheDir,
+        private readonly string $buildDir,
+        private readonly string $containerClass,
     ) {
         parent::__construct();
     }

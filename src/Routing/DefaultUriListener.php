@@ -25,10 +25,10 @@ use Symfony\Component\Routing\RequestContext;
 class DefaultUriListener
 {
     public function __construct(
-        private RequestContext $requestContext,
-        private RequestStack $requestStack,
-        private string $baseUrl,
-        private string $defaultUri,
+        private readonly RequestContext $requestContext,
+        private readonly RequestStack $requestStack,
+        private readonly string $baseUrl,
+        private readonly string $defaultUri,
     ) {
     }
 

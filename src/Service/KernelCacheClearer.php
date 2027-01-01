@@ -23,7 +23,7 @@ use Symfony\Component\HttpKernel\CacheClearer\CacheClearerInterface;
 class KernelCacheClearer implements CacheClearerInterface
 {
     public function __construct(
-        private ?string $buildDir = null,
+        private readonly ?string $buildDir = null,
     ) {
     }
 

@@ -24,7 +24,7 @@ use tests\Gnugat\MicroFrameworkBundle\App\Game\Public\FizzBuzz;
 class FizzBuzzController
 {
     public function __construct(
-        private FizzBuzz $fizzBuzz,
+        private readonly FizzBuzz $fizzBuzz,
     ) {
     }
 

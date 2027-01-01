@@ -37,6 +37,7 @@
         "league/flysystem-bundle": "^3.7",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^13.0",
+        "rector/rector": "^2.3",
         "sentry/sentry-symfony": "^6.0",
         "symfony/asset": "^8.2",
         "symfony/asset-mapper": "^8.2",

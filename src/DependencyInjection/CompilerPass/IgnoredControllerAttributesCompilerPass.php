@@ -58,12 +58,6 @@ class IgnoredControllerAttributesCompilerPass implements CompilerPassInterface
 
     private function hasListener(ContainerBuilder $container): bool
     {
-        foreach ($container->getDefinitions() as $id => $definition) {
-            if (ControllerAttributesListener::class === ($definition->getClass() ?? $id)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($container->getDefinitions(), static fn ($definition, $id) => ControllerAttributesListener::class === ($definition->getClass() ?? $id));
     }
 }

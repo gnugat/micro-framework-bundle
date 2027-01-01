@@ -18,7 +18,7 @@ use Symfony\Component\Config\Resource\SelfCheckingResourceChecker;
 
 class ProjectRoutesTest extends TemporaryAppTestCase
 {
-    private const CONTROLLER = 'tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController';
+    private const string CONTROLLER = 'tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController';
 
     protected function setUp(): void
     {
