@@ -54,6 +54,7 @@
         "symfony/key-management": "^8.2",
         "symfony/lock": "^8.2",
         "symfony/mailer": "^8.2",
+        "symfony/mercure-bundle": "^0.7",
         "symfony/messenger": "^8.2",
         "symfony/mime": "^8.2",
         "symfony/monolog-bridge": "^8.2",
@@ -69,6 +70,7 @@
         "symfony/security-bundle": "^8.2",
         "symfony/semaphore": "^8.2",
         "symfony/serializer": "^8.2",
+        "symfony/stimulus-bundle": "^3.9",
         "symfony/translation": "^8.2",
         "symfony/twig-bundle": "^8.2",
         "symfony/type-info": "^8.2",
@@ -76,6 +78,7 @@
         "symfony/validator": "^8.2",
         "symfony/web-link": "^8.2",
         "symfony/webhook": "^8.2",
+        "symfony/webpack-encore-bundle": "^2.4",
         "symfony/workflow": "^8.2",
         "symfony/yaml": "^8.2"
     }

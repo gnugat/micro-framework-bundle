@@ -13,11 +13,17 @@ declare(strict_types=1);
 
 namespace tests\Gnugat\MicroFrameworkBundle;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
+use Symfony\Bundle\MercureBundle\MercureBundle;
 use Symfony\Bundle\TwigBundle\TwigBundle;
+use Symfony\Component\Asset\AssetBundle;
+use Symfony\Component\Cache\CacheBundle;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\UX\StimulusBundle\StimulusBundle;
+use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
 use tests\Gnugat\MicroFrameworkBundle\App\BundlesAppKernel;
 
 class TwigBundleTest extends TemporaryAppTestCase
@@ -47,6 +53,62 @@ class TwigBundleTest extends TemporaryAppTestCase
         self::assertSame(self::PAGE, $response->getContent());
     }
 
+    /**
+     * @param list<class-string> $bundles
+     */
+    #[Test]
+    #[DataProvider('bundles_with_twig_functions')]
+    public function it_supports_bundles_with_twig_functions(array $bundles, string $config, string $template, string $page): void
+    {
+        $this->write('config/services.yaml', $config.self::SERVICES);
+        $this->write('public/build/entrypoints.json', '{"entrypoints": {"app": {"js": ["/build/app.js"]}}}');
+        $this->write('templates/page.html.twig', $template);
+
+        $response = $this->render('/twig', false, $bundles);
+
+        self::assertSame($page, $response->getContent());
+    }
+
+    /**
+     * @return iterable<string, array{list<class-string>, string, string, string}>
+     */
+    public static function bundles_with_twig_functions(): iterable
+    {
+        yield 'symfony/mercure-bundle' => [
+            [MercureBundle::class],
+            <<<'YAML'
+                mercure:
+                    hubs:
+                        default:
+                            url: https://example.com/hub
+                            jwt:
+                                secret: '!ChangeThisMercureHubJWTSecretKey!'
+                                claims: { iss: https://localhost, sub: app, client_id: app }
+
+
+                YAML,
+            "{{ mercure('news')|raw }}",
+            'https://example.com/hub?match=news',
+        ];
+        yield 'symfony/stimulus-bundle' => [
+            [StimulusBundle::class],
+            '',
+            "<p {{ stimulus_controller('hello') }}></p>",
+            '<p data-controller="hello"></p>',
+        ];
+        yield 'symfony/webpack-encore-bundle' => [
+            [AssetBundle::class, CacheBundle::class, WebpackEncoreBundle::class],
+            <<<'YAML'
+                webpack_encore:
+                    output_path: '%kernel.project_dir%/public/build'
+
+
+                YAML,
+            "{{ encore_entry_script_tags('app') }}",
+            '<script src="/build/app.js"></script>',
+        ];
+    }
+
     #[Test]
     public function it_supports_templates_for_error_pages(): void
     {
@@ -68,8 +130,11 @@ class TwigBundleTest extends TemporaryAppTestCase
         self::assertSame(self::PAGE, $this->render('/twig', false)->getContent());
     }
 
-    private function render(string $uri, bool $debug): Response
+    /**
+     * @param list<class-string> $bundles
+     */
+    private function render(string $uri, bool $debug, array $bundles = []): Response
     {
-        return new BundlesAppKernel($this->projectDir, $debug, [TwigBundle::class])->handle(Request::create($uri));
+        return new BundlesAppKernel($this->projectDir, $debug, [TwigBundle::class, ...$bundles])->handle(Request::create($uri));
     }
 }
