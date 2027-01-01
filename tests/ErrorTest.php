@@ -21,6 +21,8 @@ use Symfony\Component\ErrorHandler\BufferingLogger;
 use Symfony\Component\ErrorHandler\ErrorHandler;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use tests\Gnugat\MicroFrameworkBundle\App\BundlesAppKernel;
+use tests\Gnugat\MicroFrameworkBundle\App\Extra\DeprecatedBundle;
 use tests\Gnugat\MicroFrameworkBundle\App\MinimalAppKernel;
 
 class ErrorTest extends TemporaryAppTestCase
@@ -177,13 +179,46 @@ class ErrorTest extends TemporaryAppTestCase
     /**
      * Registers Symfony's error handler, as the Runtime component does.
      */
+    #[Test]
+    public function it_clears_the_cache_despite_deprecations(): void
+    {
+        // Creates the cache without loading the logger: `cache:clear` is usually run in another process
+        set_error_handler(static fn (): bool => true);
+        new BundlesAppKernel($this->projectDir, false, [DeprecatedBundle::class])->boot();
+        restore_error_handler();
+
+        $tester = $this->withErrorHandler(false, function (): ApplicationTester {
+            $application = new KernelApplication(new BundlesAppKernel($this->projectDir, false, [DeprecatedBundle::class]));
+            $application->setAutoExit(false);
+            $tester = new ApplicationTester($application);
+            $tester->run(['command' => 'cache:clear']);
+
+            return $tester;
+        });
+
+        self::assertSame(0, $tester->getStatusCode(), $tester->getDisplay());
+        self::assertStringContainsString('Cache warmed up', $tester->getDisplay());
+    }
+
     private function getWithErrorHandler(string $uri, bool $debug): Response
+    {
+        return $this->withErrorHandler($debug, fn (): Response => $this->get($uri, $debug));
+    }
+
+    /**
+     * @template T
+     *
+     * @param \Closure(): T $callback
+     *
+     * @return T
+     */
+    private function withErrorHandler(bool $debug, \Closure $callback): mixed
     {
         $errorHandler = new ErrorHandler(new BufferingLogger(), $debug);
         set_error_handler([$errorHandler, 'handleError']);
         $errorReporting = error_reporting(\E_ALL & ~\E_DEPRECATED & ~\E_USER_DEPRECATED);
         try {
-            return $this->get($uri, $debug);
+            return $callback();
         } finally {
             error_reporting($errorReporting);
             restore_error_handler();

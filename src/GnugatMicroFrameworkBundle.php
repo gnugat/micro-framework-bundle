@@ -29,6 +29,7 @@ use Symfony\Component\ErrorHandler\ErrorHandler;
 use Symfony\Component\EventDispatcher\DependencyInjection\AddEventAliasesPass;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 use Symfony\Component\HttpKernel\KernelEvents;
+use Symfony\Component\HttpKernel\Log\Logger;
 use Symfony\Component\Routing\DependencyInjection\AddExpressionLanguageProvidersPass;
 use Symfony\Component\Routing\DependencyInjection\RoutingControllerPass;
 use Symfony\Component\Routing\DependencyInjection\RoutingResolverPass;
@@ -51,11 +52,12 @@ class GnugatMicroFrameworkBundle extends Bundle
         }
 
         [$errorHandler] = $callable;
-        $errorHandler->setDefaultLogger(new LazyLogger(static function () use ($container): LoggerInterface {
-            /** @var LoggerInterface $logger */
-            $logger = $container->get('error_handler_logger');
+        $errorHandler->setDefaultLogger(new LazyLogger(function (): LoggerInterface {
+            /** @var LoggerInterface|null $logger */
+            $logger = $this->container?->get('error_handler_logger');
 
-            return $logger;
+            // There's no container while `cache:clear` creates the new one
+            return $logger ?? new Logger();
         }), replace: true);
         if (!$container->getParameter('kernel.debug')) {
             // By default, it throws exceptions for the PHP warnings
