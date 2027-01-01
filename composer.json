@@ -33,7 +33,7 @@
         "symfony/routing": "^8.2"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.64",
+        "friendsofphp/php-cs-fixer": "^3.88",
         "league/flysystem-bundle": "^3.7",
         "phpunit/phpunit": "^13.0",
         "sentry/sentry-symfony": "^6.0",

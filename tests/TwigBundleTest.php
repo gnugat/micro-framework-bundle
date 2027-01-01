@@ -70,6 +70,6 @@ class TwigBundleTest extends TemporaryAppTestCase
 
     private function render(string $uri, bool $debug): Response
     {
-        return (new BundlesAppKernel($this->projectDir, $debug, [TwigBundle::class]))->handle(Request::create($uri));
+        return new BundlesAppKernel($this->projectDir, $debug, [TwigBundle::class])->handle(Request::create($uri));
     }
 }

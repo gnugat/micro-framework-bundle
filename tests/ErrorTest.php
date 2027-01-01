@@ -130,7 +130,7 @@ class ErrorTest extends TemporaryAppTestCase
         $application = new KernelApplication(new MinimalAppKernel($this->projectDir, false));
         $application->setAutoExit(false);
 
-        $statusCode = (new ApplicationTester($application))->run(['command' => 'fail']);
+        $statusCode = new ApplicationTester($application)->run(['command' => 'fail']);
 
         self::assertSame(1, $statusCode);
         self::assertStringContainsString('Error thrown while running command "fail". Message: "It failed"', $this->getLogs());

@@ -85,7 +85,7 @@ class ProjectRoutesTest extends TemporaryAppTestCase
         $actual = [];
         foreach (array_keys($expected) as $path) {
             // Symfony only checks once per process if the files have changed, and requests usually don't share theirs
-            (new \ReflectionProperty(SelfCheckingResourceChecker::class, 'cache'))->setValue(null, []);
+            new \ReflectionProperty(SelfCheckingResourceChecker::class, 'cache')->setValue(null, []);
             $actual[$path] = $this->get($path, $debug)->getStatusCode();
         }
 

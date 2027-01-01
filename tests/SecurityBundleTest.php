@@ -119,6 +119,6 @@ class SecurityBundleTest extends TemporaryAppTestCase
         $server = null === $user ? [] : ['PHP_AUTH_USER' => $user, 'PHP_AUTH_PW' => 'secret'];
         $request = Request::create($uri, server: $server);
 
-        return (new SecurityBundleAppKernel($this->projectDir, false))->handle($request)->getStatusCode();
+        return new SecurityBundleAppKernel($this->projectDir, false)->handle($request)->getStatusCode();
     }
 }

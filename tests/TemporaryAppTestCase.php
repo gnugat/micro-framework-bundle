@@ -50,7 +50,7 @@ abstract class TemporaryAppTestCase extends TestCase
 
     protected function get(string $uri, bool $debug = false): Response
     {
-        return (new MinimalAppKernel($this->projectDir, $debug))->handle(Request::create($uri));
+        return new MinimalAppKernel($this->projectDir, $debug)->handle(Request::create($uri));
     }
 
     protected function getLogs(): string
