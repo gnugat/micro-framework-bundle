@@ -79,10 +79,12 @@ Number of dependencies, for each version of Symfony:
 | 4.4     | 0.6    |       34 |                   30 |
 | 3.4     | 0.5    | <sup>*</sup>87 | <sup>**</sup>19 |
 
-> **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
+> **Note**: with Symfony 3.4, the applications come from:
 >
-> * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which Symfony's skeleton replaced in Symfony 4.0
-> * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), now deprecated in favour of Symfony's skeleton
+> * <sup>*</sup>the [Standard Edition](https://github.com/symfony/symfony-standard), which installed all of Symfony's components
+> * <sup>**</sup>the [Symfony Empty Edition](https://github.com/gnugat/symfony-empty-edition), which only installed the needed ones
+>
+> Since Symfony 4.0, this is fixed by Symfony's skeleton: it only installs the needed ones too.
 
 ## How to reproduce it
 
