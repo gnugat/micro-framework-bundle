@@ -1,51 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 480" width="1040" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-<title id="t">Requests per second, from Symfony 7.4 to 8.2</title>
-<desc id="d">In worker mode, MicroFrameworkBundle goes from 19 453 to 20 365 and the skeleton from 14 515 to 15 876. In classic mode, MicroFrameworkBundle goes from 6 408 to 6 648 and the skeleton from 4 624 to 4 900.</desc>
-<rect width="1040" height="480" fill="#363a4f"/>
-<text x="80" y="36" fill="#cad3f5" font-size="20" font-weight="600">Requests per second</text>
-<text x="80" y="58" fill="#b8c0e0" font-size="13">"Hello World" on FrankenPHP, on one CPU core</text>
-<rect x="570" y="38" width="20" height="4" rx="2" fill="#eed49f"/>
-<rect x="594" y="38" width="20" height="4" rx="2" fill="#f5a97f"/>
-<text x="622" y="44" fill="#b8c0e0" font-size="13">MicroFrameworkBundle</text>
-<rect x="785" y="38" width="20" height="4" rx="2" fill="#8aadf4"/>
-<rect x="809" y="38" width="20" height="4" rx="2" fill="#b7bdf8"/>
-<text x="837" y="44" fill="#b8c0e0" font-size="13">Skeleton</text>
-<line x1="80" y1="420.0" x2="840" y2="420.0" stroke="#494d64" stroke-width="1"/>
-<text x="70" y="424.0" fill="#a5adcb" font-size="12" text-anchor="end">0</text>
-<line x1="80" y1="335.0" x2="840" y2="335.0" stroke="#494d64" stroke-width="1"/>
-<text x="70" y="339.0" fill="#a5adcb" font-size="12" text-anchor="end">5 000</text>
-<line x1="80" y1="250.0" x2="840" y2="250.0" stroke="#494d64" stroke-width="1"/>
-<text x="70" y="254.0" fill="#a5adcb" font-size="12" text-anchor="end">10 000</text>
-<line x1="80" y1="165.0" x2="840" y2="165.0" stroke="#494d64" stroke-width="1"/>
-<text x="70" y="169.0" fill="#a5adcb" font-size="12" text-anchor="end">15 000</text>
-<line x1="80" y1="80.0" x2="840" y2="80.0" stroke="#494d64" stroke-width="1"/>
-<text x="70" y="84.0" fill="#a5adcb" font-size="12" text-anchor="end">20 000</text>
-<text x="80.0" y="444" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 7.4</text>
-<text x="333.3" y="444" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.0</text>
-<text x="586.7" y="444" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.1</text>
-<text x="840.0" y="444" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.2</text>
-<polyline points="80.0,89.3 333.3,80.1 586.7,101.6 840.0,73.8" fill="none" stroke="#eed49f" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="80.0" cy="89.3" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 7.4: 19 453</title></circle>
-<circle cx="333.3" cy="80.1" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.0: 19 992</title></circle>
-<circle cx="586.7" cy="101.6" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.1: 18 732</title></circle>
-<circle cx="840.0" cy="73.8" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, worker mode, Symfony 8.2: 20 365</title></circle>
-<text x="852.0" y="78.8" fill="#cad3f5" font-size="15" font-weight="600">Bundle, worker: 20 365</text>
-<polyline points="80.0,173.2 333.3,159.8 586.7,193.1 840.0,150.1" fill="none" stroke="#8aadf4" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="80.0" cy="173.2" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 7.4: 14 515</title></circle>
-<circle cx="333.3" cy="159.8" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.0: 15 304</title></circle>
-<circle cx="586.7" cy="193.1" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.1: 13 347</title></circle>
-<circle cx="840.0" cy="150.1" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"><title>Skeleton, worker mode, Symfony 8.2: 15 876</title></circle>
-<text x="852.0" y="155.1" fill="#cad3f5" font-size="15" font-weight="600">Skeleton, worker: 15 876</text>
-<polyline points="80.0,311.1 333.3,306.0 586.7,314.2 840.0,307.0" fill="none" stroke="#f5a97f" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="80.0" cy="311.1" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 7.4: 6 408</title></circle>
-<circle cx="333.3" cy="306.0" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.0: 6 707</title></circle>
-<circle cx="586.7" cy="314.2" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.1: 6 222</title></circle>
-<circle cx="840.0" cy="307.0" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"><title>MicroFrameworkBundle, classic mode, Symfony 8.2: 6 648</title></circle>
-<text x="852.0" y="312.0" fill="#cad3f5" font-size="15" font-weight="600">Bundle, classic: 6 648</text>
-<polyline points="80.0,341.4 333.3,339.8 586.7,347.3 840.0,336.7" fill="none" stroke="#b7bdf8" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="80.0" cy="341.4" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 7.4: 4 624</title></circle>
-<circle cx="333.3" cy="339.8" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.0: 4 718</title></circle>
-<circle cx="586.7" cy="347.3" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.1: 4 275</title></circle>
-<circle cx="840.0" cy="336.7" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"><title>Skeleton, classic mode, Symfony 8.2: 4 900</title></circle>
-<text x="852.0" y="341.7" fill="#cad3f5" font-size="15" font-weight="600">Skeleton, classic: 4 900</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" width="1040" height="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Requests per second, from Symfony 3.4 to 8.2</title>
+<desc id="d">Skeleton, classic mode: 2 134, 3 723, 5 081, 5 422, 4 624, 4 718, 4 275, 4 900. MicroFrameworkBundle, classic mode: 6 823, 4 832, 6 049, 7 417, 6 408, 6 707, 6 222, 6 648. From Symfony 7.4, skeleton in worker mode: 14 515, 15 304, 13 347, 15 876. MicroFrameworkBundle in worker mode: 19 453, 19 992, 18 732, 20 365.</desc>
+<rect width="1040" height="600" fill="#363a4f"/>
+<text x="70.0" y="36.0" fill="#cad3f5" font-size="20" font-weight="600" text-anchor="start">Requests per second</text>
+<text x="70.0" y="58.0" fill="#b8c0e0" font-size="13" font-weight="400" text-anchor="start">"Hello World". In parentheses, the difference between MicroFrameworkBundle (Bundle) and Skeleton</text>
+<line x1="70" y1="530.0" x2="890" y2="530.0" stroke="#494d64"/>
+<text x="60.0" y="534.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="end">0</text>
+<line x1="70" y1="430.0" x2="890" y2="430.0" stroke="#494d64"/>
+<text x="60.0" y="434.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="end">5 000</text>
+<line x1="70" y1="330.0" x2="890" y2="330.0" stroke="#494d64"/>
+<text x="60.0" y="334.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="end">10 000</text>
+<line x1="70" y1="230.0" x2="890" y2="230.0" stroke="#494d64"/>
+<text x="60.0" y="234.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="end">15 000</text>
+<line x1="70" y1="130.0" x2="890" y2="130.0" stroke="#494d64"/>
+<text x="60.0" y="134.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="end">20 000</text>
+<line x1="480.0" y1="86" x2="480.0" y2="530" stroke="#a5adcb" stroke-dasharray="4 5"/>
+<text x="466.0" y="96.0" fill="#b8c0e0" font-size="13" font-weight="600" text-anchor="end">PHP's built-in web server</text>
+<text x="494.0" y="96.0" fill="#b8c0e0" font-size="13" font-weight="600" text-anchor="start">FrankenPHP</text>
+<text x="115.0" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 3.4</text>
+<text x="115.0" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 7.1</text>
+<text x="219.3" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 4.4</text>
+<text x="219.3" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 7.2</text>
+<text x="323.6" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 5.4</text>
+<text x="323.6" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 8.0</text>
+<text x="427.9" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 6.4</text>
+<text x="427.9" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 8.1</text>
+<text x="532.1" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 7.4</text>
+<text x="532.1" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 8.4</text>
+<text x="636.4" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.0</text>
+<text x="636.4" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 8.4</text>
+<text x="740.7" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.1</text>
+<text x="740.7" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 8.4</text>
+<text x="845.0" y="554.0" fill="#b8c0e0" font-size="12" font-weight="600" text-anchor="middle">Symfony 8.2</text>
+<text x="845.0" y="572.0" fill="#a5adcb" font-size="12" font-weight="400" text-anchor="middle">PHP 8.4</text>
+<polyline points="532.1,140.9 636.4,130.2 740.7,155.4 845.0,122.7" fill="none" stroke="#eed49f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="532.1" cy="140.9" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="636.4" cy="130.2" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="740.7" cy="155.4" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="845.0" cy="122.7" r="5" fill="#eed49f" stroke="#363a4f" stroke-width="2"/>
+<polyline points="532.1,239.7 636.4,223.9 740.7,263.1 845.0,212.5" fill="none" stroke="#8aadf4" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="532.1" cy="239.7" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"/>
+<circle cx="636.4" cy="223.9" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"/>
+<circle cx="740.7" cy="263.1" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"/>
+<circle cx="845.0" cy="212.5" r="5" fill="#8aadf4" stroke="#363a4f" stroke-width="2"/>
+<polyline points="115.0,393.5 219.3,433.4 323.6,409.0 427.9,381.7" fill="none" stroke="#f5a97f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="532.1,401.8 636.4,395.9 740.7,405.6 845.0,397.0" fill="none" stroke="#f5a97f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="115.0" cy="393.5" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="219.3" cy="433.4" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="323.6" cy="409.0" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="427.9" cy="381.7" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="532.1" cy="401.8" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="636.4" cy="395.9" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="740.7" cy="405.6" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<circle cx="845.0" cy="397.0" r="5" fill="#f5a97f" stroke="#363a4f" stroke-width="2"/>
+<polyline points="115.0,487.3 219.3,455.5 323.6,428.4 427.9,421.6" fill="none" stroke="#b7bdf8" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="532.1,437.5 636.4,435.6 740.7,444.5 845.0,432.0" fill="none" stroke="#b7bdf8" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="115.0" cy="487.3" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<circle cx="219.3" cy="455.5" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<circle cx="323.6" cy="428.4" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<circle cx="427.9" cy="421.6" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<circle cx="532.1" cy="437.5" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<circle cx="636.4" cy="435.6" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<circle cx="740.7" cy="444.5" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<circle cx="845.0" cy="432.0" r="5" fill="#b7bdf8" stroke="#363a4f" stroke-width="2"/>
+<text x="532.1" y="128.9" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.3x)</tspan> 19 453</text>
+<text x="636.4" y="118.2" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.3x)</tspan> 19 992</text>
+<text x="740.7" y="135.4" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.4x)</tspan> 18 732</text>
+<text x="845.0" y="110.7" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.3x)</tspan> 20 365</text>
+<text x="859.0" y="127.7" fill="#cad3f5" font-size="14" font-weight="600" text-anchor="start">Bundle, worker</text>
+<text x="532.1" y="260.7" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">14 515</text>
+<text x="636.4" y="244.9" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">15 304</text>
+<text x="740.7" y="284.1" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">13 347</text>
+<text x="845.0" y="233.5" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">15 876</text>
+<text x="859.0" y="217.5" fill="#cad3f5" font-size="14" font-weight="600" text-anchor="start">Skeleton, worker</text>
+<text x="115.0" y="381.5" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(3.2x)</tspan> **6 823</text>
+<text x="236.3" y="413.4" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.3x)</tspan> 4 832</text>
+<text x="323.6" y="397.0" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.2x)</tspan> 6 049</text>
+<text x="427.9" y="369.7" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.4x)</tspan> 7 417</text>
+<text x="532.1" y="389.8" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.4x)</tspan> 6 408</text>
+<text x="636.4" y="383.9" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.4x)</tspan> 6 707</text>
+<text x="740.7" y="393.6" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.5x)</tspan> 6 222</text>
+<text x="845.0" y="385.0" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan font-style="italic">(1.4x)</tspan> 6 648</text>
+<text x="859.0" y="402.0" fill="#cad3f5" font-size="14" font-weight="600" text-anchor="start">Bundle, classic</text>
+<text x="115.0" y="508.3" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">*2 134</text>
+<text x="219.3" y="476.5" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3 723</text>
+<text x="323.6" y="449.4" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5 081</text>
+<text x="427.9" y="442.6" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5 422</text>
+<text x="532.1" y="458.5" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4 624</text>
+<text x="636.4" y="456.6" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4 718</text>
+<text x="740.7" y="465.5" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4 275</text>
+<text x="845.0" y="453.0" fill="#cad3f5" font-size="12" font-weight="400" text-anchor="middle" stroke="#363a4f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4 900</text>
+<text x="859.0" y="437.0" fill="#cad3f5" font-size="14" font-weight="600" text-anchor="start">Skeleton, classic</text>
 </svg>

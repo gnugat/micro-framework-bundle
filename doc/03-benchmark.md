@@ -49,26 +49,15 @@ while JIT has none in classic mode.
 
 ## Evolution
 
-Requests per second with FrankenPHP, for each version of Symfony since the Runtime component includes its worker mode:
+Requests per second, from Symfony 3.4 to 8.2:
 
-![Requests per second with FrankenPHP, from Symfony 7.4 to 8.2](03-benchmark-evolution.png)
+![Requests per second, from Symfony 3.4 to 8.2](03-benchmark-evolution.png)
+
+The Runtime component includes FrankenPHP's worker mode since Symfony 7.4.
+With older versions, the applications are served by PHP's built-in web server:
+compare their differences (in parentheses) with the ones of FrankenPHP, but not their requests per second.
 
 [This article](https://gnugat.github.io/2026/12/09/blazingly-phpast-symfony-82.html) explains where the gains of Symfony 8.2 come from.
-
-Here are the same numbers, with the ones of older versions. In parentheses, the difference between MicroFrameworkBundle (Bundle)
-and Symfony's skeleton. Symfony 6.4 and lower are served by PHP's built-in web server:
-compare their differences with the ones of FrankenPHP, but not their requests per second.
-
-| Symfony | PHP | Skeleton (classic) |            Bundle (classic) | Skeleton (worker) | Bundle (worker) |
-|---------|-----|-------------------:|----------------------------:|------------------:|----------------:|
-| 8.2     | 8.4 |              4 900 |              _(1.4x)_ 6 648 |            15 876 | _(1.3x)_ 20 365 |
-| 8.1     | 8.4 |              4 275 |              _(1.5x)_ 6 222 |            13 347 | _(1.4x)_ 18 732 |
-| 8.0     | 8.4 |              4 718 |              _(1.4x)_ 6 707 |            15 304 | _(1.3x)_ 19 992 |
-| 7.4     | 8.4 |              4 624 |              _(1.4x)_ 6 408 |            14 515 | _(1.3x)_ 19 453 |
-| 6.4     | 8.1 |              5 422 |              _(1.4x)_ 7 417 |                 - |               - |
-| 5.4     | 8.0 |              5 081 |              _(1.2x)_ 6 049 |                 - |               - |
-| 4.4     | 7.2 |              3 723 |              _(1.3x)_ 4 832 |                 - |               - |
-| 3.4     | 7.1 |  <sup>*</sup>2 134 | _(3.2x)_ <sup>**</sup>6 823 |                 - |               - |
 
 > **Note**: with Symfony 3.4, the applications don't use the Runtime component, as it requires PHP 7.2. They come from:
 >
@@ -118,7 +107,7 @@ They were called by [wrk](https://github.com/wg/wrk), with 10 connections for 2 
 wrk -t1 -c10 -d2 http://127.0.0.1:8000/hello-world
 ```
 
-The applications were measured one after the other, three times in a row. The tables give the median.
+The applications were measured one after the other, three times in a row. This page gives the median.
 
 Everything ran in Docker containers, on an Apple M4 Max, with FrankenPHP 1.14.3, PHP 8.4.29 and Symfony 8.2.3.
 FrankenPHP only had one CPU core (`--cpuset-cpus`), and wrk was on other ones.
@@ -209,9 +198,9 @@ The database has 20 posts, written by 2 users. The controller, with `PostReposit
 return new JsonResponse($this->posts->findLatest(20));
 ```
 
-### Evolution and Dependencies tables
+### Evolution and Dependencies
 
-These tables compare the same applications with previous versions of Symfony.
+These sections compare the same applications with previous versions of Symfony.
 They were created as above, by following the Installation page of each version of MicroFrameworkBundle.
 With Symfony 3.4, they come from the Standard Edition and the Empty Edition instead of Symfony's skeleton.
 
