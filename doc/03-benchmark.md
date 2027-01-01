@@ -6,21 +6,17 @@ This page compares three "Hello World" applications:
 * [Symfony's skeleton](https://github.com/symfony/skeleton), with FrameworkBundle
 * Symfony's skeleton, with MicroFrameworkBundle
 
-Requests per second on one CPU core, with Symfony 8.2 and [FrankenPHP](https://frankenphp.dev):
+Requests per second on one CPU core, with Symfony 8.2 and [FrankenPHP](https://frankenphp.dev).
+In parentheses, the difference between MicroFrameworkBundle and Symfony's skeleton:
 
-| Application          | Dependencies | Classic mode | Worker mode |
-|----------------------|-------------:|-------------:|------------:|
-| Flat PHP             |            0 |       32 561 |      41 385 |
-| Symfony's skeleton   |           32 |        4 900 |      15 876 |
-| MicroFrameworkBundle |           29 |        6 648 |      20 365 |
+| Application          | Dependencies | Classic mode |   Worker mode |
+|----------------------|-------------:|-------------:|--------------:|
+| Flat PHP             |            0 |       32 561 |        41 385 |
+| Symfony's skeleton   |           32 |        4 900 |        15 876 |
+| MicroFrameworkBundle |           29 | (1.4x) 6 648 | (1.3x) 20 365 |
 
 In classic mode, Symfony starts for each request (as with PHP-FPM).
 In [worker mode](02-performance.md#worker-mode), it stays in memory between requests.
-
-Compared to Symfony's skeleton, the application with MicroFrameworkBundle answers:
-
-* 1.4 times more requests per second in classic mode
-* 1.3 times more requests per second in worker mode
 
 > **Note**: the same measure can vary by up to 8%.
 
