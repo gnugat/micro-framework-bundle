@@ -8,6 +8,7 @@ Bigger bundles can be compatible too. The following bundles, big and small, are 
 | Bundle                                | Compatible                                                |
 |---------------------------------------|-----------------------------------------------------------|
 | `symfony/monolog-bundle`              | yes                                                       |
+| `gnugat/pomm-foundation-bundle`       | yes                                                       |
 | `symfony/debug-bundle`                | yes                                                       |
 | `symfony/twig-bundle`                 | yes                                                       |
 | `twig/extra-bundle`                   | yes                                                       |

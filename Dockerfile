@@ -15,15 +15,18 @@ ENV COMPOSER_ALLOW_SUPERUSER=1 \
 
 # Install dependencies:
 # * git: for composer to download packages from source
+# * libpq-dev: for the pgsql extension, required by gnugat/pomm-foundation-bundle
 # * libzip-dev: for composer packages that use ZIP archives
 # * unzip: for composer to extract packages
 # _Note (Hadolint)_: No version locking for dev container
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
+        libpq-dev \
         libzip-dev \
         unzip \
     && rm -rf /var/lib/apt/lists/* \
+    && docker-php-ext-install pgsql \
     # The project is mounted from the host, with another owner
     && git config --system --add safe.directory '*'
 

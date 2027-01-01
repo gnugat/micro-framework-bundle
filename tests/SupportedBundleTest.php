@@ -13,9 +13,13 @@ declare(strict_types=1);
 
 namespace tests\Gnugat\MicroFrameworkBundle;
 
+use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
+use Gnugat\PommFoundationBundle\GnugatPommFoundationBundle;
+use Gnugat\PommFoundationBundle\Service\ConnectionQueryManager;
 use League\Flysystem\FilesystemOperator;
 use League\FlysystemBundle\FlysystemBundle;
 use PHPUnit\Framework\Attributes\Test;
+use PommProject\Foundation\QueryManager\QueryManagerInterface;
 use Sentry\SentryBundle\SentryBundle;
 use Symfony\Bundle\DebugBundle\DebugBundle;
 use Symfony\Component\HttpFoundation\Request;
@@ -74,6 +78,26 @@ class SupportedBundleTest extends TemporaryAppTestCase
         $storage->write('file.txt', 'content');
 
         self::assertStringEqualsFile("{$this->projectDir}/storage/file.txt", 'content');
+    }
+
+    #[Test]
+    public function it_supports_pomm_foundation_bundle(): void
+    {
+        $this->write('config/services.yaml', <<<'YAML'
+            parameters:
+                database_host: localhost
+                database_port: 5432
+                database_name: test
+                database_user: postgres
+                database_password: ''
+
+            YAML);
+        $kernel = new BundlesAppKernel($this->projectDir, false, [GnugatPommFoundationBundle::class]);
+        $kernel->boot();
+
+        // The connection is only opened by the first query
+        self::assertInstanceOf(ConnectionQueryManager::class, $kernel->getContainer()->get(QueryManagerInterface::class));
+        self::assertCount(8, new KernelApplication($kernel)->all('gnugat-pomm-foundation:database'));
     }
 
     #[Test]
