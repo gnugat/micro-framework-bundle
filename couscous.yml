@@ -11,11 +11,7 @@
 # couscous preview
 # ```
 #
-# Publish:
-#
-# ```console
-# couscous deploy
-# ```
+# The website is published by `.github/workflows/docs.yml`, for each push on `main` that changes the documentation.
 template:
     url: https://github.com/CouscousPHP/Template-Light.git
 
