@@ -33,7 +33,7 @@ with the code of the [Performance](02-performance.md#database) page:
 | Application          | Classic mode |   Worker mode |
 |----------------------|-------------:|--------------:|
 | Symfony's skeleton   |        4 149 |        11 592 |
-| MicroFrameworkBundle | 5 457 (1.3x) | 13 782 (1.2x) |
+| MicroFrameworkBundle | (1.3x) 5 457 | (1.2x) 13 782 |
 
 ## Settings
 
