@@ -25,6 +25,7 @@
   (e.g. `app_article_show` instead of `app_controller_articlecontroller_show`)
 * added support for services as method arguments of commands
 * fixed the compile error with SecurityBundle: stateless firewalls and `#[IsGranted]` can now be used
+* fixed the compile error with TwigBundle: templates can now be used, including for the error pages
 * the container can't be compiled anymore when `#[IsGranted]` or `#[IsCsrfTokenValid]` would be ignored
 * added the `debug:dotenv` command, and autoconfiguration for `LoggerAwareInterface`
 * fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:

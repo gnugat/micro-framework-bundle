@@ -33,7 +33,7 @@ class ErrorListenersCompilerPass implements CompilerPassInterface
     public function process(ContainerBuilder $container): void
     {
         if (null === $container->getParameter('http_kernel.error_controller')) {
-            foreach (['error_controller', 'error_renderer', 'exception_listener'] as $id) {
+            foreach (['error_controller', 'exception_listener'] as $id) {
                 $container->removeDefinition($id);
             }
         } elseif ($container->getParameter('kernel.debug')) {

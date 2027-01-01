@@ -5,3 +5,12 @@ services:
 
     'Symfony\Component\HttpFoundation\RequestStack':
         alias: request_stack
+
+    url_helper:
+        class: 'Symfony\Component\HttpFoundation\UrlHelper'
+        arguments:
+            - '@request_stack'
+            - '@router'
+
+    'Symfony\Component\HttpFoundation\UrlHelper':
+        alias: url_helper
