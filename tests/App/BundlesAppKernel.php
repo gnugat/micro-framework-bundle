@@ -13,14 +13,28 @@ declare(strict_types=1);
 
 namespace tests\Gnugat\MicroFrameworkBundle\App;
 
-use Symfony\Bundle\TwigBundle\TwigBundle;
-
-class TwigBundleAppKernel extends MinimalAppKernel
+/**
+ * To try other bundles with this one.
+ */
+class BundlesAppKernel extends MinimalAppKernel
 {
+    /**
+     * @param list<class-string> $otherBundles
+     */
+    public function __construct(
+        string $projectDir,
+        bool $debug,
+        private array $otherBundles,
+    ) {
+        parent::__construct($projectDir, $debug);
+    }
+
     #[\Override]
     public function registerBundles(): iterable
     {
         yield from parent::registerBundles();
-        yield new TwigBundle();
+        foreach ($this->otherBundles as $bundle) {
+            yield new $bundle();
+        }
     }
 }

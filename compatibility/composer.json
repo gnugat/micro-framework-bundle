@@ -1,0 +1,27 @@
+{
+    "description": "Tests of the bundles that require symfony/framework-bundle, which MicroFrameworkBundle is otherwise tested without",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "tests\\Gnugat\\MicroFrameworkBundle\\Compatibility\\": "tests/",
+            "tests\\Gnugat\\MicroFrameworkBundle\\": "../tests/"
+        }
+    },
+    "require": {
+        "doctrine/doctrine-bundle": "^3.4",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
+        "doctrine/orm": "^3.8",
+        "gnugat/micro-framework-bundle": "*@dev",
+        "nelmio/cors-bundle": "^2.6",
+        "phpunit/phpunit": "^13.0",
+        "symfony/cache": "^8.2",
+        "symfony/maker-bundle": "^1.68",
+        "symfony/monolog-bundle": "^4.0",
+        "symfony/yaml": "^8.2",
+        "twig/extra-bundle": "^3.32",
+        "twig/string-extra": "^3.0"
+    },
+    "repositories": [
+        { "type": "path", "url": ".." }
+    ]
+}

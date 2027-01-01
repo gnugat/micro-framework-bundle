@@ -1,6 +1,6 @@
 # Compatibility
 
-`MicroFrameworkBundle` can be used with most third party bundles. These ones have been tried with Symfony 8.2:
+`MicroFrameworkBundle` can be used with most third party bundles. The compatible ones of this list are tested with Symfony 8.2:
 
 | Bundle                                | Compatible                                             |
 |---------------------------------------|--------------------------------------------------------|
@@ -100,9 +100,9 @@ These bundles can be used with `MicroFrameworkBundle`:
 * `HttpClientBundle`
 * `JsonPathBundle`, `JsonSchemaBundle` and `JsonStreamerBundle`
 * `KeyManagementBundle`
-* `LockBundle`, `SemaphoreBundle` and `RateLimiterBundle`
+* `LockBundle`, `SemaphoreBundle`, and `RateLimiterBundle` (it needs `CacheBundle`)
 * `MailerBundle`, `MimeBundle` and `NotifierBundle`
-* `MessengerBundle` and `SchedulerBundle`
+* `MessengerBundle`, and `SchedulerBundle` (it needs `MessengerBundle`)
 * `ObjectMapperBundle`
 * `ProcessBundle`
 * `PropertyAccessBundle`, `PropertyInfoBundle` and `TypeInfoBundle`

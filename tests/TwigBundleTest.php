@@ -15,9 +15,10 @@ namespace tests\Gnugat\MicroFrameworkBundle;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
+use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use tests\Gnugat\MicroFrameworkBundle\App\TwigBundleAppKernel;
+use tests\Gnugat\MicroFrameworkBundle\App\BundlesAppKernel;
 
 class TwigBundleTest extends TemporaryAppTestCase
 {
@@ -69,6 +70,6 @@ class TwigBundleTest extends TemporaryAppTestCase
 
     private function render(string $uri, bool $debug): Response
     {
-        return (new TwigBundleAppKernel($this->projectDir, $debug))->handle(Request::create($uri));
+        return (new BundlesAppKernel($this->projectDir, $debug, [TwigBundle::class]))->handle(Request::create($uri));
     }
 }
