@@ -19,6 +19,7 @@ use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControlle
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RouterMatchCommandCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\SecurityListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\Service\LazyLogger;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\ConsoleBundle;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -44,13 +45,18 @@ class GnugatMicroFrameworkBundle extends Bundle
         // Registered by the Runtime component
         $callable = set_error_handler(null);
         restore_error_handler();
-        if (!\is_array($callable) || !$callable[0] instanceof ErrorHandler) {
+        $container = $this->container;
+        if (null === $container || !\is_array($callable) || !$callable[0] instanceof ErrorHandler) {
             return;
         }
 
         [$errorHandler] = $callable;
-        $container = $this->container;
-        $errorHandler->setDefaultLogger(new LazyLogger(static fn () => $container->get('error_handler_logger')), replace: true);
+        $errorHandler->setDefaultLogger(new LazyLogger(static function () use ($container): LoggerInterface {
+            /** @var LoggerInterface $logger */
+            $logger = $container->get('error_handler_logger');
+
+            return $logger;
+        }), replace: true);
         if (!$container->getParameter('kernel.debug')) {
             // By default, it throws exceptions for the PHP warnings
             $errorHandler->throwAt(0, true);

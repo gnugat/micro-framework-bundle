@@ -8,6 +8,7 @@ LIB_SERVICE = gnugat-micro-framework-bundle
 # Executables
 COMPOSER = docker exec $(LIB_SERVICE) composer
 PHP_CS_FIXER = docker exec $(LIB_SERVICE) php vendor/bin/php-cs-fixer
+PHPSTAN = docker exec $(LIB_SERVICE) php vendor/bin/phpstan --memory-limit=256M
 PHPUNIT = docker exec $(LIB_SERVICE) php vendor/bin/phpunit
 PHPUNIT_COMPATIBILITY = docker exec $(LIB_SERVICE) php compatibility/vendor/bin/phpunit --configuration=compatibility
 
@@ -59,6 +60,9 @@ cs-check: ## Checks CS with PHP-CS-Fixer (arg, eg `arg='--diff'`)
 cs-fix: ## Fixes CS with PHP-CS-Fixer
 	@$(PHP_CS_FIXER) fix --verbose $(arg)
 
+phpstan: ## Static Analysis with PHPStan (arg, eg `arg='--level=6'`)
+	@$(PHPSTAN) analyze $(arg)
+
 phpunit: ## Runs the tests with PHPUnit (arg, eg `arg='--filter=testFoo'`)
 	@docker exec $(LIB_SERVICE) rm -rf var
 	@$(PHPUNIT) $(arg)
@@ -83,13 +87,16 @@ lib-init: ## First install / resetting (Docker build, up, etc)
 	@echo ''
 	@echo '  [OK] Lib initialized'
 
-lib-qa: ## Runs full QA pipeline (composer-dump, cs-check, phpunit, phpunit-compatibility)
+lib-qa: ## Runs full QA pipeline (composer-dump, cs-check, phpstan, phpunit, phpunit-compatibility)
 	@echo ''
 	@echo '  // Running composer dump...'
 	@$(MAKE) composer-dump
 	@echo ''
 	@echo '  // Running PHP CS Fixer...'
 	@$(MAKE) cs-check
+	@echo ''
+	@echo '  // Running PHPStan...'
+	@$(MAKE) phpstan
 	@echo ''
 	@echo '  // Running PHPUnit...'
 	@$(MAKE) phpunit

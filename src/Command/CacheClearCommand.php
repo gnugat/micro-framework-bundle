@@ -72,6 +72,9 @@ class CacheClearCommand extends Command
         // Creates the container again, with the current configuration
         $this->kernel->boot();
 
-        return $this->kernel->getContainer()->get('cache_warmup_command')->run(new ArrayInput([]), $output);
+        /** @var CacheWarmupCommand $cacheWarmup */
+        $cacheWarmup = $this->kernel->getContainer()->get('cache_warmup_command');
+
+        return $cacheWarmup->run(new ArrayInput([]), $output);
     }
 }

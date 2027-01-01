@@ -1,0 +1,8 @@
+parameters:
+  level: 8
+  phpVersion: 80400
+  paths:
+    - src/
+  ignoreErrors:
+    # We use plain arrays, without describing what they contain
+    - identifier: missingType.iterableValue

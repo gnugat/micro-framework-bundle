@@ -35,6 +35,7 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.88",
         "league/flysystem-bundle": "^3.7",
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^13.0",
         "sentry/sentry-symfony": "^6.0",
         "symfony/asset": "^8.2",
