@@ -6,8 +6,7 @@ This page compares three "Hello World" applications:
 * [Symfony's skeleton](https://github.com/symfony/skeleton), with FrameworkBundle
 * Symfony's skeleton, with MicroFrameworkBundle
 
-Requests per second on one CPU core, with Symfony 8.2 and [FrankenPHP](https://frankenphp.dev).
-In parentheses, the difference between MicroFrameworkBundle and Symfony's skeleton:
+We use 1 CPU core, Symfony 8.2, PHP 8.4, and [FrankenPHP](https://frankenphp.dev) (req/s):
 
 | Application          | Dependencies |   Classic mode |     Worker mode |
 |----------------------|-------------:|---------------:|----------------:|
