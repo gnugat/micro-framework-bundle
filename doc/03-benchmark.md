@@ -14,10 +14,8 @@ We use 1 CPU core, Symfony 8.2, PHP 8.4, and [FrankenPHP](https://frankenphp.dev
 | Symfony's skeleton   |           32 |          4 900 |          15 876 |
 | MicroFrameworkBundle |           29 | _(1.4x)_ 6 648 | _(1.3x)_ 20 365 |
 
-In classic mode, Symfony starts for each request (as with PHP-FPM).
-In [worker mode](02-performance.md#worker-mode), it stays in memory between requests.
-
-> **Note**: the same measure can vary by up to 8%.
+> **Note**: in classic mode, Symfony starts for each request (as with PHP-FPM),
+> while in [worker mode](02-performance.md#worker-mode), it stays in memory between requests.
 
 ## With a database
 
