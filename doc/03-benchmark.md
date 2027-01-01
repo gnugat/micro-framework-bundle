@@ -17,8 +17,10 @@ Requests per second on one CPU core, with Symfony 8.2 and [FrankenPHP](https://f
 In classic mode, Symfony starts for each request (as with PHP-FPM).
 In [worker mode](02-performance.md#worker-mode), it stays in memory between requests.
 
-With MicroFrameworkBundle, the application answers 1.4 times more requests per second than Symfony's skeleton
-in classic mode, and 1.3 times more in worker mode.
+Compared to Symfony's skeleton, the application with MicroFrameworkBundle answers:
+
+* 1.4 times more requests per second in classic mode
+* 1.3 times more requests per second in worker mode
 
 > **Note**: the same measure can vary by up to 8%.
 
