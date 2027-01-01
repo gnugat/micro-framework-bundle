@@ -5,19 +5,31 @@ This would typically be bundles registering a third party library's services int
 
 Bigger bundles can be compatible too. The following bundles, big and small, are tested with Symfony 8.2:
 
-| Bundle                                | Compatible                                                |
-|---------------------------------------|-----------------------------------------------------------|
-| `symfony/*-bundle`                    | yes, but not `symfony/web-profiler-bundle`                |
-| `symfony/maker-bundle`                | yes, but its controllers use `AbstractController`         |
-| `symfony/security-bundle`             | yes, but [only with stateless firewalls](#securitybundle) |
-| `symfony/webpack-encore-bundle`       | yes, but it needs AssetBundle and CacheBundle             |
-| `twig/extra-bundle`                   | yes                                                       |
-| `doctrine/doctrine-bundle`            | yes, but [it needs CacheBundle](#doctrinebundle)          |
-| `doctrine/doctrine-migrations-bundle` | yes, but [it needs CacheBundle](#doctrinebundle)          |
-| `league/flysystem-bundle`             | yes                                                       |
-| `nelmio/cors-bundle`                  | yes                                                       |
-| `sentry/sentry-symfony`               | yes                                                       |
-| `gnugat/pomm-foundation-bundle`       | yes                                                       |
+| Bundle                              | Compatible                                                                                     |
+|-------------------------------------|------------------------------------------------------------------------------------------------|
+| `symfony/*-bundle`                  | yes, but not [`symfony/web-profiler-bundle`](05-incompatibility.md#bundles)                    |
+| `symfony/maker-bundle`              | yes, but its controllers use `AbstractController`                                              |
+| `symfony/security-bundle`           | yes, but [only with stateless firewalls](#securitybundle)                                      |
+| `symfony/webpack-encore-bundle`     | yes, but it needs AssetBundle and CacheBundle                                                  |
+| `twig/extra-bundle`                 | yes                                                                                            |
+| `doctrine/*-bundle`                 | yes, but [it needs CacheBundle](#doctrinebundle)                                               |
+| `dama/doctrine-test-bundle`         | yes, but [it needs CacheBundle](#doctrinebundle)                                               |
+| `api-platform/symfony`              | yes, but [it needs 5 other bundles](#api-platform)                                             |
+| `babdev/pagerfanta-bundle`          | yes, but [it needs a parameter](#services-from-frameworkbundle) and PropertyAccessBundle       |
+| `cocur/slugify`                     | yes                                                                                            |
+| `friendsofsymfony/jsrouting-bundle` | yes                                                                                            |
+| `friendsofsymfony/rest-bundle`      | yes, but it needs SerializerBundle or JMSSerializerBundle                                      |
+| `jms/serializer-bundle`             | yes, but [it can need a service](#services-from-frameworkbundle) when debugging                |
+| `knplabs/knp-gaufrette-bundle`      | yes                                                                                            |
+| `knplabs/knp-snappy-bundle`         | yes, but it needs a logger                                                                     |
+| `league/flysystem-bundle`           | yes                                                                                            |
+| `league/tactician-bundle`           | yes                                                                                            |
+| `nelmio/api-doc-bundle`             | yes, but [it needs a service](#services-from-frameworkbundle), PropertyInfoBundle and a logger |
+| `nelmio/cors-bundle`                | yes                                                                                            |
+| `php-amqplib/rabbitmq-bundle`       | yes                                                                                            |
+| `sentry/sentry-symfony`             | yes                                                                                            |
+| `snc/redis-bundle`                  | yes                                                                                            |
+| `gnugat/pomm-foundation-bundle`     | yes                                                                                            |
 
 ## Bundles that require FrameworkBundle
 
@@ -51,6 +63,52 @@ return [
     Symfony\Component\Cache\CacheBundle::class => ['all' => true],
     Doctrine\Bundle\DoctrineBundle\DoctrineBundle::class => ['all' => true],
     Symfony\Bundle\MonologBundle\MonologBundle::class => ['all' => true],
+];
+```
+
+### Services from FrameworkBundle
+
+Some bundles use services and parameters which are only defined by `FrameworkBundle`.
+Add the ones they need in `config/services.yaml`:
+
+```yaml
+parameters:
+    # babdev/pagerfanta-bundle
+    kernel.secret: '%env(APP_SECRET)%'
+
+services:
+    # nelmio/api-doc-bundle
+    argument_metadata_factory:
+        class: Symfony\Component\HttpKernel\ControllerMetadata\ArgumentMetadataFactory
+
+    # jms/serializer-bundle: when debugging, if `symfony/stopwatch` is installed
+    debug.stopwatch:
+        class: Symfony\Component\Stopwatch\Stopwatch
+```
+
+`APP_SECRET` is an environment variable, which has to be added in `.env`.
+
+## API Platform
+
+`api-platform/symfony` needs the bundles of five [Symfony components](#symfony-components):
+
+```console
+composer require --no-scripts api-platform/symfony symfony/cache symfony/validator
+```
+
+Then edit `config/bundles.php`:
+
+```php
+<?php
+
+return [
+    Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
+    Symfony\Component\Cache\CacheBundle::class => ['all' => true],
+    Symfony\Component\PropertyAccess\PropertyAccessBundle::class => ['all' => true],
+    Symfony\Component\PropertyInfo\PropertyInfoBundle::class => ['all' => true],
+    Symfony\Component\Serializer\SerializerBundle::class => ['all' => true],
+    Symfony\Component\Validator\ValidationBundle::class => ['all' => true],
+    ApiPlatform\Symfony\Bundle\ApiPlatformBundle::class => ['all' => true],
 ];
 ```
 

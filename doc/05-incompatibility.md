@@ -215,6 +215,19 @@ services:
 
 Here `en` is the locale of the routes that don't have a `_locale` parameter.
 
+## Bundles
+
+These bundles can't be used with `MicroFrameworkBundle`:
+
+* `symfony/web-profiler-bundle`: it needs the profiler, which is only configured by `FrameworkBundle`
+* `easycorp/easyadmin-bundle`: it needs the services of `symfony/form`, which doesn't have its own bundle
+* `lexik/jwt-authentication-bundle`: its commands extend a class from `FrameworkBundle`.
+  Firewalls can use [`access_token`](04-compatibility.md#securitybundle) instead
+* `scheb/2fa-bundle`: it stores the state of the login in the session, and only
+  [stateless firewalls](04-compatibility.md#securitybundle) are supported
+
+Have a look at [Compatibility](04-compatibility.md) for the ones that can be used.
+
 ## Console commands
 
 The only commands provided are `cache:clear`, `cache:warmup` and `debug:dotenv`: there's no

@@ -33,9 +33,15 @@
         "symfony/routing": "^8.2"
     },
     "require-dev": {
+        "api-platform/symfony": "^5.1",
+        "babdev/pagerfanta-bundle": "^4.8",
+        "cocur/slugify": "^4.8",
         "friendsofphp/php-cs-fixer": "^3.88",
         "gnugat/pomm-foundation-bundle": "^0.9",
+        "knplabs/knp-gaufrette-bundle": "^1.1",
         "league/flysystem-bundle": "^3.7",
+        "league/tactician-bundle": "^1.6",
+        "pagerfanta/twig": "^4.8",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^13.0",
         "rector/rector": "^2.3",

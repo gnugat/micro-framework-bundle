@@ -26,7 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libzip-dev \
         unzip \
     && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install pgsql \
+    && docker-php-ext-install pgsql sockets \
     # The project is mounted from the host, with another owner
     && git config --system --add safe.directory '*'
 
