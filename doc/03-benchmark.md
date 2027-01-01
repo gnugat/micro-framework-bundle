@@ -30,9 +30,7 @@ with the code of the [Performance](02-performance.md#database) page:
 
 ## Settings
 
-Requests per second with Symfony 8.2, after enabling preloading, and then JIT
-(see [Performance](02-performance.md#php-settings) for how to enable them).
-In parentheses, the difference between MicroFrameworkBundle (Bundle) and Symfony's skeleton:
+We recommend enabling both [preloading and JIT](02-performance.md#php-settings):
 
 | Settings                   | Skeleton |         Bundle | Skeleton (worker) | Bundle (worker) |
 |----------------------------|---------:|---------------:|------------------:|----------------:|
@@ -40,13 +38,13 @@ In parentheses, the difference between MicroFrameworkBundle (Bundle) and Symfony
 | Preloading                 |    6 393 | _(1.3x)_ 8 356 |            15 640 | _(1.3x)_ 19 947 |
 | JIT (on top of preloading) |    6 286 | _(1.3x)_ 8 329 |            19 115 | _(1.2x)_ 22 422 |
 
-We recommend enabling both. With MicroFrameworkBundle, the application then answers:
+With MicroFrameworkBundle, the application then answers:
 
 * 25% more requests per second in classic mode, with preloading
 * 10% more requests per second in worker mode, with JIT
 
-Preloading has no measurable effect in worker mode, as Symfony only loads its classes when it starts.
-JIT has none in classic mode.
+Preloading has no measurable effect in worker mode (Symfony only loads its classes when it starts),
+while JIT has none in classic mode.
 
 ## Evolution
 
