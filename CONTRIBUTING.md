@@ -12,24 +12,41 @@ changes, improvements or alternatives may be given).
 
 Here's some tips to make you the best contributor ever:
 
+* [Getting started](#getting-started)
 * [Tests](#tests)
 * [Pull requests](#pull-requests)
 * [Keeping your fork up-to-date](#keeping-your-fork-up-to-date)
 
+## Getting started
+
+Set up the local environment, with Docker:
+
+```console
+make lib-init
+```
+
+Before submitting your pull request, run all the checks:
+
+```console
+make lib-qa
+```
+
+> **Note**: run `make` to list the other commands. For example `make cs-fix` fixes the coding style.
+
 ## Tests
 
-Install the dependencies (PHP 8.4 or later is needed):
+Run the tests with PHPUnit:
 
-    composer install
+```console
+make phpunit
+```
 
-Then run the tests:
+The bundles that require `symfony/framework-bundle` have their own tests in the `compatibility` directory,
+as the other tests have to run without it:
 
-    ./bin/test.sh
-
-If they pass, the script also fixes the coding style with PHP CS Fixer.
-
-It also installs and runs the tests from the `compatibility` directory: they're for the bundles that require
-`symfony/framework-bundle`, as the other tests have to run without it.
+```console
+make phpunit-compatibility
+```
 
 ## Pull requests
 
