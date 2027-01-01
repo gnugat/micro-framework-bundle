@@ -1,6 +1,9 @@
 # Compatibility
 
-`MicroFrameworkBundle` can be used with most third party bundles. These ones are tested with Symfony 8.2:
+`MicroFrameworkBundle` has a highly opinionated take on third party bundles: it expects them to be "micro bundles".
+This would typically be bundles registering a third party library's services into the Dependency Injection Container.
+
+Bigger bundles can be compatible too. The following bundles, big and small, are tested with Symfony 8.2:
 
 | Bundle                                | Compatible                                                |
 |---------------------------------------|-----------------------------------------------------------|
