@@ -2,6 +2,12 @@
 
 `KernelTestCase` and `WebTestCase` are in `FrameworkBundle`. With `MicroFrameworkBundle`, tests use the kernel directly.
 
+First, install PHPUnit:
+
+```console
+composer require --dev phpunit/phpunit
+```
+
 ## SingletonTestKernel
 
 In [worker mode](02-performance.md#worker-mode), Symfony stays in memory between requests.
@@ -15,9 +21,12 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Kernel;
+use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
+use Symfony\Component\Console\Tester\ApplicationTester;
 
 final class SingletonTestKernel
 {
+    private static ?ApplicationTester $application = null;
     private static ?Kernel $kernel = null;
 
     public static function get(): Kernel
@@ -29,13 +38,26 @@ final class SingletonTestKernel
 
         return self::$kernel;
     }
+
+    public static function getApplication(): ApplicationTester
+    {
+        if (null === self::$application) {
+            $application = new KernelApplication(self::get());
+            $application->setAutoExit(false);
+            self::$application = new ApplicationTester($application);
+        }
+
+        return self::$application;
+    }
 }
 ```
 
-All the tests then use the same connection to the database. With a new kernel in each test, each one opens its own:
-after 100 of them, PostgreSQL refuses the next ones by default.
+This way, all the tests share one connection to the database. With a new kernel in each test, each one opens its own,
+and after about 100 of them PostgreSQL refuses the next ones, with its default configuration.
 
-> **Note**: as in worker mode, services keep their data between tests.
+> **Note**: as in worker mode, services keep their data between tests, so they have to be stateless.
+> If one can't be, implement [`ResetInterface`](https://symfony.com/doc/current/service_container.html#resetting-services):
+> Symfony calls its `reset()` method before the next request.
 
 ## Cache
 
@@ -80,7 +102,10 @@ final class HelloControllerTest extends TestCase
     #[Test]
     public function it_says_hello(): void
     {
-        $response = SingletonTestKernel::get()->handle(Request::create('/hello?name=Igor'));
+        $kernel = SingletonTestKernel::get();
+        $request = Request::create('/hello?name=Igor');
+
+        $response = $kernel->handle($request);
 
         self::assertSame(Response::HTTP_OK, $response->getStatusCode(), (string) $response->getContent());
         self::assertSame('Hello Igor', $response->getContent());
@@ -90,7 +115,8 @@ final class HelloControllerTest extends TestCase
 
 ## Commands
 
-Run the command with `ApplicationTester`. For example with `app:greet`, which has a `name` argument:
+Run the command with the application, and check its status code and what it displays.
+For example with `app:greet`, which has a `name` argument:
 
 ```php
 <?php
@@ -100,25 +126,39 @@ declare(strict_types=1);
 namespace App\Tests\Command;
 
 use App\Tests\SingletonTestKernel;
-use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Tester\ApplicationTester;
 
 final class GreetCommandTest extends TestCase
 {
     #[Test]
     public function it_greets(): void
     {
-        $application = new KernelApplication(SingletonTestKernel::get());
-        $application->setAutoExit(false);
-        $tester = new ApplicationTester($application);
+        $application = SingletonTestKernel::getApplication();
 
-        $tester->run(['command' => 'app:greet', 'name' => 'Igor']);
+        $application->run(['command' => 'app:greet', 'name' => 'Igor']);
 
-        self::assertSame(Command::SUCCESS, $tester->getStatusCode(), $tester->getDisplay());
-        self::assertStringContainsString('Hello Igor', $tester->getDisplay());
+        self::assertSame(Command::SUCCESS, $application->getStatusCode(), $application->getDisplay());
+        self::assertStringContainsString('Hello Igor', $application->getDisplay());
     }
 }
+```
+
+## Services
+
+With `KernelTestCase`, `getContainer()` also gives access to private services. Here they have to be made public,
+to get them with `SingletonTestKernel::get()->getContainer()->get(MyService::class)`.
+
+To only do it in tests, add this at the end of `config/services.yaml`:
+
+```yaml
+when@test:
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+
+        App\Service\MyService:
+            public: true
 ```
