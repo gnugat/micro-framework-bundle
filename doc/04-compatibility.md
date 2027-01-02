@@ -31,6 +31,65 @@ Bigger bundles can be compatible too. The following bundles, big and small, are 
 | `snc/redis-bundle`                  | yes                                                                                            |
 | `gnugat/pomm-foundation-bundle`     | yes                                                                                            |
 
+## Symfony components
+
+Since Symfony 8.2, the components have their own bundle, with their configuration and services.
+To use one of them, for example the Lock component:
+
+1. install it: `composer require --no-scripts symfony/lock`
+2. add its bundle in `config/bundles.php`:
+
+```php
+<?php
+
+return [
+    Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
+    Symfony\Component\Lock\LockBundle::class => ['all' => true],
+];
+```
+
+3. if needed, configure it in `config/packages/lock.yaml`, without the `framework` key:
+
+```yaml
+lock: 'flock'
+```
+
+These bundles can be used with `MicroFrameworkBundle`:
+
+* `AssetBundle`, and `AssetMapperBundle` (it needs a logger, for example the one from `symfony/monolog-bundle`)
+* `CacheBundle`
+* `HtmlSanitizerBundle`
+* `HttpClientBundle`
+* `JsonPathBundle`, `JsonSchemaBundle` and `JsonStreamerBundle`
+* `KeyManagementBundle`
+* `LockBundle`, `SemaphoreBundle`, and `RateLimiterBundle` (it needs `CacheBundle`)
+* `MailerBundle`, `MimeBundle` and `NotifierBundle`
+* `MessengerBundle`, and `SchedulerBundle` (it needs `MessengerBundle`)
+* `ObjectMapperBundle`
+* `ProcessBundle`
+* `PropertyAccessBundle`, `PropertyInfoBundle` and `TypeInfoBundle`
+* `SerializerBundle` and `ValidationBundle` (they need `symfony/cache`)
+* `TranslationBundle`
+* `UidBundle`
+* `WebLinkBundle`
+* `RemoteEventBundle` (it needs `MessengerBundle`)
+* `WebhookBundle` (it needs `RemoteEventBundle`, `MessengerBundle` and `SerializerBundle`)
+* `WorkflowBundle`
+
+> **Note**: `config/routes/webhook.yaml` is created by Symfony Flex, but it needs `FrameworkBundle`. Replace it with:
+>
+> ```yaml
+> webhook:
+>     path: /webhook/{type}
+>     controller: webhook.controller::handle
+>     requirements: { type: .+ }
+> ```
+
+`MicroFrameworkBundle` is built on `ServicesBundle`, `ConsoleBundle` and `RouterBundle`: there's no need to add these ones.
+
+The components without a bundle have to be set up manually, for example `symfony/form`,
+`symfony/security-csrf` and `symfony/stopwatch`.
+
 ## Bundles that require FrameworkBundle
 
 Some bundles require `symfony/framework-bundle`, even when they only use a few components.
@@ -130,65 +189,6 @@ rm config/packages/csrf_protection.yaml
 Then add `stateless: true` to the firewall in `config/packages/security.yaml`.
 
 Form login, sessions and CSRF tokens need more configuration, as `MicroFrameworkBundle` doesn't provide any for sessions.
-
-## Symfony components
-
-Since Symfony 8.2, the components have their own bundle, with their configuration and services.
-To use one of them, for example the Lock component:
-
-1. install it: `composer require --no-scripts symfony/lock`
-2. add its bundle in `config/bundles.php`:
-
-```php
-<?php
-
-return [
-    Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
-    Symfony\Component\Lock\LockBundle::class => ['all' => true],
-];
-```
-
-3. if needed, configure it in `config/packages/lock.yaml`, without the `framework` key:
-
-```yaml
-lock: 'flock'
-```
-
-These bundles can be used with `MicroFrameworkBundle`:
-
-* `AssetBundle`, and `AssetMapperBundle` (it needs a logger, for example the one from `symfony/monolog-bundle`)
-* `CacheBundle`
-* `HtmlSanitizerBundle`
-* `HttpClientBundle`
-* `JsonPathBundle`, `JsonSchemaBundle` and `JsonStreamerBundle`
-* `KeyManagementBundle`
-* `LockBundle`, `SemaphoreBundle`, and `RateLimiterBundle` (it needs `CacheBundle`)
-* `MailerBundle`, `MimeBundle` and `NotifierBundle`
-* `MessengerBundle`, and `SchedulerBundle` (it needs `MessengerBundle`)
-* `ObjectMapperBundle`
-* `ProcessBundle`
-* `PropertyAccessBundle`, `PropertyInfoBundle` and `TypeInfoBundle`
-* `SerializerBundle` and `ValidationBundle` (they need `symfony/cache`)
-* `TranslationBundle`
-* `UidBundle`
-* `WebLinkBundle`
-* `RemoteEventBundle` (it needs `MessengerBundle`)
-* `WebhookBundle` (it needs `RemoteEventBundle`, `MessengerBundle` and `SerializerBundle`)
-* `WorkflowBundle`
-
-> **Note**: `config/routes/webhook.yaml` is created by Symfony Flex, but it needs `FrameworkBundle`. Replace it with:
->
-> ```yaml
-> webhook:
->     path: /webhook/{type}
->     controller: webhook.controller::handle
->     requirements: { type: .+ }
-> ```
-
-`MicroFrameworkBundle` is built on `ServicesBundle`, `ConsoleBundle` and `RouterBundle`: there's no need to add these ones.
-
-The components without a bundle have to be set up manually, for example `symfony/form`,
-`symfony/security-csrf` and `symfony/stopwatch`.
 
 ## Creating a bundle
 
