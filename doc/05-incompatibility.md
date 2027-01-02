@@ -164,39 +164,31 @@ services:
 
 ## Trusted proxies and hosts
 
-Behind a load balancer or a reverse proxy, set which ones can be trusted in `config/services.yaml`.
-Otherwise the IP address of the client is the one of the proxy, and URLs are generated with `http://`:
+The values are the same as with `FrameworkBundle`, but they're set with parameters in `config/services.yaml`:
 
 ```yaml
 parameters:
     kernel.trusted_proxies: '10.0.0.0/8'
     kernel.trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
-```
-
-The requests for unknown hosts can be rejected, with regular expressions:
-
-```yaml
-parameters:
     kernel.trusted_hosts: ['^example\.com$']
 ```
 
-`FrameworkBundle` reads the `SYMFONY_TRUSTED_PROXIES` and `SYMFONY_TRUSTED_HOSTS` environment variables,
-`MicroFrameworkBundle` doesn't. To use them, set the parameters from these variables
-(several values are separated by commas):
+`FrameworkBundle` also reads them from environment variables by default. To do the same:
 
 ```yaml
 parameters:
     kernel.trusted_proxies: '%env(default::SYMFONY_TRUSTED_PROXIES)%'
-    kernel.trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
+    kernel.trusted_headers: '%env(default::SYMFONY_TRUSTED_HEADERS)%'
     kernel.trusted_hosts: '%env(default::SYMFONY_TRUSTED_HOSTS)%'
 ```
-
-With `default::`, nothing is trusted or rejected when the variables aren't set.
 
 ## Locale
 
 Symfony's `LocaleListener` sets the locale of the request from the `_locale` parameter of the route,
-and uses it to generate URLs. It isn't enabled by default, as many applications only have one language:
+and uses it to generate URLs.
+
+`FrameworkBundle` always registers it. `MicroFrameworkBundle` doesn't, as many applications only have one language.
+To add it:
 
 ```yaml
 services:
