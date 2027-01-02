@@ -37,7 +37,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-class MyController
+final readonly class MyController
 {
     public function __construct(
         private MyService $myService,
@@ -115,7 +115,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
-class MyControllerTest extends TestCase
+final class MyControllerTest extends TestCase
 {
     #[Test]
     public function it_does_something(): void
@@ -191,7 +191,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
-class ErrorController
+final readonly class ErrorController
 {
     public function __invoke(Request $request): Response
     {

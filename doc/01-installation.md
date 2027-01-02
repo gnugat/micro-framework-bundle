@@ -109,7 +109,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-class HelloController
+final readonly class HelloController
 {
     #[Route('/hello', name: 'hello', methods: ['GET'])]
     public function hello(Request $request): Response

@@ -164,7 +164,7 @@ declare(strict_types=1);
 
 namespace App\View;
 
-class PostView
+final readonly class PostView
 {
     public function __construct(
         public int $id,
@@ -187,7 +187,7 @@ namespace App\Repository;
 use App\View\PostView;
 use Doctrine\DBAL\Connection;
 
-class PostRepository
+final readonly class PostRepository
 {
     public function __construct(
         private Connection $connection,
@@ -249,7 +249,7 @@ namespace App\Payload;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
-class CreatePost
+final readonly class CreatePost
 {
     public function __construct(
         public string $title,
