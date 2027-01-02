@@ -1,6 +1,7 @@
 # Tests
 
-`KernelTestCase` and `WebTestCase` are in `FrameworkBundle`. With `MicroFrameworkBundle`, tests use the kernel directly.
+`KernelTestCase` and `WebTestCase` are in `FrameworkBundle`. With `MicroFrameworkBundle`,
+tests extend PHPUnit's `TestCase` and use `SingletonTestKernel`.
 
 First, install PHPUnit:
 
@@ -10,50 +11,25 @@ composer require --dev phpunit/phpunit
 
 ## SingletonTestKernel
 
-In [worker mode](02-performance.md#worker-mode), Symfony stays in memory between requests.
-With a singleton, it can also stay in memory between tests. Create it in `tests/SingletonTestKernel.php`:
+Here's what it replaces in `FrameworkBundle`:
 
-```php
-<?php
+| `KernelTestCase` and `WebTestCase`   | `SingletonTestKernel`          |
+|--------------------------------------|--------------------------------|
+| `self::bootKernel()`                 | `::get()`                      |
+| `self::createClient()->request(...)` | `::get()->handle(...)`         |
+| `self::runCommand(...)`              | `::getApplication()->run(...)` |
+| `self::getContainer()`               | `::get()->getContainer()`      |
 
-declare(strict_types=1);
+`KernelTestCase` and `WebTestCase` create a new kernel for each test. `SingletonTestKernel` only creates one,
+in the `test` environment with debug off, and keeps it in memory between tests,
+as [worker mode](02-performance.md#worker-mode) does between requests.
 
-namespace App\Tests;
+This way, all the tests share the same connection to the database, and they run faster:
 
-use App\Kernel;
-use Gnugat\MicroFrameworkBundle\Service\KernelApplication;
-use Symfony\Component\Console\Tester\ApplicationTester;
+![Time taken by PHPUnit: 19 ms instead of 58 ms for 200 "Hello World" tests, and 2.5 s instead of 3.6 s for the 780 tests of a real production project](06-tests-time.png)
 
-final class SingletonTestKernel
-{
-    private static ?ApplicationTester $application = null;
-    private static ?Kernel $kernel = null;
-
-    public static function get(): Kernel
-    {
-        if (null === self::$kernel) {
-            self::$kernel = new Kernel('test', false);
-            self::$kernel->boot();
-        }
-
-        return self::$kernel;
-    }
-
-    public static function getApplication(): ApplicationTester
-    {
-        if (null === self::$application) {
-            $application = new KernelApplication(self::get());
-            $application->setAutoExit(false);
-            self::$application = new ApplicationTester($application);
-        }
-
-        return self::$application;
-    }
-}
-```
-
-This way, all the tests share one connection to the database. With a new kernel in each test, each one opens its own,
-and after about 100 of them PostgreSQL refuses the next ones, with its default configuration.
+The class of the kernel comes from the `KERNEL_CLASS` environment variable, which Symfony Flex sets in `.env.test`
+when installing PHPUnit. In a project with many kernels, pass the class: `SingletonTestKernel::get(ApiKernel::class)`.
 
 > **Note**: as in worker mode, services keep their data between tests, so they have to be stateless.
 > If one can't be, implement [`ResetInterface`](https://symfony.com/doc/current/service_container.html#resetting-services):
@@ -91,7 +67,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use App\Tests\SingletonTestKernel;
+use Gnugat\MicroFrameworkBundle\Test\SingletonTestKernel;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -125,7 +101,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Command;
 
-use App\Tests\SingletonTestKernel;
+use Gnugat\MicroFrameworkBundle\Test\SingletonTestKernel;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
@@ -139,10 +115,27 @@ final class GreetCommandTest extends TestCase
 
         $application->run(['command' => 'app:greet', 'name' => 'Igor']);
 
-        self::assertSame(Command::SUCCESS, $application->getStatusCode(), $application->getDisplay());
+        self::assertSame(Command::SUCCESS, $application->getStatusCode(), $application->getErrorOutput());
         self::assertStringContainsString('Hello Igor', $application->getDisplay());
     }
 }
+```
+
+`getApplication()` returns a `StderrApplicationTester`. With Symfony's `ApplicationTester`, the errors are
+in `getDisplay()` with the rest, unless each call to `run()` has the `capture_stderr_separately` option.
+Here they're always in `getErrorOutput()`, for example to check what's displayed when the name is missing:
+
+```php
+    #[Test]
+    public function it_needs_a_name(): void
+    {
+        $application = SingletonTestKernel::getApplication();
+
+        $application->run(['command' => 'app:greet']);
+
+        self::assertSame(Command::FAILURE, $application->getStatusCode());
+        self::assertStringContainsString('missing: "name"', $application->getErrorOutput());
+    }
 ```
 
 ## Services
