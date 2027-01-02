@@ -1,5 +1,54 @@
 # CHANGELOG
 
+## 8.2.0: first stable version
+
+* made 0.12.5 the first stable version for Symfony 8.2: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+**BREAKING**: for the applications that use 8.0 or 8.1 (previously 0.10 and 0.11), here's what has to be changed:
+
+* move the files from `config/routings/` to `config/routes/`, which is now used as in Symfony.
+  The `#[Route]` attributes are then still loaded, unless there's a `config/routes.yaml`
+* delete `config/routes/framework.yaml` if there's one, as it's now loaded and needs `FrameworkBundle`
+* use the new names of the routes that don't have one, for example to generate their URL:
+  they're now the same as with `FrameworkBundle`
+  (e.g. `app_article_show` instead of `app_controller_articlecontroller_show`)
+* use `#[AsCommand]` for the commands from `Bundle::registerCommands()`, which aren't loaded anymore
+* remove the controller attributes that were ignored (e.g. `#[Cache]`), as the container can't be compiled with them anymore
+* add `--no-warmup` to `cache:clear` if the cache shouldn't be warmed up, as it now is by default
+
+## 8.1.0: first stable version
+
+* made 0.11.3 the first stable version for Symfony 8.1: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+## 8.0.0: first stable version
+
+* made 0.10.1 the first stable version for Symfony 8.0: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+## 7.4.0: first stable version
+
+* made 0.9.13 the first stable version for Symfony 7.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+* requires Symfony 7.4 (use 0.9 with the older versions of Symfony 7)
+
+## 6.4.0: first stable version
+
+* made 0.8.5 the first stable version for Symfony 6.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+* requires Symfony 6.4 and PHP 8.1 (use 0.8 with the older versions of Symfony 6)
+
+## 5.4.0: first stable version
+
+* made 0.7.2 the first stable version for Symfony 5.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+## 4.4.0: first stable version
+
+* made 0.6.2 the first stable version for Symfony 4.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
 ## 0.12.5: test tools
 
 * added `SingletonTestKernel`, to keep the kernel in memory between tests and to run commands in them
@@ -77,6 +126,22 @@
 * added autowiring for `ListenerIntrospectionInterface`
 * added Symfony 8.2 to the benchmark, and styled the tables of the website
 
+## 0.11.3: UTF-8 routes, error pages and services in commands
+
+These come from 0.12, for the applications that use Symfony 8.1:
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+* added support for services as method arguments of commands
+* fixed `#[IsGranted]` and `#[IsCsrfTokenValid]` from SecurityBundle, which were ignored when PHP had already loaded the class
+  of FrameworkBundle's listener of controller attributes: these controllers could then be accessed by everyone
+
 ## 0.11.2: benchmark evolution
 
 * added the evolution of the benchmark, from Symfony 4.4 to 8.1
@@ -100,6 +165,19 @@
   and for the PSR and Contracts versions of `EventDispatcherInterface`
 * added autoconfiguration for `ServiceSubscriberInterface`
 
+## 0.10.1: UTF-8 routes and error pages
+
+These come from 0.12, for the applications that use Symfony 8.0:
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+
 ## 0.10.0: Symfony 8 support
 
 * Upgraded support to Symfony 8
@@ -109,6 +187,14 @@
 - Removed support for Symfony 7
 - Removed `KernelApplication::add()`, as it's been removed from Symfony 8 (use `addCommand()` instead)
 - Removed support for XML routes, as they've been removed from Symfony 8 (use YAML, PHP or attributes instead)
+
+## 0.9.13: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
 
 ## 0.9.12: error pages
 
@@ -193,6 +279,14 @@ These come from 0.12, for the applications that use Symfony 7:
 - Removed ExitCode (use Symfony\Component\Console\Command constants instead)
 - Removed support for `ContainerAwareCommand`, as it's been removed from Symfony 7
 
+## 0.8.5: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+
 ## 0.8.4: error pages
 
 These come from 0.12, for the applications that use Symfony 6:
@@ -240,6 +334,14 @@ These come from 0.12, for the applications that use Symfony 6:
 * Upgraded tests to PHPUnit 9
 * Added PHP CS Fixer for development purposes
 
+## 0.7.2: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+
 ## 0.7.1: error pages
 
 These come from the next versions, for the applications that use Symfony 5 (it now requires Symfony 5.4):
@@ -276,6 +378,14 @@ These come from the next versions, for the applications that use Symfony 5 (it n
 > * dropped support for Symfony 4
 > * dropped support for `league/tactician-bundle`
 > * dropped support for PHP 7.1 (accordingly with Symfony 5)
+
+## 0.6.2: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
 
 ## 0.6.1: error pages
 

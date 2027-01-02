@@ -33,11 +33,11 @@ with the code of the [Performance](02-performance.md#database) page:
 We recommend enabling both [preloading and JIT](02-performance.md#php-settings)
 (in parentheses, the difference with the previous row):
 
-| Settings         | Skeleton (classic) | Bundle (classic) | Skeleton (worker) | Bundle (worker) |
-|------------------|-------------------:|-----------------:|------------------:|----------------:|
-| Default          |              4 900 |            6 648 |            15 876 |          20 365 |
-| Preloading       |     _(1.3x)_ 6 393 |   _(1.3x)_ 8 356 |   _(1.0x)_ 15 640 | _(1.0x)_ 19 947 |
-| Preloading + JIT |     _(1.0x)_ 6 286 |   _(1.0x)_ 8 329 |   _(1.2x)_ 19 115 | _(1.1x)_ 22 422 |
+| Settings         | Skeleton (classic) | µBundle (classic) | Skeleton (worker) | µBundle (worker) |
+|------------------|-------------------:|------------------:|------------------:|-----------------:|
+| Default          |              4 900 |             6 648 |            15 876 |           20 365 |
+| Preloading       |     _(1.3x)_ 6 393 |    _(1.3x)_ 8 356 |   _(1.0x)_ 15 640 |  _(1.0x)_ 19 947 |
+| Preloading + JIT |     _(1.0x)_ 6 286 |    _(1.0x)_ 8 329 |   _(1.2x)_ 19 115 |  _(1.1x)_ 22 422 |
 
 With MicroFrameworkBundle, the application then answers:
 
@@ -68,16 +68,16 @@ compare their differences (in parentheses) with the ones of FrankenPHP, but not 
 
 Number of dependencies, for each version of Symfony:
 
-| Symfony | Bundle | Skeleton | MicroFrameworkBundle |
-|---------|--------|---------:|---------------------:|
-| 8.2     | 0.12   |       32 |                   29 |
-| 8.1     | 0.11   |       32 |                   29 |
-| 8.0     | 0.10   |       31 |                   28 |
-| 7.4     | 0.9    |       32 |                   29 |
-| 6.4     | 0.8    |       31 |                   28 |
-| 5.4     | 0.7    |       33 |                   29 |
-| 4.4     | 0.6    |       34 |                   30 |
-| 3.4     | 0.5    | <sup>*</sup>87 | <sup>**</sup>19 |
+| Symfony | Skeleton | MicroFrameworkBundle |
+|---------|---------:|---------------------:|
+| 8.2     |       32 |                   29 |
+| 8.1     |       32 |                   29 |
+| 8.0     |       31 |                   28 |
+| 7.4     |       32 |                   29 |
+| 6.4     |       31 |                   28 |
+| 5.4     |       33 |                   29 |
+| 4.4     |       34 |                   30 |
+| 3.4     | <sup>*</sup>87 | <sup>**</sup>19 |
 
 > **Note**: with Symfony 3.4, the applications come from:
 >

@@ -13,19 +13,12 @@
 #
 # The website is published by `.github/workflows/docs.yml`, for each push on `main` that changes the documentation.
 template:
-    url: https://github.com/CouscousPHP/Template-Light.git
+    directory: website
 
 scripts:
     after:
-        # The template comes with its own license, which replaces ours
-        - mv .couscous/generated/LICENSE .couscous/generated/LICENSE-Template-Light
+        # Couscous only copies the pages and the images, and the README links to the license
         - cp LICENSE .couscous/generated/LICENSE
-        # Catppuccin Macchiato, like the author's blog
-        - cat doc/website.css >> .couscous/generated/css/main.css
-        # The template's highlight.js displays PHP attributes as comments
-        - find .couscous/generated -name '*.html' -exec perl -pi -e 's#//yastatic.net/highlightjs/8.2/#https://gnugat.github.io/js/#' {} +
-        # The author in the header: profile picture before the title, and name after it instead of the subtitle
-        - find .couscous/generated -name '*.html' -exec perl -0pi -e 's#(<a class="navbar-brand" href="([^"]*)">.*?)\s*<small.*?</small>\s*</a>#<a class="avatar" href="https://gnugat.github.io/about"><img src="$2doc/website-profile.jpg" alt="About the author" width="58" height="58"></a>$1</a><span class="author hidden-xs">by <a href="https://gnugat.github.io/">Loïc Faugeron</a></span>#s' {} +
 
 baseUrl: https://gnugat.github.io/micro-framework-bundle
 

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ title }}</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500">
+        <link rel="stylesheet" href="{{ baseUrl }}/style.css">
+        <script src="https://gnugat.github.io/js/highlight.min.js" defer></script>
+        <script>addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    </head>
+    <body>
+        <header>
+            <a class="avatar" href="https://gnugat.github.io/about"><img src="{{ baseUrl }}/profile.jpg" alt="About the author" width="58" height="58"></a>
+            <a class="title" href="{{ baseUrl }}/">{{ title }}</a>
+            <span class="author">by <a href="https://gnugat.github.io/">Loïc Faugeron</a></span>
+        </header>
+
+        <nav>
+            <ul>
+                {% for item in menu.items %}
+                    <li><a href="{{ item.absoluteUrl|default(baseUrl ~ '/' ~ item.relativeUrl) }}">{{ item.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        <main>
+            {{ content|raw }}
+        </main>
+
+        <footer>
+            website generated with <a href="https://couscous.io">Couscous</a>
+        </footer>
+    </body>
+</html>
