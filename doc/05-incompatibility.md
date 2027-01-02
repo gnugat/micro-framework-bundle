@@ -118,7 +118,7 @@ The following `framework` options are replaced by parameters, in `config/service
 | `framework.secret`                | `kernel.secret` ([some bundles](04-compatibility.md#services-from-frameworkbundle) need it) |
 | `framework.trusted_*`             | `kernel.trusted_*` (see [Trusted proxies and hosts](#trusted-proxies-and-hosts))            |
 
-## Error pages
+### Error pages
 
 Error pages work the same way as with `FrameworkBundle`.
 
@@ -162,7 +162,7 @@ services:
 > **Note**: with `http_kernel.error_controller: ~`, there are no error pages, and the bundle doesn't log the exceptions.
 > It's for applications that have their own listeners for that.
 
-## Trusted proxies and hosts
+### Trusted proxies and hosts
 
 The values are the same as with `FrameworkBundle`, but they're set with parameters in `config/services.yaml`:
 
