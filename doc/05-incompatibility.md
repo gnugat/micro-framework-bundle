@@ -85,8 +85,11 @@ That's why only [stateless firewalls](04-compatibility.md#securitybundle) are su
 
 ## Console commands
 
-The only commands provided are `cache:clear`, `cache:warmup` and `debug:dotenv`: there's no
-`debug:container`, `debug:router`, `lint:container`, `secrets:set`, etc.
+`FrameworkBundle` is the one defining most of the familiar commands (`about`, `assets:install`, `debug:autowiring`,
+`debug:config`, `debug:container`, `debug:router`, `lint:container`, `lint:yaml`, `router:match`, `secrets:set`, etc).
+
+`MicroFrameworkBundle` only reimplements the bare minimum (`cache:clear` and `cache:warmup`).
+There's also `debug:dotenv`, which comes from Symfony's `ConsoleBundle`.
 
 ## Tests
 
