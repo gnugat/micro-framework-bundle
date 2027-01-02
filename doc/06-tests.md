@@ -138,6 +138,16 @@ Here they're always in `getErrorOutput()`, for example to check what's displayed
     }
 ```
 
+> **Note**: `getApplication()` uses the same application as `bin/console`.
+> If the project has its own, give it to `StderrApplicationTester`, after calling `setAutoExit(false)`:
+>
+> ```php
+> $application = new MyApplication(SingletonTestKernel::get());
+> $application->setAutoExit(false);
+>
+> $tester = new StderrApplicationTester($application);
+> ```
+
 ## Services
 
 In the `test` environment, private services can be fetched from the container too:
