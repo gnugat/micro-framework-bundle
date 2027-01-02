@@ -1,10 +1,11 @@
 # Installation
 
-`MicroFrameworkBundle` can be installed in new and existing applications,
-here's how to create a new Symfony 8 project with the [Symfony CLI](https://symfony.com/download):
+Create a new application with the [Symfony CLI](https://symfony.com/download)
+(skip this step for an existing one):
 
 ```console
 symfony new my_project_directory --version="8.2.*"
+
 cd my_project_directory
 ```
 
@@ -23,10 +24,12 @@ git commit -m "Created project"
 
 </details>
 
-Then replace `FrameworkBundle` by `MicroFrameworkBundle`:
+For both existing and new apps, the next steps are the same,
+first replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
+
 composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
@@ -35,12 +38,14 @@ With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.h
 But it also deletes the files that came with `FrameworkBundle`, even if they've been changed!
 And it removes `cache:clear` from the scripts that `composer install` executes.
 
-Get back what's still needed, and delete `config/packages/routing.yaml`
+Get back what's still needed and delete `config/packages/routing.yaml`,
 so that the `DEFAULT_URI` environment variable isn't read on each request:
 
 ```console
 git checkout .gitignore config/preload.php config/services.yaml public/index.php src/Kernel.php
+
 composer config scripts.auto-scripts.cache:clear symfony-cmd
+
 rm config/packages/routing.yaml
 ```
 

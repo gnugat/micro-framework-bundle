@@ -1,28 +1,30 @@
 # Symfony Micro Framework Bundle
 
-A replacement of the official FrameworkBundle,
-to allow Symfony to be used as a micro framework:
-follow the "add what you need" philosophy!
+Follow the "add what you need" philosophy!
+
+Replace the official FrameworkBundle with this,
+to allow Symfony to be used as a micro framework.
 
 ## Installation
 
-Replace `FrameworkBundle` by `MicroFrameworkBundle`,
-using [Composer](https://getcomposer.org/download):
+Use [Composer](https://getcomposer.org/download):
 
 ```console
+# Created with symfony/skeleton? Then remove FrameworkBundle first
 composer remove --no-scripts symfony/framework-bundle
+
 composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
-Then follow the [Installation](doc/01-installation.md) page,
-to get back the files that Symfony Flex deletes,
-and to update the kernel and the console.
+More instructions in the [Installation](doc/01-installation.md) page,
+especially for existing projects
+(when removing FrameworkBundle, Flex removes other stuff that needs to be re-added).
 
 ## Features
 
 * micro framework spirit, including:
     * "add what you need" philosophy
-    * few dependencies
+    * minimum dependencies
     * small API
     * small footprint for better performance (see [Benchmark](doc/03-benchmark.md))
 * all mod cons, including:
