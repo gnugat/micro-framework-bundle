@@ -18,6 +18,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\DependencyInjection\Exception\LogicException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\EventListener\ControllerAttributesListener;
+use tests\Gnugat\MicroFrameworkBundle\App\Extra\FakeAccessTokenHandler;
 use tests\Gnugat\MicroFrameworkBundle\App\SecurityBundleAppKernel;
 
 class SecurityBundleTest extends TemporaryAppTestCase
@@ -63,6 +64,21 @@ class SecurityBundleTest extends TemporaryAppTestCase
         $this->write('config/services.yaml', self::SERVICES);
 
         self::assertSame($statusCode, $this->getStatusCode($uri, $user));
+    }
+
+    #[Test]
+    #[TestWith([null, 401])]
+    #[TestWith(['invalid', 401])]
+    #[TestWith(['valid', 200])]
+    public function it_supports_access_tokens(?string $token, int $statusCode): void
+    {
+        $handler = FakeAccessTokenHandler::class;
+        $this->write('config/services.yaml', str_replace('http_basic: ~', "access_token: { token_handler: {$handler} }", self::SERVICES)."    {$handler}: ~\n");
+        $server = null === $token ? [] : ['HTTP_AUTHORIZATION' => "Bearer {$token}"];
+
+        $response = new SecurityBundleAppKernel($this->projectDir, false)->handle(Request::create('/private', server: $server));
+
+        self::assertSame($statusCode, $response->getStatusCode());
     }
 
     #[Test]
