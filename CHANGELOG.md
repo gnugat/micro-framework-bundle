@@ -4,6 +4,7 @@
 
 * added `SingletonTestKernel`, to keep the kernel in memory between tests and to run commands in them
 * added `StderrApplicationTester`, which captures the errors of commands separately
+* made the private services public in the `test` environment, so that tests can get them from the container
 
 ## 0.12.4: Symfony's component bundles
 

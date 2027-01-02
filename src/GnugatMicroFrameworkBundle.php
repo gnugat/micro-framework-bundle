@@ -16,6 +16,7 @@ namespace Gnugat\MicroFrameworkBundle;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\ErrorListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\IgnoredControllerAttributesCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicControllersCompilerPass;
+use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\PublicServicesInTestsCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\RouterMatchCommandCompilerPass;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\CompilerPass\SecurityListenersCompilerPass;
 use Gnugat\MicroFrameworkBundle\Service\LazyLogger;
@@ -79,6 +80,9 @@ class GnugatMicroFrameworkBundle extends Bundle
         $container->addCompilerPass(new IgnoredControllerAttributesCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -16);
         // Before MonologBundle's `LoggerChannelPass`
         $container->addCompilerPass(new ErrorListenersCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 16);
+        $publicServicesInTests = new PublicServicesInTestsCompilerPass();
+        $container->addCompilerPass($publicServicesInTests, PassConfig::TYPE_BEFORE_REMOVING, -32);
+        $container->addCompilerPass($publicServicesInTests, PassConfig::TYPE_AFTER_REMOVING);
         // Allows listeners to use the class of the event (e.g. `ResponseEvent`) as well as its name (e.g. `kernel.response`)
         $container->addCompilerPass(new AddEventAliasesPass(KernelEvents::ALIASES));
     }

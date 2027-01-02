@@ -140,18 +140,32 @@ Here they're always in `getErrorOutput()`, for example to check what's displayed
 
 ## Services
 
-With `KernelTestCase`, `getContainer()` also gives access to private services. Here they have to be made public,
-to get them with `SingletonTestKernel::get()->getContainer()->get(MyService::class)`.
+In the `test` environment, private services can be fetched from the container too:
 
-To only do it in tests, add this at the end of `config/services.yaml`:
+```php
+<?php
 
-```yaml
-when@test:
-    services:
-        _defaults:
-            autowire: true
-            autoconfigure: true
+declare(strict_types=1);
 
-        App\Service\MyService:
-            public: true
+namespace App\Tests\Service;
+
+use App\Service\Greeter;
+use Gnugat\MicroFrameworkBundle\Test\SingletonTestKernel;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+final class GreeterTest extends TestCase
+{
+    #[Test]
+    public function it_greets(): void
+    {
+        $container = SingletonTestKernel::get()->getContainer();
+        $greeter = $container->get(Greeter::class);
+
+        self::assertSame('Hello Igor', $greeter->greet('Igor'));
+    }
+}
 ```
+
+> **Note**: as with `KernelTestCase`, Symfony removes the services that no other service uses.
+> To test one of them, make it public.
