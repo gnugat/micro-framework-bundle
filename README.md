@@ -1,10 +1,8 @@
 # Symfony Micro Framework Bundle
 
 Replace the official FrameworkBundle with this,
-to allow Symfony to be used as a micro framework.
-
-> **Note**: in a "Hello World" application, we measured 1.4x the requests per second of FrameworkBundle,
-> and 1.3x in FrankenPHP's worker mode (see [Benchmark](doc/03-benchmark.md)).
+to allow Symfony to be used as a micro framework
+([1.3x faster](doc/03-benchmark.md)).
 
 ## Installation
 
