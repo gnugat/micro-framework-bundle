@@ -120,18 +120,9 @@ The following `framework` options are replaced by parameters, in `config/service
 
 ## Error pages
 
-When an exception is thrown, a page is displayed with its status code:
+Error pages work the same way as with `FrameworkBundle`.
 
-* the one of the exception for the ones from HttpKernel (e.g. 404 for `NotFoundHttpException`)
-* the one of the `#[WithHttpStatus]` attribute, if the exception has it
-* 500 otherwise
-
-The page only has details about the exception when debugging.
-
-The exceptions are also logged, as well as the errors from commands: with the `logger` service
-(e.g. the one from `symfony/monolog-bundle`), or in the error log of PHP if there isn't any.
-
-To have your own page (or JSON), create a controller. The exception is in the attributes of the request:
+To have your own (or JSON), create a controller. The exception is in the attributes of the request:
 
 ```php
 <?php
@@ -168,10 +159,8 @@ services:
         public: true
 ```
 
-An event listener can also set the response of the exception, the error controller isn't called then.
-
-> **Note**: If your listeners set a response but let the event propagate to the next ones, then the error controller
-> replaces it. Set `http_kernel.error_controller` to `~` to not have error pages, nor exceptions logged by the bundle.
+> **Note**: with `http_kernel.error_controller: ~`, there are no error pages, and the bundle doesn't log the exceptions.
+> It's for applications that have their own listeners for that.
 
 ## Trusted proxies and hosts
 
