@@ -24,8 +24,9 @@ class TemporaryAppKernel extends AppKernel
         private readonly string $projectDir,
         bool $debug,
         private readonly ?string $buildDir = null,
+        string $environment = 'temporary',
     ) {
-        parent::__construct('temporary', $debug);
+        parent::__construct($environment, $debug);
     }
 
     #[\Override]
