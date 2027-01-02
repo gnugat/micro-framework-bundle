@@ -77,6 +77,22 @@
 * added autowiring for `ListenerIntrospectionInterface`
 * added Symfony 8.2 to the benchmark, and styled the tables of the website
 
+## 0.11.3: UTF-8 routes, error pages and services in commands
+
+These come from 0.12, for the applications that use Symfony 8.1:
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+* added support for services as method arguments of commands
+* fixed `#[IsGranted]` and `#[IsCsrfTokenValid]` from SecurityBundle, which were ignored when PHP had already loaded the class
+  of FrameworkBundle's listener of controller attributes: these controllers could then be accessed by everyone
+
 ## 0.11.2: benchmark evolution
 
 * added the evolution of the benchmark, from Symfony 4.4 to 8.1
@@ -100,6 +116,19 @@
   and for the PSR and Contracts versions of `EventDispatcherInterface`
 * added autoconfiguration for `ServiceSubscriberInterface`
 
+## 0.10.1: UTF-8 routes and error pages
+
+These come from 0.12, for the applications that use Symfony 8.0:
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+* added error pages for exceptions (instead of a 500 with an empty page), which are also logged.
+  Set the `http_kernel.error_controller` parameter to use your own controller, or to `~` to get the previous behaviour
+* added logs for the errors from commands
+
 ## 0.10.0: Symfony 8 support
 
 * Upgraded support to Symfony 8
@@ -109,6 +138,14 @@
 - Removed support for Symfony 7
 - Removed `KernelApplication::add()`, as it's been removed from Symfony 8 (use `addCommand()` instead)
 - Removed support for XML routes, as they've been removed from Symfony 8 (use YAML, PHP or attributes instead)
+
+## 0.9.13: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
 
 ## 0.9.12: error pages
 
@@ -193,6 +230,14 @@ These come from 0.12, for the applications that use Symfony 7:
 - Removed ExitCode (use Symfony\Component\Console\Command constants instead)
 - Removed support for `ContainerAwareCommand`, as it's been removed from Symfony 7
 
+## 0.8.5: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+
 ## 0.8.4: error pages
 
 These come from 0.12, for the applications that use Symfony 6:
@@ -240,6 +285,14 @@ These come from 0.12, for the applications that use Symfony 6:
 * Upgraded tests to PHPUnit 9
 * Added PHP CS Fixer for development purposes
 
+## 0.7.2: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+
 ## 0.7.1: error pages
 
 These come from the next versions, for the applications that use Symfony 5 (it now requires Symfony 5.4):
@@ -276,6 +329,14 @@ These come from the next versions, for the applications that use Symfony 5 (it n
 > * dropped support for Symfony 4
 > * dropped support for `league/tactician-bundle`
 > * dropped support for PHP 7.1 (accordingly with Symfony 5)
+
+## 0.6.2: UTF-8 routes and PHP warnings
+
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
 
 ## 0.6.1: error pages
 
