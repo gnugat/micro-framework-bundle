@@ -20,7 +20,7 @@ First, replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts "gnugat/micro-framework-bundle:^0.6.1"
+composer require --no-scripts "gnugat/micro-framework-bundle:^4.4"
 ```
 
 Then install the version 5.4 of the Dotenv and Runtime components. They can be used with Symfony 4.4, from PHP 7.2:

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 4.4.0: first stable version
+
+* made 0.6.2 the first stable version for Symfony 4.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
 ## 0.6.2: UTF-8 routes and PHP warnings
 
 * fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).

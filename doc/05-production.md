@@ -44,7 +44,7 @@ frankenphp php-server --root public
 ```
 
 Its worker mode, where the application stays in memory between requests, needs Symfony 5.4:
-it's described in the documentation of the version 0.7 of `MicroFrameworkBundle`.
+it's described in the documentation of the version 5.4 of `MicroFrameworkBundle`.
 
 ## Services that keep data
 
