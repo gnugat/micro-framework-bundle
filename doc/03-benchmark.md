@@ -33,11 +33,11 @@ with the code of the [Performance](02-performance.md#database) page:
 We recommend enabling both [preloading and JIT](02-performance.md#php-settings)
 (in parentheses, the difference with the previous row):
 
-| Settings         | Skeleton (classic) | Bundle (classic) | Skeleton (worker) | Bundle (worker) |
-|------------------|-------------------:|-----------------:|------------------:|----------------:|
-| Default          |              4 900 |            6 648 |            15 876 |          20 365 |
-| Preloading       |     _(1.3x)_ 6 393 |   _(1.3x)_ 8 356 |   _(1.0x)_ 15 640 | _(1.0x)_ 19 947 |
-| Preloading + JIT |     _(1.0x)_ 6 286 |   _(1.0x)_ 8 329 |   _(1.2x)_ 19 115 | _(1.1x)_ 22 422 |
+| Settings         | Skeleton (classic) | µBundle (classic) | Skeleton (worker) | µBundle (worker) |
+|------------------|-------------------:|------------------:|------------------:|-----------------:|
+| Default          |              4 900 |             6 648 |            15 876 |           20 365 |
+| Preloading       |     _(1.3x)_ 6 393 |    _(1.3x)_ 8 356 |   _(1.0x)_ 15 640 |  _(1.0x)_ 19 947 |
+| Preloading + JIT |     _(1.0x)_ 6 286 |    _(1.0x)_ 8 329 |   _(1.2x)_ 19 115 |  _(1.1x)_ 22 422 |
 
 With MicroFrameworkBundle, the application then answers:
 
