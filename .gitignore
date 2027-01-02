@@ -1,6 +1,10 @@
 # Third party
 /composer.lock
 /vendor
+/compatibility/composer.lock
+/compatibility/vendor
+/compatibility/.phpunit.result.cache
+/phpstan.neon
 /phpunit.xml
 /.phpunit.result.cache
 /.php-cs-fixer.cache

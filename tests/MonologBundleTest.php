@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -18,7 +20,7 @@ use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Service\MonologTester;
 
 class MonologBundleTest extends TestCase
 {
-    private const LOG = 'Monolog is working';
+    private const string LOG = 'Monolog is working';
 
     private AppKernel $kernel;
 

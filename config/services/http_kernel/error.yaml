@@ -12,6 +12,10 @@ services:
             - '@error_renderer'
 
     error_renderer:
+        alias: error_renderer.html
+
+    # Decorated by TwigBundle
+    error_renderer.html:
         class: 'Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer'
         arguments:
             - '%kernel.debug%'

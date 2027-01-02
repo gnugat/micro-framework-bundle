@@ -1,73 +1,71 @@
 # Installation
 
-`MicroFrameworkBundle` can be installed in new and existing applications.
-
-Here's how to create a new Symfony 8 project:
+`MicroFrameworkBundle` can be installed in new and existing applications,
+here's how to create a new Symfony 8 project with the [Symfony CLI](https://symfony.com/download):
 
 ```console
-composer create-project symfony/skeleton:"^8.2" my_project_directory
+symfony new my_project_directory --version="8.2.*"
 cd my_project_directory
 ```
 
-> **Note**: For an existing application, commit everything first. When removing
-> `FrameworkBundle`, Symfony Flex also deletes the files that came with it
-> (e.g. `src/Kernel.php`, `public/index.php` and `config/services.yaml`),
-> even if they've been changed: get yours back with git.
+<details markdown="1">
+<summary>Without the Symfony CLI</summary>
 
-## Dependencies
+Use Composer, then commit the files (`symfony new` already does it):
 
-First, replace `FrameworkBundle` by `MicroFrameworkBundle`:
+```console
+composer create-project symfony/skeleton:"8.2.*" my_project_directory
+cd my_project_directory
+git init
+git add .
+git commit -m "Created project"
+```
+
+</details>
+
+Then replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
 composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
-Symfony Flex updates `config/bundles.php`. If it's not installed, then replace:
+With these commands, [Symfony Flex](https://symfony.com/doc/current/setup/flex.html) updates `config/bundles.php`.
 
-* `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
-* with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
+But it also deletes the files that came with `FrameworkBundle`, even if they've been changed!
+And it removes `cache:clear` from the scripts that `composer install` executes.
 
-## Configuration
+Get back what's still needed, and delete `config/packages/routing.yaml`
+so that the `DEFAULT_URI` environment variable isn't read on each request:
 
-The `framework` configuration key isn't available anymore, so remove it from:
-
-* the files in `config/packages/` (in a new project, delete `config/packages/routing.yaml`)
-* `config/services.yaml`
-
-Then set up autowiring and autoconfiguration in `config/services.yaml`:
-
-```yaml
-services:
-    _defaults:
-        autowire: true
-        autoconfigure: true
-
-    App\:
-        resource: '../src/'
+```console
+git checkout .gitignore config/preload.php config/services.yaml public/index.php src/Kernel.php
+composer config scripts.auto-scripts.cache:clear symfony-cmd
+rm config/packages/routing.yaml
 ```
 
-The routes are loaded from the `#[Route]` attribute of the controllers, which are automatically public
-(`config/routes.yaml` and `config/routes/` can be deleted).
+<details markdown="1">
+<summary>For existing applications</summary>
 
-To load other routes (e.g. the ones of a third party bundle), create files in the
-`config/routings/` directory. Once it has any, only these files are used, so the routes
-of the controllers need to be added there too, for example in `config/routings/attributes.yaml`:
+* The `framework` configuration key isn't available anymore: remove it from `config/services.yaml`
+  and from the files in `config/packages/` ([here's what can be configured](05-incompatibility.md#framework-configuration))
+* If `config/packages/routing.yaml` has other options, only remove `default_uri` from it
+* Older applications might not have the Runtime component: [add it](#without-the-runtime-component)
+* They might not have Symfony Flex either, here's [what to do without it](#without-symfony-flex)
 
-```yaml
-controllers:
-    resource: routing.controllers
-```
+</details>
 
-> **Note**: Another directory can be used by setting the `router.resource` parameter.
+> **Note**: Oh noes, two new config files have appeared: `config/reference.php` and `config/schema.json`!
+>
+> Don't panic, they're created by Symfony in debug mode, and are used by editors to autocomplete the configuration.
 
-## Kernel
-
-`MicroKernelTrait` is provided by `FrameworkBundle`. `src/Kernel.php` doesn't need it, as Symfony's `Kernel`
-loads `config/bundles.php`, `config/packages/` and `config/services.yaml`:
+Next, edit `src/Kernel.php` by removing `MicroKernelTrait` and `getAllowedEnvs()`,
+which only work with `FrameworkBundle`:
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 namespace App;
 
@@ -82,11 +80,83 @@ class Kernel extends BaseKernel
 }
 ```
 
-> **Note**: `getProjectDir()` is optional: without it, Symfony looks for `composer.json` on each request.
+> **Note**: `getProjectDir()` is optional, it's an optimisation:
+> without it, Symfony looks for `composer.json` on each request.
 
-## Front controller
+Finally, edit `bin/console` by replacing:
 
-Create `public/index.php` if it was deleted:
+* `use Symfony\Bundle\FrameworkBundle\Console\Application;`
+* with `use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;`
+
+Out of the commands that `FrameworkBundle` provides, only these ones are available:
+
+* `cache:clear`
+* `cache:warmup`
+* `debug:dotenv`
+
+## Try it
+
+Create a first controller, `src/Controller/HelloController.php`:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final readonly class HelloController
+{
+    #[Route('/hello', name: 'hello', methods: ['GET'])]
+    public function hello(Request $request): Response
+    {
+        return new Response("Hello {$request->query->get('name', 'World')}");
+    }
+}
+```
+
+Then:
+
+1. clear and warm up the cache: `bin/console cache:clear`
+   (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
+2. list the commands: `bin/console`
+3. [install FrankenPHP](https://frankenphp.dev/docs/#getting-started) and start it with
+   `frankenphp php-server --listen :8000 --root public`, then open `http://localhost:8000/hello`
+4. run your [tests](06-tests.md)
+
+If any step fails, then check:
+
+* if there's any `framework` configuration left
+* if one of your bundles needs `FrameworkBundle` (see [Compatibility](04-compatibility.md))
+
+## Classic and worker modes
+
+The command above starts FrankenPHP in classic mode: Symfony starts for each request, as with PHP-FPM.
+
+In worker mode, Symfony stays in memory between requests, which is [faster](02-performance.md#worker-mode).
+With `--watch`, it starts again when a file changes:
+
+```console
+frankenphp php-server --listen :8000 --root public --worker public/index.php --watch
+```
+
+## Without the Runtime component
+
+Symfony's skeleton comes with the Runtime component, which loads the `.env` files and handles the requests
+(it's also needed for the worker mode of FrankenPHP).
+To add it to an older application:
+
+```console
+composer require symfony/dotenv symfony/runtime
+```
+
+Then create `.env` if there isn't one, with `APP_ENV=dev`.
+
+Next, replace `public/index.php` with:
 
 ```php
 <?php
@@ -100,92 +170,7 @@ return static function (array $context) {
 };
 ```
 
-## Console
-
-In the `bin/console` file, replace:
-
-* `use Symfony\Bundle\FrameworkBundle\Console\Application;`
-* with `use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;`
-
-The commands that `FrameworkBundle` provides aren't available, apart from
-`cache:clear` and `cache:warmup`.
-
-## Environment variables
-
-The values that depend on the machine or on the environment (e.g. passwords) can be read from
-environment variables, and from the `.env` files with
-[Dotenv](https://symfony.com/doc/current/configuration.html#configuring-environment-variables-in-env-files).
-
-Projects created with `symfony/skeleton` already have it: the Runtime component loads the `.env` files.
-For example, with this variable in `.env`:
-
-```
-DATABASE_HOST=127.0.0.1
-```
-
-It can be used in `config/services.yaml`:
-
-```yaml
-parameters:
-    database_host: '%env(DATABASE_HOST)%'
-```
-
-Or directly in a service, with `#[Autowire]`:
-
-```php
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
-
-class MyService
-{
-    public function __construct(
-        #[Autowire(env: 'DATABASE_HOST')]
-        private string $databaseHost,
-    ) {
-    }
-}
-```
-
-Its value is read when the service is created, so the cache doesn't need to be cleared when it changes.
-[Processors](https://symfony.com/doc/current/configuration/env_var_processors.html)
-(e.g. `%env(int:DATABASE_PORT)%`) can be used, and so can your own ones:
-classes implementing `EnvVarProcessorInterface` are automatically registered.
-
-In production, set `APP_ENV=prod` and the other values as real environment variables: they have
-priority over the `.env` files. When deploying, compile these files so they aren't parsed on each request:
-
-```console
-composer dump-env prod
-```
-
-### Without Symfony Flex and Runtime
-
-First, install Dotenv:
-
-```console
-composer require symfony/dotenv
-```
-
-Then load the `.env` file in the front controller, before creating the kernel:
-
-```php
-<?php
-
-use App\Kernel;
-use Symfony\Component\Dotenv\Dotenv;
-use Symfony\Component\HttpFoundation\Request;
-
-require_once __DIR__.'/../vendor/autoload.php';
-
-(new Dotenv())->bootEnv(__DIR__.'/../.env');
-
-$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
-$request = Request::createFromGlobals();
-$response = $kernel->handle($request);
-$response->send();
-$kernel->terminate($request, $response);
-```
-
-And in `bin/console`, after applying the `--env` and `--no-debug` options:
+And `bin/console` with:
 
 ```php
 #!/usr/bin/env php
@@ -193,111 +178,30 @@ And in `bin/console`, after applying the `--env` and `--no-debug` options:
 
 use App\Kernel;
 use Gnugat\MicroFrameworkBundle\Service\KernelApplication as Application;
-use Symfony\Component\Console\Input\ArgvInput;
-use Symfony\Component\Dotenv\Dotenv;
 
-require_once __DIR__.'/../vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
 
-$input = new ArgvInput();
-if (null !== $env = $input->getParameterOption(['--env', '-e'], null, true)) {
-    $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = $env;
-}
-if ($input->hasParameterOption('--no-debug', true)) {
-    $_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = '0';
-}
-(new Dotenv())->bootEnv(__DIR__.'/../.env');
+return static function (array $context) {
+    $kernel = new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
 
-$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
-$application = new Application($kernel);
-$application->run($input);
+    return new Application($kernel);
+};
 ```
 
-### Commands
+## Without Symfony Flex
 
-The commands from Dotenv aren't registered by `MicroFrameworkBundle`,
-they can be added in `config/services.yaml`:
+In `config/bundles.php`, replace:
+
+* `Symfony\Bundle\FrameworkBundle\FrameworkBundle`
+* with `Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle`
+
+Delete `config/routes/framework.yaml` if there's one, as it needs `FrameworkBundle`.
+
+To compile the `.env` files, add this command in `config/services.yaml`, then run `bin/console dotenv:dump prod`:
 
 ```yaml
 services:
-    # `bin/console debug:dotenv`: lists the `.env` files, and their variables
-    Symfony\Component\Dotenv\Command\DebugCommand:
-        arguments: ['%kernel.environment%', '%kernel.project_dir%']
-        autoconfigure: true
-
-    # `bin/console dotenv:dump prod`: same as `composer dump-env prod`, without Symfony Flex
     Symfony\Component\Dotenv\Command\DotenvDumpCommand:
         arguments: ['%kernel.project_dir%']
         autoconfigure: true
 ```
-
-### URLs in commands
-
-The URLs generated in commands start with `http://localhost`,
-unless the `DEFAULT_URI` variable is set:
-
-```
-DEFAULT_URI=https://example.com
-```
-
-> **Note**: `symfony/skeleton` already has this variable in `.env`. To use something else,
-> set the `router.request_context.base_url` parameter.
-
-## First controller
-
-Here's a controller to try it all, `src/Controller/HelloController.php`:
-
-```php
-<?php
-
-namespace App\Controller;
-
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
-
-class HelloController
-{
-    #[Route('/hello', name: 'hello', methods: ['GET'])]
-    public function hello(Request $request): Response
-    {
-        return new Response("Hello {$request->query->get('name', 'World')}");
-    }
-}
-```
-
-## Event listeners
-
-Event listeners can be registered with `#[AsEventListener]`:
-
-```php
-<?php
-
-namespace App\EventListener;
-
-use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpKernel\Event\ResponseEvent;
-
-class MyListener
-{
-    #[AsEventListener]
-    public function onKernelResponse(ResponseEvent $event): void
-    {
-        $event->getResponse()->headers->set('X-My-Header', 'my value');
-    }
-}
-```
-
-## Debugging
-
-Make sure to try and debug your application after that:
-
-1. clear then warm up the cache: `bin/console cache:clear`, then `bin/console cache:warmup`
-   (or remove it with `rm -rf var/cache`, if the console doesn't work yet)
-2. try to run the console: `bin/console`
-3. try to browse pages: `php -S localhost:8000 -t public`, then open `http://localhost:8000/hello`
-4. run your tests
-
-If any step fails, then:
-
-* check if there's any configuration to remove
-* check if it's a [bundle issue](02-compatibility.md) and if so if we can remove it

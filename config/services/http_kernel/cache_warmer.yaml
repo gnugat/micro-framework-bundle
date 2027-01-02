@@ -2,16 +2,9 @@ services:
     cache_warmer:
         class: 'Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerAggregate'
         arguments:
-            - []
+            - !tagged_iterator kernel.cache_warmer
         calls:
             - [ enableOptionalWarmers, [] ]
-
-    router_cache_warmer:
-        class: 'Gnugat\MicroFrameworkBundle\Service\RouterCacheWarmer'
-        arguments:
-            - '@router'
-        tags:
-            - {name: kernel.cache_warmer }
 
     cache_warmup_command:
         class: 'Gnugat\MicroFrameworkBundle\Command\CacheWarmupCommand'
@@ -20,5 +13,6 @@ services:
             - '@cache_warmer'
             - '%kernel.cache_dir%'
             - '%kernel.build_dir%'
+            - '%kernel.container_class%'
         tags:
             - { name: console.command, command: 'cache:warmup' }

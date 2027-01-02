@@ -11,11 +11,7 @@
 # couscous preview
 # ```
 #
-# Publish:
-#
-# ```console
-# couscous deploy
-# ```
+# The website is published by `.github/workflows/docs.yml`, for each push on `main` that changes the documentation.
 template:
     url: https://github.com/CouscousPHP/Template-Light.git
 
@@ -24,13 +20,16 @@ scripts:
         # The template comes with its own license, which replaces ours
         - mv .couscous/generated/LICENSE .couscous/generated/LICENSE-Template-Light
         - cp LICENSE .couscous/generated/LICENSE
-        # The template doesn't have any style for tables
+        # Catppuccin Macchiato, like the author's blog
         - cat doc/website.css >> .couscous/generated/css/main.css
+        # The template's highlight.js displays PHP attributes as comments
+        - find .couscous/generated -name '*.html' -exec perl -pi -e 's#//yastatic.net/highlightjs/8.2/#https://gnugat.github.io/js/#' {} +
+        # The author in the header: profile picture before the title, and name after it instead of the subtitle
+        - find .couscous/generated -name '*.html' -exec perl -0pi -e 's#(<a class="navbar-brand" href="([^"]*)">.*?)\s*<small.*?</small>\s*</a>#<a class="avatar" href="https://gnugat.github.io/about"><img src="$2doc/website-profile.jpg" alt="About the author" width="58" height="58"></a>$1</a><span class="author hidden-xs">by <a href="https://gnugat.github.io/">Loïc Faugeron</a></span>#s' {} +
 
 baseUrl: https://gnugat.github.io/micro-framework-bundle
 
 title: Symfony Micro Framework Bundle
-subTitle: Faster, lighter, better Symfony
 
 menu:
     items:
@@ -42,25 +41,25 @@ menu:
             text: Installation
             relativeUrl: doc/01-installation.html
 
-        compatibility:
-            text: Compatibility
-            relativeUrl: doc/02-compatibility.html
-
-        http:
-            text: HTTP
-            relativeUrl: doc/03-http.html
-
-        production:
-            text: Production
-            relativeUrl: doc/04-production.html
+        performance:
+            text: Performance
+            relativeUrl: doc/02-performance.html
 
         benchmark:
             text: Benchmark
-            relativeUrl: doc/12-benchmark-2026.html
+            relativeUrl: doc/03-benchmark.html
+
+        compatibility:
+            text: Compatibility
+            relativeUrl: doc/04-compatibility.html
 
         incompatibility:
             text: Incompatibility
-            relativeUrl: doc/20-incompatibility.html
+            relativeUrl: doc/05-incompatibility.html
+
+        tests:
+            text: Tests
+            relativeUrl: doc/06-tests.html
 
         github:
             text: GitHub

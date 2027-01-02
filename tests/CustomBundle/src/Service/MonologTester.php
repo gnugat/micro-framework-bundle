@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -17,8 +19,8 @@ use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\Service\Monolog\MonologHa
 class MonologTester
 {
     public function __construct(
-        private Logger $logger,
-        private MonologHandlerTester $monologHandlerTester,
+        private readonly Logger $logger,
+        private readonly MonologHandlerTester $monologHandlerTester,
     ) {
     }
 

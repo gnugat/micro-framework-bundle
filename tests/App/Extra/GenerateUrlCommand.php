@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -23,7 +25,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 class GenerateUrlCommand
 {
     public function __construct(
-        private UrlGeneratorInterface $urlGenerator,
+        private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
 

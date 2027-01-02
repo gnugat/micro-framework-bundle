@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -16,9 +18,7 @@ class SayHello
     public function __construct(
         public mixed $name,
     ) {
-        if (null === $name) {
-            $name = 'world';
-        }
+        $name ??= 'world';
         $this->name = $name;
     }
 }

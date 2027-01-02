@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -16,7 +18,7 @@ use Symfony\Component\DependencyInjection\Exception\LogicException;
 
 class ControllerAttributeTest extends TemporaryAppTestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         services:
             tests\Gnugat\MicroFrameworkBundle\App\Extra\SignedController:
                 autoconfigure: true
@@ -32,6 +34,22 @@ class ControllerAttributeTest extends TemporaryAppTestCase
         $this->expectExceptionMessage('The "#[Symfony\Component\HttpKernel\Attribute\IsSignatureValid]" attribute on "tests\Gnugat\MicroFrameworkBundle\App\Extra\SignedController::download()" would be ignored');
 
         $this->get('/signed');
+    }
+
+    #[Test]
+    public function it_fails_when_is_granted_would_be_ignored(): void
+    {
+        $this->write('config/services.yaml', <<<'YAML'
+            services:
+                tests\Gnugat\MicroFrameworkBundle\App\Extra\SecuredController:
+                    autoconfigure: true
+
+            YAML);
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('The "#[Symfony\Component\Security\Http\Attribute\IsGranted]" attribute on "tests\Gnugat\MicroFrameworkBundle\App\Extra\SecuredController::admin()" would be ignored');
+
+        $this->get('/private/admin');
     }
 
     #[Test]

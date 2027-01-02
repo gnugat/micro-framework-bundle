@@ -1,5 +1,44 @@
 # CHANGELOG
 
+## 0.12.4: Symfony's component bundles
+
+* **BREAKING**: loaded the routes from the same files as Symfony, `config/routes.yaml` and `config/routes/`,
+  instead of `config/routings/`:
+    * move the files from `config/routings/` to `config/routes/`
+      (or set `resource: '%kernel.project_dir%/config/routings/'` and `type: directory` in the `router` configuration)
+    * if there's no `config/routes.yaml`, the routes of the controllers are loaded too
+    * delete `config/routes/framework.yaml` if there's one, as it needs `FrameworkBundle`
+* **BREAKING**: built `KernelApplication` on the `Application` from the Console component:
+    * commands from `Bundle::registerCommands()` (deprecated in Symfony 8.1) aren't loaded anymore, use `#[AsCommand]`
+    * when a command can't be created, the console stops with its error, instead of displaying it as a warning
+* built on the bundles from Symfony's components: `ServicesBundle`, `ConsoleBundle` and `RouterBundle`
+* fixed the compile error when using the other ones (e.g. `CacheBundle`, `HttpClientBundle`, `LockBundle`)
+* added the `router` configuration key (e.g. `default_uri`, `strict_requirements`, `utf8`).
+  The `router.resource` and `router.resource_type` parameters can still be used
+* fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).
+  They don't match invalid UTF-8 anymore, and `\d+` matches the digits of all alphabets (e.g. `٣`):
+  add the `utf8` option to a route, with `false`, to get the previous behaviour
+* fixed the exception when generating a URL with a parameter that doesn't match the requirements of the route:
+  it's now only thrown when debugging
+* fixed `#[AsRoutingConditionService]`: the services with this attribute can be used in the conditions of routes
+* changed the names of the routes without one, they're now the same as with FrameworkBundle
+  (e.g. `app_article_show` instead of `app_controller_articlecontroller_show`)
+* added support for services as method arguments of commands
+* fixed the compile error with SecurityBundle: stateless firewalls and `#[IsGranted]` can now be used
+* fixed the compile error with TwigBundle: templates can now be used, including for the error pages
+* the container can't be compiled anymore when `#[IsGranted]` or `#[IsCsrfTokenValid]` would be ignored
+* added the `debug:dotenv` command, and autoconfiguration for `LoggerAwareInterface`
+* fixed the PHP warnings which displayed an error page in the `prod` environment, with the Runtime component:
+  they're now only logged, as with FrameworkBundle. In debug mode, they still display an error page
+* `cache:clear` now also warms up the cache, as with FrameworkBundle. Use `--no-warmup` to get the previous behaviour
+* added the classes from the cache warmers (e.g. the ones of the router) to the preloaded ones
+* cache clearers and warmers now follow the priority of their tag
+* `ClockInterface` can only be autowired when `symfony/clock` isn't a development dependency
+* rewrote the documentation: new Performance and Tests pages, and a test for each bundle in the Compatibility page
+* measured the benchmark with FrankenPHP, in classic and worker modes
+* a "Hello World" answers about 5% fewer requests per second than with 0.12.3, mostly because
+  the bundle now configures the error handler from the Runtime component (it can be disabled, see the Performance page)
+
 ## 0.12.3: error pages
 
 * added error pages for exceptions (instead of a 500 with an empty page), which are also logged.

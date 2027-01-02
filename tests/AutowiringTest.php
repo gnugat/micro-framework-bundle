@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -23,12 +25,16 @@ use tests\Gnugat\MicroFrameworkBundle\App\TemporaryAppKernel;
 
 class AutowiringTest extends TestCase
 {
-    private const SERVICES = <<<'YAML'
+    private const string SERVICES = <<<'YAML'
         services:
             _defaults:
                 autowire: true
                 autoconfigure: true
                 public: true
+
+            # Only autowired by Symfony when it isn't a development dependency, as it is in this bundle
+            Psr\Clock\ClockInterface: '@clock'
+            Symfony\Component\Clock\ClockInterface: '@clock'
 
             tests\Gnugat\MicroFrameworkBundle\App\Extra\ExtraController:
                 public: false

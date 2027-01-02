@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -16,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use tests\Gnugat\MicroFrameworkBundle\App\AppKernel;
 use tests\Gnugat\MicroFrameworkBundle\App\Game\Public\FizzBuzz;
-use tests\Gnugat\MicroFrameworkBundle\App\NoRoutingsAppKernel;
+use tests\Gnugat\MicroFrameworkBundle\App\NoRoutesAppKernel;
 
 class ApplicationTest extends TestCase
 {
@@ -54,9 +56,9 @@ class ApplicationTest extends TestCase
     }
 
     #[Test]
-    public function it_can_load_app_controllers_without_routing_configuration(): void
+    public function it_can_load_app_controllers_without_routes_files(): void
     {
-        $kernel = new NoRoutingsAppKernel('no_routings', false);
+        $kernel = new NoRoutesAppKernel('no_routes', false);
 
         $response = $kernel->handle(Request::create('/fizz-buzz?index=15'));
 

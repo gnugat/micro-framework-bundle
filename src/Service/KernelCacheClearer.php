@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -21,7 +23,7 @@ use Symfony\Component\HttpKernel\CacheClearer\CacheClearerInterface;
 class KernelCacheClearer implements CacheClearerInterface
 {
     public function __construct(
-        private ?string $buildDir = null,
+        private readonly ?string $buildDir = null,
     ) {
     }
 

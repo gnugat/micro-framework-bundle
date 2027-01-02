@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -17,7 +19,7 @@ use Symfony\Contracts\Service\ServiceSubscriberInterface;
 class CounterSubscriber implements ServiceSubscriberInterface
 {
     public function __construct(
-        private ContainerInterface $services,
+        private readonly ContainerInterface $services,
     ) {
     }
 

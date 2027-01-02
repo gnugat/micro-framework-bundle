@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -16,6 +18,7 @@ use Psr\EventDispatcher\EventDispatcherInterface as PsrEventDispatcherInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\UrlHelper;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\EventDispatcher\ListenerIntrospectionInterface;
@@ -34,6 +37,7 @@ class Dependencies
         public ListenerIntrospectionInterface $listeners,
         public ParameterBagInterface $parameterBag,
         public UrlGeneratorInterface $urlGenerator,
+        public UrlHelper $urlHelper,
         public string $loadedEnvVar,
     ) {
     }

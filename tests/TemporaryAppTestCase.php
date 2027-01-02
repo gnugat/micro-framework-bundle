@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -48,7 +50,7 @@ abstract class TemporaryAppTestCase extends TestCase
 
     protected function get(string $uri, bool $debug = false): Response
     {
-        return (new MinimalAppKernel($this->projectDir, $debug))->handle(Request::create($uri));
+        return new MinimalAppKernel($this->projectDir, $debug)->handle(Request::create($uri));
     }
 
     protected function getLogs(): string

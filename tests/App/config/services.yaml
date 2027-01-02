@@ -11,11 +11,11 @@ services:
         exclude:
             - '../config/'
             - '../AppKernel.php'
-            - '../BrokenAppKernel.php'
+            - '../BundlesAppKernel.php'
             - '../Extra/'
             - '../Service/'
             - '../MinimalAppKernel.php'
-            - '../NoRoutingsAppKernel.php'
+            - '../NoRoutesAppKernel.php'
             - '../TemporaryAppKernel.php'
 
     tests\Gnugat\MicroFrameworkBundle\App\Game\Public\:

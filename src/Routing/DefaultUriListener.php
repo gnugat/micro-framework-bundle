@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -23,16 +25,22 @@ use Symfony\Component\Routing\RequestContext;
 class DefaultUriListener
 {
     public function __construct(
-        private RequestContext $requestContext,
-        private RequestStack $requestStack,
-        private string $defaultUri,
+        private readonly RequestContext $requestContext,
+        private readonly RequestStack $requestStack,
+        private readonly string $baseUrl,
+        private readonly string $defaultUri,
     ) {
     }
 
     public function onConsoleCommand(): void
     {
+        // The request context already uses the parameter
+        if ('' !== $this->baseUrl || '' === $this->defaultUri) {
+            return;
+        }
+
         // A command can also be run while handling a request
-        if ('' === $this->defaultUri || null !== $this->requestStack->getCurrentRequest()) {
+        if (null !== $this->requestStack->getCurrentRequest()) {
             return;
         }
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -11,25 +13,18 @@
 
 namespace Gnugat\MicroFrameworkBundle\DependencyInjection;
 
-use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\ConfigTrait;
-use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\ConsoleTrait;
-use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\DependencyInjectionTrait;
-use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\EventDispatcherTrait;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\HttpKernelTrait;
 use Gnugat\MicroFrameworkBundle\DependencyInjection\Extension\RoutingTrait;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Loader\LoaderResolver;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
+use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\DirectoryLoader;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
-class GnugatMicroFrameworkExtension extends Extension
+class GnugatMicroFrameworkExtension extends Extension implements PrependExtensionInterface
 {
-    use ConfigTrait;
-    use ConsoleTrait;
-    use DependencyInjectionTrait;
-    use EventDispatcherTrait;
     use HttpKernelTrait;
     use RoutingTrait;
 
@@ -43,11 +38,13 @@ class GnugatMicroFrameworkExtension extends Extension
         ]));
         $loader->load('services/');
 
-        $this->loadConfig($configs, $container);
-        $this->loadConsole($configs, $container);
-        $this->loadDependencyInjection($configs, $container);
-        $this->loadEventDispatcher($configs, $container);
         $this->loadHttpKernel($configs, $container);
         $this->loadRouting($configs, $container);
+    }
+
+    #[\Override]
+    public function prepend(ContainerBuilder $container): void
+    {
+        $this->prependRouting($container);
     }
 }

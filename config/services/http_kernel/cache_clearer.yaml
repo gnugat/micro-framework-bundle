@@ -2,20 +2,20 @@ services:
     cache_clearer:
         class: 'Symfony\Component\HttpKernel\CacheClearer\ChainCacheClearer'
         arguments:
-            - []
+            - !tagged_iterator kernel.cache_clearer
 
     kernel_cache_clearer:
         class: 'Gnugat\MicroFrameworkBundle\Service\KernelCacheClearer'
         arguments:
             - '%kernel.build_dir%'
-        tags:
-            - { name: kernel.cache_clearer }
 
     cache_clear_command:
         class: 'Gnugat\MicroFrameworkBundle\Command\CacheClearCommand'
         public: true
         arguments:
             - '@cache_clearer'
+            - '@kernel_cache_clearer'
             - '%kernel.cache_dir%'
+            - '@kernel'
         tags:
             - { name: console.command, command: 'cache:clear' }

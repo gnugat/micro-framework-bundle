@@ -1,56 +1,36 @@
 # Symfony Micro Framework Bundle
 
-A replacement of the official FrameworkBundle allowing Symfony to be used as a
-micro-framework which follows the "add what you need" philosophy.
+A replacement of the official FrameworkBundle,
+to allow Symfony to be used as a micro framework:
+follow the "add what you need" philosophy!
 
 ## Installation
 
-First install it using [Composer](https://getcomposer.org/download):
+Replace `FrameworkBundle` by `MicroFrameworkBundle`,
+using [Composer](https://getcomposer.org/download):
 
 ```console
-composer require gnugat/micro-framework-bundle:^0.12
+composer remove --no-scripts symfony/framework-bundle
+composer require --no-scripts gnugat/micro-framework-bundle
 ```
 
-Then enable it in your application, for example by adding it in `config/bundles.php`:
-
-```php
-<?php
-
-return [
-    \Gnugat\MicroFrameworkBundle\GnugatMicroFrameworkBundle::class => ['all' => true],
-];
-```
-
-Next, set up autowiring / autoconfigure in `config/services.yaml`:
-
-```yaml
-services:
-    _defaults:
-        autowire: true
-        autoconfigure: true
-
-    App\:
-        resource: '../src/'
-```
-
-That's it: the routes are loaded from the `#[Route]` attribute of your controllers.
-
-[More information](doc/01-installation.md)
+Then follow the [Installation](doc/01-installation.md) page,
+to get back the files that Symfony Flex deletes,
+and to update the kernel and the console.
 
 ## Features
 
-* compatible with most third party bundles, [more information](doc/02-compatibility.md)
 * micro framework spirit, including:
     * "add what you need" philosophy
     * few dependencies
     * small API
-    * small footprint for better performance
-    * [more information](doc/12-benchmark-2026.md)
-* supports autowiring/autoconfiguration (including `#[AsCommand]` and `#[AsEventListener]`)
-* supports Routing Attributes
-* error pages, redirects, trusted proxies and locales, [more information](doc/03-http.md)
-* runs on FrankenPHP, [more information](doc/04-production.md)
-* there are however some intentional incompatibilities, [more information](doc/20-incompatibility.md)
+    * small footprint for better performance (see [Benchmark](doc/03-benchmark.md))
+* all mod cons, including:
+    * autowiring/autoconfiguration (e.g. `#[AsCommand]` and `#[AsEventListener]`)
+    * routing attributes (e.g. `#[Route]`, `#[AsRouteLoader]` and `#[AsRoutingConditionService]`)
+    * FrankenPHP and its worker mode (see [Performance](doc/02-performance.md#worker-mode))
+* compatible with most third party bundles (see [Compatibility](doc/04-compatibility.md))
+* there are however some intentional incompatibilities (see [Incompatibility](doc/05-incompatibility.md))
 
 ## Want to know more?
 

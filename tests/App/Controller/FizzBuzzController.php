@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -22,7 +24,7 @@ use tests\Gnugat\MicroFrameworkBundle\App\Game\Public\FizzBuzz;
 class FizzBuzzController
 {
     public function __construct(
-        private FizzBuzz $fizzBuzz,
+        private readonly FizzBuzz $fizzBuzz,
     ) {
     }
 

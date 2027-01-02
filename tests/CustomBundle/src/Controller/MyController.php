@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -19,7 +21,7 @@ use tests\Gnugat\MicroFrameworkBundle\CustomBundle\src\CommandBus\SayHelloHandle
 class MyController
 {
     public function __construct(
-        private SayHelloHandler $sayHelloHandler,
+        private readonly SayHelloHandler $sayHelloHandler,
     ) {
     }
 

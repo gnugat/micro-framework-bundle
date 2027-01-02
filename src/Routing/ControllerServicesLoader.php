@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -27,8 +29,8 @@ class ControllerServicesLoader extends Loader
      * @param class-string[] $classes
      */
     public function __construct(
-        private array $classes,
-        private string $containerFile,
+        private readonly array $classes,
+        private readonly string $containerFile,
     ) {
         parent::__construct();
     }

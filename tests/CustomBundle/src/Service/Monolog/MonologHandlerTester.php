@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -16,7 +18,7 @@ use Monolog\LogRecord;
 
 class MonologHandlerTester extends Handler
 {
-    private const NO_LOG = '';
+    private const string NO_LOG = '';
 
     private $log = self::NO_LOG;
 

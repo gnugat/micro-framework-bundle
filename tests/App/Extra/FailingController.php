@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -40,5 +42,15 @@ class FailingController
     public function error(Request $request): Response
     {
         throw new \TypeError('Something private');
+    }
+
+    #[Route('/warning', methods: ['GET'])]
+    public function warning(Request $request): Response
+    {
+        trigger_error('Something deprecated', \E_USER_DEPRECATED);
+        @trigger_error('Something silenced', \E_USER_WARNING);
+        trigger_error('Something unexpected', \E_USER_WARNING);
+
+        return new Response('Displayed');
     }
 }

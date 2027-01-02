@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the gnugat/micro-framework-bundle package.
  *
@@ -19,9 +21,9 @@ use Symfony\Component\Config\Loader\LoaderInterface;
 class TemporaryAppKernel extends AppKernel
 {
     public function __construct(
-        private string $projectDir,
+        private readonly string $projectDir,
         bool $debug,
-        private ?string $buildDir = null,
+        private readonly ?string $buildDir = null,
     ) {
         parent::__construct('temporary', $debug);
     }
