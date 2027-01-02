@@ -75,7 +75,7 @@ It is still possible to install it by registering `DataCollectors` as well as th
 ### PHP errors
 
 Only exceptions go through the `kernel.exception` event. PHP errors (e.g. `TypeError`) can go through it too
-from Symfony 6.2, with the version 0.8 of `MicroFrameworkBundle`.
+from Symfony 6.2, with the version 6.4 of `MicroFrameworkBundle`.
 
 ### HttpCache
 
