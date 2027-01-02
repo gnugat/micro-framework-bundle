@@ -97,38 +97,26 @@ There's also `debug:dotenv`, which comes from Symfony's `ConsoleBundle`.
 
 ## Framework configuration
 
-There's no `framework` configuration key.
+There's no `framework` configuration key. Since Symfony 8.2, many of its options are only aliases for the ones of
+[the components' bundles](04-compatibility.md#symfony-components): `framework.cache` is `cache`, `framework.lock` is `lock`, etc.
 
-The router has its own key, which has the same options as `framework.router`. All of them are optional:
+For `framework.router` it's `router`, from Symfony's `RouterBundle`, which `MicroFrameworkBundle` uses.
+It has the same options, and these ones don't need to be set:
 
-```yaml
-# config/packages/router.yaml
-router:
-    # Where the routes are: `config/routes.yaml` and `config/routes/` by default
-    resource: '%kernel.project_dir%/config/routings/'
-    # Needed when `resource` is a directory
-    type: directory
-    # Start of the URLs generated in commands: the `DEFAULT_URI` environment variable by default
-    default_uri: 'https://example.com'
-    # Whether a URL can be generated with a parameter that doesn't match the requirements of the route:
-    # `true` for an exception, `null` to generate it. It's `true` when debugging, `null` otherwise
-    strict_requirements: true
-    # Whether requirements match UTF-8 characters: `true` by default.
-    # It can also be set on a route, with `options: ['utf8' => false]`
-    utf8: true
-```
+* `resource`: by default it's `config/routes.yaml` and the files in `config/routes/`, as with Symfony's `MicroKernelTrait`
+* `default_uri`: by default it's the `DEFAULT_URI` environment variable, as in `config/packages/routing.yaml`
+  (created by Symfony Flex). But it's only read by commands, instead of on each request
 
-> **Note**: Avoid environment variables in `default_uri`, as they'd be read on each request.
-> `DEFAULT_URI` is only read by commands.
+The following `framework` options are replaced by parameters, in `config/services.yaml`:
 
-The bundle also has a few parameters, which can be set in `config/services.yaml`:
-
-* `http_kernel.error_controller`: the controller which creates the [error pages](#error-pages),
-  `~` to not have any
-* `http_kernel.handle_all_throwables`: whether PHP errors (e.g. `TypeError`) go through
-  the `kernel.exception` event like exceptions do, `true` by default
-* `kernel.default_locale`: the locale of the URLs generated for localized routes, `en` by default
-* `kernel.enabled_locales`: the only locales that `_locale` can have in routes, any of them by default
+| `FrameworkBundle`                 | `MicroFrameworkBundle`                                                                      |
+|-----------------------------------|---------------------------------------------------------------------------------------------|
+| `framework.default_locale`        | `kernel.default_locale` (see [Locale](#locale))                                             |
+| `framework.enabled_locales`       | `kernel.enabled_locales`                                                                    |
+| `framework.error_controller`      | `http_kernel.error_controller` (see [Error pages](#error-pages))                            |
+| `framework.handle_all_throwables` | `http_kernel.handle_all_throwables`                                                         |
+| `framework.secret`                | `kernel.secret` ([some bundles](04-compatibility.md#services-from-frameworkbundle) need it) |
+| `framework.trusted_*`             | `kernel.trusted_*` (see [Trusted proxies and hosts](#trusted-proxies-and-hosts))            |
 
 ## Error pages
 
