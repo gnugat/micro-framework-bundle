@@ -64,15 +64,17 @@ With `FrameworkBundle`, services can also be method arguments.
 
 ## Controller attributes
 
-These attributes are read by listeners that `MicroFrameworkBundle` doesn't have:
-`#[Cache]`, `#[IsSignatureValid]`, `#[Lock]`, `#[RateLimit]` and `#[Serialize]`.
+These attributes aren't available, but the same can be done in the controller:
 
-As some of them protect the controller, the container can't be compiled when a service uses one of them.
-The exception is when the application registers `Symfony\Component\HttpKernel\EventListener\ControllerAttributesListener`:
-it's then in charge of the listeners for these attributes.
+* `#[Cache]`: set the cache headers on the response, e.g. `$response->setPublic()->setMaxAge(60)`
+* `#[IsSignatureValid]`: call `verify($request)` on `Symfony\Component\HttpFoundation\UriSigner`
+  (it has to be registered as a service, with a secret)
+* `#[Lock]`: use `LockFactory`, from [LockBundle](04-compatibility.md#symfony-components)
+* `#[RateLimit]`: use a rate limiter, from [RateLimiterBundle](04-compatibility.md#symfony-components)
+* `#[Serialize]`: return a `JsonResponse`
 
-`#[IsGranted]` and `#[IsCsrfTokenValid]` need [SecurityBundle](04-compatibility.md#securitybundle),
-the container can't be compiled without it either.
+> **Note**: when a controller uses an attribute that isn't available, the container can't be compiled.
+> Otherwise a controller could lose its protection (e.g. `#[RateLimit]`) without anyone noticing.
 
 ## Private controllers
 

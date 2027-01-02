@@ -105,7 +105,8 @@ rm config/packages/csrf_protection.yaml
 
 Then add `stateless: true` to the firewall in `config/packages/security.yaml`.
 
-Form login, sessions and CSRF tokens need more configuration, as `MicroFrameworkBundle` doesn't provide any for sessions.
+Form login, sessions and CSRF tokens (e.g. `#[IsCsrfTokenValid]`) need more configuration,
+as `MicroFrameworkBundle` doesn't provide any for sessions.
 
 ## Bundles that require FrameworkBundle
 
