@@ -68,16 +68,16 @@ compare their differences (in parentheses) with the ones of FrankenPHP, but not 
 
 Number of dependencies, for each version of Symfony:
 
-| Symfony | Bundle | Skeleton | MicroFrameworkBundle |
-|---------|--------|---------:|---------------------:|
-| 8.2     | 0.12   |       32 |                   29 |
-| 8.1     | 0.11   |       32 |                   29 |
-| 8.0     | 0.10   |       31 |                   28 |
-| 7.4     | 0.9    |       32 |                   29 |
-| 6.4     | 0.8    |       31 |                   28 |
-| 5.4     | 0.7    |       33 |                   29 |
-| 4.4     | 0.6    |       34 |                   30 |
-| 3.4     | 0.5    | <sup>*</sup>87 | <sup>**</sup>19 |
+| Symfony | Skeleton | MicroFrameworkBundle |
+|---------|---------:|---------------------:|
+| 8.2     |       32 |                   29 |
+| 8.1     |       32 |                   29 |
+| 8.0     |       31 |                   28 |
+| 7.4     |       32 |                   29 |
+| 6.4     |       31 |                   28 |
+| 5.4     |       33 |                   29 |
+| 4.4     |       34 |                   30 |
+| 3.4     | <sup>*</sup>87 | <sup>**</sup>19 |
 
 > **Note**: with Symfony 3.4, the applications come from:
 >
