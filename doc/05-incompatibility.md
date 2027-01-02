@@ -64,8 +64,10 @@ With `FrameworkBundle`, services can also be method arguments.
 
 ## Controller attributes
 
-These attributes aren't available, but the same can be done in the controller:
+These attributes aren't available, here's what to do instead:
 
+* `#[AsController]`: nothing if the controller has a `#[Route]` attribute. If its route is in `config/routes.yaml`,
+  set `public: true` on the controller in `config/services.yaml` (as for the [error controller](#error-pages))
 * `#[Cache]`: set the cache headers on the response, e.g. `$response->setPublic()->setMaxAge(60)`
 * `#[IsSignatureValid]`: call `verify($request)` on `Symfony\Component\HttpFoundation\UriSigner`
   (it has to be registered as a service, with a secret)
@@ -73,23 +75,8 @@ These attributes aren't available, but the same can be done in the controller:
 * `#[RateLimit]`: use a rate limiter, from [RateLimiterBundle](04-compatibility.md#symfony-components)
 * `#[Serialize]`: return a `JsonResponse`
 
-> **Note**: when a controller uses an attribute that isn't available, the container can't be compiled.
+> **Note**: `#[AsController]` is ignored, but the container can't be compiled when a controller uses one of the others.
 > Otherwise a controller could lose its protection (e.g. `#[RateLimit]`) without anyone noticing.
-
-## Private controllers
-
-Controllers are retrieved from the container, so they have to be public services.
-The ones that have a `#[Route]` attribute are automatically made public, when `autoconfigure` is enabled.
-
-The ones that only have their routes in configuration files have to be marked as public:
-
-```yaml
-services:
-    App\Controller\MyController:
-        public: true
-```
-
-With `FrameworkBundle`, `#[AsController]` can be used for these.
 
 ## Sessions
 
