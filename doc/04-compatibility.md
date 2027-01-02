@@ -91,6 +91,22 @@ These bundles can be used with `MicroFrameworkBundle`:
 The components without a bundle have to be set up manually, for example `symfony/form`,
 `symfony/security-csrf` and `symfony/stopwatch`.
 
+## SecurityBundle
+
+`symfony/security-bundle` can be used with stateless firewalls (e.g. `http_basic` and `access_token`),
+`access_control` and `#[IsGranted]`:
+
+```console
+composer require --no-scripts symfony/security-bundle
+rm config/packages/csrf_protection.yaml
+```
+
+> **Note**: `config/packages/csrf_protection.yaml` is created by Symfony Flex, but it needs `FrameworkBundle`.
+
+Then add `stateless: true` to the firewall in `config/packages/security.yaml`.
+
+Form login, sessions and CSRF tokens need more configuration, as `MicroFrameworkBundle` doesn't provide any for sessions.
+
 ## Bundles that require FrameworkBundle
 
 Some bundles require `symfony/framework-bundle`, even when they only use a few components.
@@ -174,22 +190,6 @@ return [
     ApiPlatform\Symfony\Bundle\ApiPlatformBundle::class => ['all' => true],
 ];
 ```
-
-## SecurityBundle
-
-`symfony/security-bundle` can be used with stateless firewalls (e.g. `http_basic` and `access_token`),
-`access_control` and `#[IsGranted]`:
-
-```console
-composer require --no-scripts symfony/security-bundle
-rm config/packages/csrf_protection.yaml
-```
-
-> **Note**: `config/packages/csrf_protection.yaml` is created by Symfony Flex, but it needs `FrameworkBundle`.
-
-Then add `stateless: true` to the firewall in `config/packages/security.yaml`.
-
-Form login, sessions and CSRF tokens need more configuration, as `MicroFrameworkBundle` doesn't provide any for sessions.
 
 ## Creating a bundle
 
