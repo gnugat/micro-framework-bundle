@@ -12,8 +12,8 @@ Bigger bundles can be compatible too. The following bundles, big and small, are 
 | `symfony/security-bundle`           | yes, but [only with stateless firewalls](#securitybundle)                                      |
 | `symfony/webpack-encore-bundle`     | yes, but it needs AssetBundle and CacheBundle                                                  |
 | `twig/extra-bundle`                 | yes                                                                                            |
-| `doctrine/*-bundle`                 | yes, but [it needs CacheBundle](#doctrinebundle)                                               |
-| `dama/doctrine-test-bundle`         | yes, but [it needs CacheBundle](#doctrinebundle)                                               |
+| `doctrine/*-bundle`                 | yes, but [it needs CacheBundle](#doctrinebundle), and a logger when debugging                  |
+| `dama/doctrine-test-bundle`         | yes                                                                                            |
 | `api-platform/symfony`              | yes, but [it needs 5 other bundles](#api-platform)                                             |
 | `babdev/pagerfanta-bundle`          | yes, but [it needs a parameter](#services-from-frameworkbundle) and PropertyAccessBundle       |
 | `cocur/slugify`                     | yes                                                                                            |
@@ -44,16 +44,16 @@ Symfony Flex then registers it, next to `MicroFrameworkBundle`. To fix it:
 
 ### DoctrineBundle
 
-`doctrine/doctrine-bundle` isn't needed to use [Doctrine DBAL](02-performance.md#database), but it can be used for the ORM:
+`doctrine/doctrine-bundle` isn't needed to use [Doctrine DBAL](02-performance.md#database), but it can be used for the ORM.
+Follow the steps above, with this command for the first one:
 
 ```console
 composer require --no-scripts doctrine/doctrine-bundle doctrine/orm symfony/monolog-bundle
-rm config/packages/framework.yaml config/routes/framework.yaml
 ```
 
 > **Note**: DoctrineBundle needs a logger when debugging, here the one from `symfony/monolog-bundle`.
 
-Then edit `config/bundles.php` by replacing `FrameworkBundle` with `CacheBundle`, which `config/packages/doctrine.yaml` uses:
+Then add `CacheBundle` in `config/bundles.php`:
 
 ```php
 <?php
@@ -65,6 +65,9 @@ return [
     Symfony\Bundle\MonologBundle\MonologBundle::class => ['all' => true],
 ];
 ```
+
+> **Note**: `CacheBundle` is only needed in production: in the `when@prod` section of `config/packages/doctrine.yaml`,
+> Symfony Flex configures a cache for the queries and their results.
 
 ### Services from FrameworkBundle
 

@@ -100,7 +100,7 @@ class FrameworkDependentBundleTest extends TemporaryAppTestCase
                     App\Migrations: '%kernel.project_dir%/migrations'
 
             YAML);
-        $bundles = [CacheBundle::class, DoctrineBundle::class, DoctrineMigrationsBundle::class, MonologBundle::class];
+        $bundles = [DoctrineBundle::class, DoctrineMigrationsBundle::class, MonologBundle::class];
         $this->filesystem->mkdir("{$this->projectDir}/migrations");
 
         $this->execute(new BundlesAppKernel($this->projectDir, false, $bundles), ['command' => 'doctrine:migrations:diff']);
@@ -120,7 +120,7 @@ class FrameworkDependentBundleTest extends TemporaryAppTestCase
                     autoconfigure: true
 
             YAML);
-        $kernel = new BundlesAppKernel($this->projectDir, false, [CacheBundle::class, DoctrineBundle::class, DoctrineFixturesBundle::class]);
+        $kernel = new BundlesAppKernel($this->projectDir, false, [DoctrineBundle::class, DoctrineFixturesBundle::class]);
 
         $this->execute($kernel, ['command' => 'doctrine:schema:create']);
         $this->execute($kernel, ['command' => 'doctrine:fixtures:load']);
@@ -134,7 +134,7 @@ class FrameworkDependentBundleTest extends TemporaryAppTestCase
     {
         $this->write('config/services.yaml', str_replace('%env(ENTITY_DIR)%', __DIR__, self::DOCTRINE));
         $connect = function (): Connection {
-            $kernel = new BundlesAppKernel($this->projectDir, false, [CacheBundle::class, DAMADoctrineTestBundle::class, DoctrineBundle::class]);
+            $kernel = new BundlesAppKernel($this->projectDir, false, [DAMADoctrineTestBundle::class, DoctrineBundle::class]);
             $kernel->boot();
 
             return $kernel->getContainer()->get('doctrine')->getConnection();
