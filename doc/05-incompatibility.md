@@ -93,33 +93,7 @@ There's also `debug:dotenv`, which comes from Symfony's `ConsoleBundle`.
 
 ## Tests
 
-`KernelTestCase` and `WebTestCase` are in `FrameworkBundle`. To test a controller, send a `Request` to the kernel:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Tests\Controller;
-
-use App\Kernel;
-use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
-use Symfony\Component\HttpFoundation\Request;
-
-final class MyControllerTest extends TestCase
-{
-    #[Test]
-    public function it_does_something(): void
-    {
-        $kernel = new Kernel('test', false);
-
-        $response = $kernel->handle(Request::create('/my-path/42'));
-
-        self::assertSame(200, $response->getStatusCode());
-    }
-}
-```
+`KernelTestCase` and `WebTestCase` aren't available, here's [what to use instead](06-tests.md).
 
 ## Framework configuration
 

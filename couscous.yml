@@ -57,6 +57,10 @@ menu:
             text: Incompatibility
             relativeUrl: doc/05-incompatibility.html
 
+        tests:
+            text: Tests
+            relativeUrl: doc/06-tests.html
+
         github:
             text: GitHub
             absoluteUrl: https://github.com/gnugat/micro-framework-bundle

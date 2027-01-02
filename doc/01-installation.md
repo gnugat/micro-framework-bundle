@@ -126,7 +126,7 @@ Then:
 2. list the commands: `bin/console`
 3. [install FrankenPHP](https://frankenphp.dev/docs/#getting-started) and start it with
    `frankenphp php-server --listen :8000 --root public`, then open `http://localhost:8000/hello`
-4. run your tests
+4. run your [tests](06-tests.md)
 
 If any step fails, then check:
 
