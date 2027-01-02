@@ -20,7 +20,7 @@ First, replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts gnugat/micro-framework-bundle
+composer require --no-scripts "gnugat/micro-framework-bundle:^7.4"
 ```
 
 Symfony Flex updates `config/bundles.php`. If it's not installed, then replace:
@@ -64,17 +64,6 @@ of the controllers need to be added there too, for example in `config/routings/a
 ```yaml
 controllers:
     resource: routing.controllers
-```
-
-With Symfony 7.3 and lower, `routing.controllers` isn't supported, and the `config/routings/`
-directory is required. Use the directory of the controllers instead:
-
-```yaml
-controllers:
-    resource:
-        path: ../../src/Controller/
-        namespace: App\Controller
-    type: attribute
 ```
 
 > **Note**: Another directory can be used by setting the `router.resource` parameter.

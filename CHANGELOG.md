@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 7.4.0: first stable version
+
+* made 0.9.13 the first stable version for Symfony 7.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+* requires Symfony 7.4 (use 0.9 with the older versions of Symfony 7)
+
 ## 0.9.13: UTF-8 routes and PHP warnings
 
 * fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).

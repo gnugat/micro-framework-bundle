@@ -8,7 +8,7 @@ micro-framework which follows the "add what you need" philosophy.
 First install it using [Composer](https://getcomposer.org/download):
 
 ```console
-composer require gnugat/micro-framework-bundle:^0.9
+composer require gnugat/micro-framework-bundle:^7.4
 ```
 
 Then enable it in your application, for example by adding it in `config/bundles.php`:
@@ -43,16 +43,6 @@ services:
 ```
 
 That's it: the routes are loaded from the `#[Route]` attribute of your controllers.
-
-With Symfony 7.3 and lower, this has to be enabled in `config/routings/attributes.yaml`:
-
-```yaml
-controllers:
-    resource:
-        path: ../../src/Controller/
-        namespace: App\Controller
-    type: attribute
-```
 
 [More information](doc/01-installation.md)
 
