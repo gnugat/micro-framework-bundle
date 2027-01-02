@@ -13,7 +13,8 @@ These bundles can't be used with `MicroFrameworkBundle`:
 * `symfony/web-profiler-bundle`: it needs the profiler, which is only configured by `FrameworkBundle`
 * `easycorp/easyadmin-bundle`: it needs the services of `symfony/form`, which doesn't have its own bundle
 * `lexik/jwt-authentication-bundle`: its commands extend a class from `FrameworkBundle`.
-  Firewalls can use [`access_token`](04-compatibility.md#securitybundle) instead
+  SecurityBundle can check JWTs too, with [`access_token`](https://symfony.com/doc/current/security/access_token.html),
+  but the login endpoint which creates them has to be written by hand
 * `scheb/2fa-bundle`: it stores the state of the login in the session, and only
   [stateless firewalls](04-compatibility.md#securitybundle) are supported
 
