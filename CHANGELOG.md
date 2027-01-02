@@ -1,5 +1,54 @@
 # CHANGELOG
 
+## 8.2.0: first stable version
+
+* made 0.12.5 the first stable version for Symfony 8.2: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+**BREAKING**: for the applications that use 8.0 or 8.1 (previously 0.10 and 0.11), here's what has to be changed:
+
+* move the files from `config/routings/` to `config/routes/`, which is now used as in Symfony.
+  The `#[Route]` attributes are then still loaded, unless there's a `config/routes.yaml`
+* delete `config/routes/framework.yaml` if there's one, as it's now loaded and needs `FrameworkBundle`
+* use the new names of the routes that don't have one, for example to generate their URL:
+  they're now the same as with `FrameworkBundle`
+  (e.g. `app_article_show` instead of `app_controller_articlecontroller_show`)
+* use `#[AsCommand]` for the commands from `Bundle::registerCommands()`, which aren't loaded anymore
+* remove the controller attributes that were ignored (e.g. `#[Cache]`), as the container can't be compiled with them anymore
+* add `--no-warmup` to `cache:clear` if the cache shouldn't be warmed up, as it now is by default
+
+## 8.1.0: first stable version
+
+* made 0.11.3 the first stable version for Symfony 8.1: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+## 8.0.0: first stable version
+
+* made 0.10.1 the first stable version for Symfony 8.0: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+## 7.4.0: first stable version
+
+* made 0.9.13 the first stable version for Symfony 7.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+* requires Symfony 7.4 (use 0.9 with the older versions of Symfony 7)
+
+## 6.4.0: first stable version
+
+* made 0.8.5 the first stable version for Symfony 6.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+* requires Symfony 6.4 and PHP 8.1 (use 0.8 with the older versions of Symfony 6)
+
+## 5.4.0: first stable version
+
+* made 0.7.2 the first stable version for Symfony 5.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
+## 4.4.0: first stable version
+
+* made 0.6.2 the first stable version for Symfony 4.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
 ## 0.12.5: test tools
 
 * added `SingletonTestKernel`, to keep the kernel in memory between tests and to run commands in them
