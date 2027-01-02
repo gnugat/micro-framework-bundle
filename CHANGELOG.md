@@ -34,6 +34,7 @@
 * added the classes from the cache warmers (e.g. the ones of the router) to the preloaded ones
 * cache clearers and warmers now follow the priority of their tag
 * `ClockInterface` can only be autowired when `symfony/clock` isn't a development dependency
+* rewrote the documentation: new Performance and Tests pages, and a test for each bundle in the Compatibility page
 * measured the benchmark with FrankenPHP, in classic and worker modes
 * a "Hello World" answers about 5% fewer requests per second than with 0.12.3, mostly because
   the bundle now configures the error handler from the Runtime component (it can be disabled, see the Performance page)
