@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 8.0.0: first stable version
+
+* made 0.10.1 the first stable version for Symfony 8.0: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+
 ## 0.10.1: UTF-8 routes and error pages
 
 These come from 0.12, for the applications that use Symfony 8.0:

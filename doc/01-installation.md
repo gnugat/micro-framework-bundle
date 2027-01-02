@@ -5,7 +5,7 @@
 Here's how to create a new Symfony 8 project:
 
 ```console
-composer create-project symfony/skeleton:"^8.0" my_project_directory
+composer create-project symfony/skeleton:"8.0.*" my_project_directory
 cd my_project_directory
 ```
 
@@ -20,7 +20,7 @@ First, replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts gnugat/micro-framework-bundle
+composer require --no-scripts "gnugat/micro-framework-bundle:^8.0"
 ```
 
 Symfony Flex updates `config/bundles.php`. If it's not installed, then replace:
