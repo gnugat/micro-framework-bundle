@@ -1,11 +1,27 @@
 # Incompatibility
 
-Symfony's official FrameworkBundle offers a couple of features that we have chosen not to implement in this MicroFrameworkBundle,
-at least not out of the box.
+Some features of Symfony's `FrameworkBundle` aren't in `MicroFrameworkBundle`, for example `AbstractController`
+and its shortcut methods.
+
+Others are available, but without the `framework` configuration key: the [router](#framework-configuration),
+the [error pages](#error-pages), the [trusted proxies and hosts](#trusted-proxies-and-hosts) and the [locale](#locale).
+
+## Bundles
+
+These bundles can't be used with `MicroFrameworkBundle`:
+
+* `symfony/web-profiler-bundle`: it needs the profiler, which is only configured by `FrameworkBundle`
+* `easycorp/easyadmin-bundle`: it needs the services of `symfony/form`, which doesn't have its own bundle
+* `lexik/jwt-authentication-bundle`: its commands extend a class from `FrameworkBundle`.
+  Firewalls can use [`access_token`](04-compatibility.md#securitybundle) instead
+* `scheb/2fa-bundle`: it stores the state of the login in the session, and only
+  [stateless firewalls](04-compatibility.md#securitybundle) are supported
+
+Have a look at [Compatibility](04-compatibility.md) for the ones that can be used.
 
 ## Controller method arguments
 
-With the Micro Framework Bundle, your controller actions should only have a `Request` argument:
+Controllers should only have a `Request` argument. Their services go in the constructor:
 
 ```php
 <?php
@@ -14,10 +30,11 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Service\MyService;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Service\MyService;
 
 class MyController
 {
@@ -34,24 +51,15 @@ class MyController
             $request->query->get('query_argument', 'default'),
         );
 
-        return new Response(json_encode($result), 200, [
-            'Content-Type' => 'application/json',
-        ]);
+        return new JsonResponse($result);
     }
 }
 ```
 
-This is in contrast with Symfony's official Framework Bundle,
-which allows you to either inject services, or route parameters.
+With `FrameworkBundle`, services can also be method arguments.
 
 `#[MapRequestPayload]`, `#[MapQueryString]` and the other `#[Map…]` attributes aren't available either, and won't be:
-the Serializer and Validator components they rely on slow down applications.
-For example they took 71.5% of the time of a request with a single field in
-[this API](https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html).
-Here's how to [read the request body by hand](02-performance.md#request-body).
-
-> **Note**: Symfony's official Framework Bundle also provides an `AbstractController`,
-> which provides shortcut methods. There are no such class in the Micro Framework Bundle.
+[they slow down applications](02-performance.md#request-body).
 
 ## Controller attributes
 
@@ -78,7 +86,47 @@ services:
         public: true
 ```
 
-In Symfony's official Framework Bundle, `#[AsController]` can be used for these.
+With `FrameworkBundle`, `#[AsController]` can be used for these.
+
+## Sessions
+
+There's no session: `$request->getSession()` throws an exception.
+That's why only [stateless firewalls](04-compatibility.md#securitybundle) are supported.
+
+## Console commands
+
+The only commands provided are `cache:clear`, `cache:warmup` and `debug:dotenv`: there's no
+`debug:container`, `debug:router`, `lint:container`, `secrets:set`, etc.
+
+## Tests
+
+`KernelTestCase` and `WebTestCase` are in `FrameworkBundle`. To test a controller, send a `Request` to the kernel:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Controller;
+
+use App\Kernel;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+
+class MyControllerTest extends TestCase
+{
+    #[Test]
+    public function it_does_something(): void
+    {
+        $kernel = new Kernel('test', false);
+
+        $response = $kernel->handle(Request::create('/my-path/42'));
+
+        self::assertSame(200, $response->getStatusCode());
+    }
+}
+```
 
 ## Framework configuration
 
@@ -209,60 +257,8 @@ and uses it to generate URLs. It isn't enabled by default, as many applications 
 ```yaml
 services:
     Symfony\Component\HttpKernel\EventListener\LocaleListener:
-        arguments: ['@request_stack', 'en', '@router']
+        arguments: ['@request_stack', '%kernel.default_locale%', '@router']
         tags: [kernel.event_subscriber]
 ```
 
-Here `en` is the locale of the routes that don't have a `_locale` parameter.
-
-## Bundles
-
-These bundles can't be used with `MicroFrameworkBundle`:
-
-* `symfony/web-profiler-bundle`: it needs the profiler, which is only configured by `FrameworkBundle`
-* `easycorp/easyadmin-bundle`: it needs the services of `symfony/form`, which doesn't have its own bundle
-* `lexik/jwt-authentication-bundle`: its commands extend a class from `FrameworkBundle`.
-  Firewalls can use [`access_token`](04-compatibility.md#securitybundle) instead
-* `scheb/2fa-bundle`: it stores the state of the login in the session, and only
-  [stateless firewalls](04-compatibility.md#securitybundle) are supported
-
-Have a look at [Compatibility](04-compatibility.md) for the ones that can be used.
-
-## Console commands
-
-The only commands provided are `cache:clear`, `cache:warmup` and `debug:dotenv`: there's no
-`debug:container`, `debug:router`, `lint:container`, etc.
-
-Commands can have `SymfonyStyle` as a method argument, it replaces the input and the output:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Command;
-
-use App\Service\MyService;
-use Symfony\Component\Console\Attribute\Argument;
-use Symfony\Component\Console\Attribute\AsCommand;
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Style\SymfonyStyle;
-
-#[AsCommand('app:do-something', 'Does something')]
-class DoSomethingCommand
-{
-    public function __construct(
-        private MyService $myService,
-    ) {
-    }
-
-    public function __invoke(SymfonyStyle $io, #[Argument] string $id): int
-    {
-        $io->success($this->myService->doesSomething($id));
-
-        return Command::SUCCESS;
-    }
-}
-```
-
-Services can also be method arguments, but as for controllers we recommend to use the constructor.
+The routes that don't have a `_locale` parameter use `kernel.default_locale`, which is `en` by default.

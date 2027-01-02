@@ -9,7 +9,7 @@ Bigger bundles can be compatible too. The following bundles, big and small, are 
 |-------------------------------------|------------------------------------------------------------------------------------------------|
 | `symfony/*-bundle`                  | yes, but not [`symfony/web-profiler-bundle`](05-incompatibility.md#bundles)                    |
 | `symfony/*` components              | yes, [with their own bundle](#symfony-components) (e.g. CacheBundle)                           |
-| `symfony/maker-bundle`              | yes, but its controllers use `AbstractController`                                              |
+| `symfony/maker-bundle`              | yes, but its controllers use [`AbstractController`](05-incompatibility.md)                     |
 | `symfony/security-bundle`           | yes, but [only with stateless firewalls](#securitybundle)                                      |
 | `symfony/webpack-encore-bundle`     | yes, but it needs AssetBundle and CacheBundle                                                  |
 | `twig/extra-bundle`                 | yes                                                                                            |
