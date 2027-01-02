@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 6.4.0: first stable version
+
+* made 0.8.5 the first stable version for Symfony 6.4: the version numbers are now the same as Symfony's
+  (see [versioning](VERSIONING.md))
+* requires Symfony 6.4 and PHP 8.1 (use 0.8 with the older versions of Symfony 6)
+
 ## 0.8.5: UTF-8 routes and PHP warnings
 
 * fixed routes with UTF-8 characters: requirements such as `.` or `\w+` now match them (e.g. `é`).

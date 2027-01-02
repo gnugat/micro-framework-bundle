@@ -20,7 +20,7 @@ First, replace `FrameworkBundle` by `MicroFrameworkBundle`:
 
 ```console
 composer remove --no-scripts symfony/framework-bundle
-composer require --no-scripts "gnugat/micro-framework-bundle:^0.8"
+composer require --no-scripts "gnugat/micro-framework-bundle:^6.4"
 ```
 
 Symfony Flex updates `config/bundles.php`. If it's not installed, then replace:
